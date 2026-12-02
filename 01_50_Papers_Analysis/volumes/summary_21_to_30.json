@@ -1,0 +1,112 @@
+[
+  {
+    "index": 21,
+    "exact_title": "LLM-Confidence Reranker: A Training-Free Approach for Enhancing Retrieval-Augmented Generation Systems",
+    "first_author": "Zhipeng Song",
+    "venue_tag": "ESWA",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2026 (arXiv:2602.13571v1 dated 14 Feb 2026; Elsevier preprint submitted to Expert Systems with Applications, citing 2025-2026 ESWA articles; formal journal DOI pending CrossRef/OpenAlex verification)",
+    "topic_group": "Training-Free Uncertainty/Confidence-Driven Post-Retrieval Reranking",
+    "care_rag_mapping": "Inspires QCTS (interval/quantile stabilization against raw score noise) and EBUS (query-confidence gating & uncertainty-aware budget control, while CARE-RAG replaces heavy 110+ sample LLM NLI clustering with single-pass score-entropy budgeting); serves as a 2026 training-free reranker reference.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 22,
+    "exact_title": "Atomic Fact Decomposition Helps Attributed Question Answering",
+    "first_author": "Zhichao Yan",
+    "venue_tag": "IEEE-TKDE",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "2025 (arXiv:2410.16708v2 revised 12 Sep 2025; IEEE journal two-column format with full author biographies and 2025 citations; formal IEEE TKDE DOI pending CrossRef/OpenAlex verification)",
+    "topic_group": "Molecular-to-Atomic Fact Decomposition & Attributed Question Answering",
+    "care_rag_mapping": "Directly motivates CEBP (demonstrating that losing molecular-to-atomic structural links slashes preservation by >30% and naive decomposition drops coreferential subjects like Case 3, justifying coreference-safe discourse anchoring & bipartite entity-bridge propagation without LoRA fine-tuning) and informs EBUS via its Shannon entropy chain-rule proof H(AF) < H(Q).",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 23,
+    "exact_title": "C-Pack: Packed Resources For General Chinese Embeddings",
+    "first_author": "Shitao Xiao",
+    "venue_tag": "SIGIR",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "2024 (ACM SIGIR '24 Proceedings, July 14-18, 2024, DOI: 10.1145/3626772.3657878; arXiv:2309.07597v5)",
+    "topic_group": "General Dense Text Embeddings & Retrieval Benchmarking (BGE / C-MTEB)",
+    "care_rag_mapping": "Provides compact bi-encoder embedding foundations (24M-326M) suitable for Apple Silicon 32GB unified memory to supply dense semantic similarity in QCTS and pairwise similarity kernels in SFLS, while its single-vector bottleneck on rare entities and redundancy motivates CEBP and QCTS.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 24,
+    "exact_title": "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+    "first_author": "Jianlv Chen",
+    "venue_tag": "ACL",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "2024 (Findings of ACL 2024, August 11-16, 2024, pages 2318-2335)",
+    "topic_group": "Unified Dense, Sparse Lexical, and Multi-Vector Hybrid Retrieval Embeddings",
+    "care_rag_mapping": "Directly motivates QCTS: proves strong complementarity of dense semantic, lexical exact-match, and fine-grained signals across short/long texts, while exposing the fragility of uncalibrated manual linear weights (w1, w2, w3 varying across datasets) that QCTS resolves via training-free quantile calibration.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 25,
+    "exact_title": "RankRAG: Unifying Context Ranking with Retrieval-Augmented Generation in LLMs",
+    "first_author": "Yue Yu",
+    "venue_tag": "NeurIPS",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "2024 (arXiv:2407.02485v1 dated 2 Jul 2024; published in NeurIPS 2024 Vol. 37, pp. 121156-121184)",
+    "topic_group": "Unified Instruction Fine-Tuning for Context Ranking and RAG Generation",
+    "care_rag_mapping": "Validates the accuracy saturation/degradation curve beyond top-10 chunks that motivates CARE-RAG compression, while contrasting expensive 32xA100 SFT and N-pass LLM pointwise scoring (0.9x-6.0x latency overhead) against CARE-RAG's training-free QCTS + SFLS + EBUS pipeline.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 26,
+    "exact_title": "Shifting from Ranking to Set Selection for Retrieval Augmented Generation",
+    "first_author": "Dahyun Lee",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "2025 (Proceedings of the 63rd Annual Meeting of ACL, Volume 1: Long Papers, July 27 - August 1, 2025, pages 17606-17619)",
+    "topic_group": "Set-Wise Passage Selection & Multi-Hop Information Coverage Optimization",
+    "care_rag_mapping": "Core 2025 benchmark & conceptual counterpart for SFLS and EBUS: proves holistic variable-size set selection beats fixed top-k reranking with 42%-47% fewer passages and 54%-78% fewer generator tokens on HotpotQA/2Wiki/MuSiQue/MultiHopRAG, while SFLS + EBUS eliminate SETR's 8B distillation training and 276-409 CoT decoding token overhead and restore optimal positional ordering.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 27,
+    "exact_title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "first_author": "Nelson F. Liu",
+    "venue_tag": "TACL",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "2024 (arXiv:2307.03172v3 dated 20 Nov 2023; officially published in TACL 2024, Vol. 12, pp. 157-173, DOI: 10.1162/tacl_a_00638)",
+    "topic_group": "Long-Context Serial-Position Bias (U-Shaped Curve) & Reader Saturation Analysis",
+    "care_rag_mapping": "Foundational empirical phenomenon motivating EBUS (reader saturation far before retriever recall + primacy/recency U-shaped attention curve + failure of simple Q-Doc-Q prompting on multi-doc QA, justifying dynamic budget truncation and order-preserving U-shaped boundary scheduling).",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 28,
+    "exact_title": "Toward Robust RALMs: Revealing the Impact of Imperfect Retrieval on Retrieval-Augmented Language Models",
+    "first_author": "Seong-Il Park",
+    "venue_tag": "TACL",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "2024 (arXiv:2410.15107v1 dated 19 Oct 2024; tagged TACL-2024)",
+    "topic_group": "RALM Robustness Under Unanswerable, Entity-Swapped Adversarial (GenADV), and Conflicting Retrieval",
+    "care_rag_mapping": "Directly motivates CEBP, QCTS, and EBUS: shows 7B frozen SLMs suffer up to 95.8% hallucination on unanswerable queries, lower RAD when adding the 6th retrieved doc than a random doc, and severe vulnerability to entity-swapped high-cosine distractors (GenADV), which CEBP entity anchoring and QCTS lexical-entity fusion explicitly filter.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 29,
+    "exact_title": "Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems",
+    "first_author": "Adam Byerly",
+    "venue_tag": "TACL",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2025-2026 (arXiv:2411.01101v3 revised 2 Oct 2025; acknowledges TACL action editors Asli Celikyilmaz and Minlie Huang; tagged TACL-2026, formal DOI pending CrossRef/OpenAlex verification)",
+    "topic_group": "Failure of Test-Time Self-Consistency & Correlated Positional Bias Amplification in Long Contexts",
+    "care_rag_mapping": "Key 2026 theoretical pillar for EBUS and pre-decoding compression: proves across 651 experiments (including Qwen2.5-3B/7B and Llama3.2-3B/3.1-8B) that multi-sample SC/USC/Soft-SC amplifies correlated positional bias (degrading 8B QA by up to -15.1 F1 and TR by 20%-25%), proving reliability for SLMs must come from pre-generation context pruning (QCTS+SFLS) and explicit positional debiasing (EBUS).",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 30,
+    "exact_title": "U-NIAH: Unified RAG and LLM Evaluation for Long Context Needle-In-A-Haystack",
+    "first_author": "Yunfan Gao",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2025-2026 (arXiv:2503.00353v1 dated 1 Mar 2025; ACM template manuscript citing 2025 works and tagged ACM-TOIS-2026; formal ACM TOIS DOI pending CrossRef/OpenAlex verification)",
+    "topic_group": "Unified Long-Context RAG vs. LLM Evaluation, Noise Thresholds, and Chunk Fragmentation Analysis",
+    "care_rag_mapping": "Flagship 2026 empirical support for all 4 CARE-RAG modules and benchmark design: Needle-in-Needle chunk fragmentation & domain hard negatives justify CEBP + QCTS; multi-needle omission motivates SFLS; critical thresholds (Noise Ratio >44% -> +33.53% omission, >97% -> +355.82% hallucination) and 7B-8B reverse-order collapse (-16.89% on Llama-3.1-8B, +377% self-doubt) directly validate EBUS entropy budgeting and prime-memory-zone U-shaped scheduling.",
+    "formal_cite_eligible_2025_2026": true
+  }
+]

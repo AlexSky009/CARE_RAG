@@ -1,0 +1,71 @@
+%  LaTeX support: latex@mdpi.com
+%=================================================================
+\documentclass[applsci,article,accept,oneauthor]{Definitions/mdpi}
+
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+%=================================================================
+% Additional TikZ libraries compatible with Definitions/mdpi.cls
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\microtypesetup{expansion=false}
+
+%=================================================================
+% Full title of the paper (Capitalized)
+\Title{Calibrated Discourse-Aware Submodular Context Compression and Entropy-Budgeted Retrieval-Augmented Generation for Edge Small Language Models}
+
+% Authors, for the paper (add full first names; oneauthor option active)
+\Author{Yuntian Lan}
+
+% MDPI internal command: Authors, for metadata in PDF
+\AuthorNames{Yuntian Lan}
+
+% Affiliations / Addresses (Add [1] after \address since there is only one affiliation)
+\address[1]{%
+Xi'an Jiaotong-Liverpool University, Suzhou 215123, China; Yuntian.Lan26@student.xjtlu.edu.cn}
+
+% Contact information of the corresponding author
+\corres{Correspondence: Yuntian.Lan26@student.xjtlu.edu.cn}
+
+% Featured Application (Specifically encouraged for Applied Sciences)
+\featuredapplication{The proposed training-free CARE-RAG framework can be directly embedded into privacy-sensitive enterprise knowledge assistants, offline academic synthesis workstations, and consumer unified-memory edge devices (such as 32~GB Apple Silicon laptops) to improve multi-hop factual accuracy while substantially reducing Small Language Model prefill latency and memory footprint.}
+
+% Abstract (Single paragraph of ~200 words, structured without headings per MDPI guidelines)
+\abstract{\input{sections_en/abstract_text}}
+
+% Keywords (3 to 10 pertinent keywords)
+\keyword{retrieval-augmented generation; small language models; context compression; submodular set selection; score calibration; entity-bridge propagation; Shannon entropy budgeting; edge AI inference}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\input{sections_en/sec1_intro}
+\input{sections_en/sec2_related}
+\input{sections_en/sec3_method}
+\input{sections_en/sec4_results}
+\input{sections_en/sec5_discussion_conclusions}
+\input{sections_en/backmatter}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\externalbibliography{yes}
+\bibliography{references_2025_2026}
+
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}

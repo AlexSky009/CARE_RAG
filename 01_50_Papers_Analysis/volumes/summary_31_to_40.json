@@ -1,0 +1,112 @@
+[
+  {
+    "index": 31,
+    "exact_title": "Evaluation Framework for Highlight Explanations of Context Utilisation in Language Models",
+    "first_author": "Jingyi Sun",
+    "venue_tag": "CL",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2026 (Computational Linguistics accepted March 28, 2026; arXiv:2510.02629v3)",
+    "topic_group": "Context Attribution, Mechanistic Interpretability & Positional Bias Diagnostics in LMs",
+    "care_rag_mapping": "Directly supports EBUS (proving RoPE/causal-masking primacy-recency positional biases and length degradation on 1.5B-7B SLMs including Qwen2.5-3B/7B) and QCTS (showing single attention/gradient signals fail under stop-words and distractors, motivating quantile-calibrated multi-signal fusion) as well as conflicting/mixed distractor benchmark evaluation.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 32,
+    "exact_title": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+    "first_author": "Freda Shi",
+    "venue_tag": "ICML",
+    "year_tag": 2023,
+    "pdf_verified_year_hint": "2023 (Proceedings of the 40th ICML, PMLR Vol. 202, pp. 31210-31227, 2023)",
+    "topic_group": "Context Distractibility & Prompting Robustness under Irrelevant Information",
+    "care_rag_mapping": "Theoretical background for CEBP and QCTS: reveals that in-topic distractors with overlapping entity/role names devastate reasoning consistency (<18% greedy macro accuracy) while 20x self-consistency is prohibitively slow on edge devices, motivating pre-generation entity-bridge pruning; replaced in formal citations by [33] (EMNLP 2025).",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 33,
+    "exact_title": "How Is LLM Reasoning Distracted by Irrelevant Context? An Analysis Using a Controlled Benchmark",
+    "first_author": "Minglai Yang",
+    "venue_tag": "EMNLP",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "2025 (Proceedings of EMNLP 2025 Main Conference, pp. 13329-13347, Nov 2025)",
+    "topic_group": "Controlled Symbolic DAG Distractor Benchmarking & Multi-step Reasoning Robustness",
+    "care_rag_mapping": "Core 2025 theoretical citation supporting CEBP and EBUS: establishes power-law error scaling E(m; r_s) proportional to m^delta(r_s) where sensitivity exponent delta grows with reasoning depth and LLaMA-3.2-1B collapses (<8% SAcc), justifying pre-generation off-path distractor pruning (CEBP) and dynamic entropy-aware budget tightening on multi-hop queries (EBUS).",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 34,
+    "exact_title": "The Power of Noise: Redefining Retrieval for RAG Systems",
+    "first_author": "Florin Cuconasu",
+    "venue_tag": "SIGIR",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "2024 (Proceedings of the 47th ACM SIGIR, July 2024, DOI: 10.1145/3626772.3657834)",
+    "topic_group": "Hard-Negative Distractor Impact, Document Positioning & Attention Entropy in RAG",
+    "care_rag_mapping": "Mechanistic reference for QCTS and EBUS on 4-bit 2.7B-7B SLMs (Phi-2, Llama2-7B): demonstrates semantically close non-answer distractors slash accuracy by up to 67% even with hard-negative dense retrievers (motivating QCTS + CEBP) and confirms Near > Far > Mid positional asymmetry (guiding EBUS U-shaped scheduling).",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 35,
+    "exact_title": "Making Retrieval-Augmented Language Models Robust to Irrelevant Context",
+    "first_author": "Ori Yoran",
+    "venue_tag": "ICLR",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "2024 (Published as a conference paper at ICLR 2024)",
+    "topic_group": "Retrieval-Robust RALMs via NLI Back-off & Mixture-Noise Fine-Tuning",
+    "care_rag_mapping": "Methodological contrast for QCTS and CEBP: reveals that post-hoc hard-threshold NLI filtering incurs 2x LLM generation latency and falsely discards >1/3 of multi-hop bridging contexts that do not standalone-entail final answers, motivating CARE-RAG's pre-generation soft quantile-calibrated three-signal fusion (QCTS) with bipartite entity-bridge preservation (CEBP).",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 36,
+    "exact_title": "Chain-of-Note: Enhancing Robustness in Retrieval-Augmented Language Models",
+    "first_author": "Wenhao Yu",
+    "venue_tag": "EMNLP",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "2024 (Proceedings of EMNLP 2024 Main Conference, pp. 14672-14685, Nov 2024)",
+    "topic_group": "Generative Sequential Reading Notes for Noise & Unknown Robustness in RALMs",
+    "care_rag_mapping": "Efficiency-vs-robustness reference contrasting generative denoising against CARE-RAG's pre-generation compression: shows sequential note generation inflates decoding latency by 19.7x (0.61s to 12.02s) while hybrid internalization requires 10K GPT-4 SFT, underscoring the necessity of training-free pre-generation filtering (QCTS + SFLS + EBUS) for edge SLMs.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 37,
+    "exact_title": "Query Performance Prediction using Relevance Judgments Generated by Large Language Models",
+    "first_author": "Chuan Meng",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "2025 (ACM Transactions on Information Systems, Vol. 1, No. 1, Article 1, Jan 2025, DOI: 10.1145/3736402)",
+    "topic_group": "LLM-Generated Relevance Judgments & Post-Retrieval Query Performance Prediction (QPP)",
+    "care_rag_mapping": "High-value 2025 journal citation supporting QCTS, EBUS, and CEBP: exposes cross-dataset score uncalibration in neural rankers ([-12.93, 89.90] vs [-14.38, 8.82], motivating QCTS quantile calibration), motivates replacing multi-second pointwise LLM QPP with zero-cost Shannon entropy difficulty estimation (EBUS), and proves conversational coreference resolution boosts retrieval assessment on CAsT-19/20 (supporting CEBP discourse anchoring).",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 38,
+    "exact_title": "Direct Retrieval-augmented Optimization: Synergizing Knowledge Selection and Language Models",
+    "first_author": "Zhengliang Shi",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2025/2026 (Annotated ACM-TOIS 2026; PDF shows ACM format dated May 2025, arXiv:2505.03075v1, pending CrossRef DOI verification)",
+    "topic_group": "List-wise Document Permutation Latent-Variable Optimization in Multi-hop RAG",
+    "care_rag_mapping": "Strong 2025/2026 citation supporting SFLS and EBUS on NQ, HotpotQA, MuSiQue, and 2WikiMultiHopQA: proves set/permutation-level document synergy outperforms pointwise ranking by 5%-15%, while its 8xA100 EM co-training cost, dual-LLM inference overhead, and admitted lack of diversity constraints (missing contrastive documents) directly motivate CARE-RAG's training-free submodular diversity selection (SFLS) and deterministic U-shaped ordering (EBUS).",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 39,
+    "exact_title": "MiniRAG: A Lightweight RAG system with Small Language Models",
+    "first_author": "Tianyu Fan",
+    "venue_tag": "ACL",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2026 (Proceedings of ACL 2026 Long Papers, pp. 37121-37144, July 2026; early preprint arXiv:2501.06713)",
+    "topic_group": "On-Device SLM-Specific Heterogeneous Graph Indexing & Topology-Enhanced RAG",
+    "care_rag_mapping": "Primary 2026 SLM-RAG benchmark baseline and direct inspiration for CEBP: proves LLM-centric GraphRAG/LightRAG collapse on 1.5B-4B SLMs (Qwen2.5-3B, Phi-3.5-mini, GLM-1.5B) and validates chunk-entity bipartite preservation, while CARE-RAG eliminates MiniRAG's heavy corpus-wide offline SLM graph-indexing overhead (2,153s/35 batches) via online top-N coreference-safe CEBP plus QCTS, SFLS token-cost deduplication, and EBUS.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 40,
+    "exact_title": "DRAG: Distilling RAG for SLMs from LLMs to Transfer Knowledge and Mitigate Hallucination via Evidence and Graph-based Distillation",
+    "first_author": "Jennifer Chen",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "2025 (Proceedings of ACL 2025 Long Papers, pp. 7240-7260, July-August 2025)",
+    "topic_group": "Inference-Time Evidence & Knowledge-Graph RAG Distillation for Small Language Models",
+    "care_rag_mapping": "Core 2025 SLM-RAG empirical anchor supporting CEBP, SFLS, and EBUS across 1.5B-8B SLMs: ablation proves verbatim Evidence-Only consistently beats lossy Graph-Only triples (validating CEBP's design of scoring via entity bridges while feeding verbatim text spans) and shows accuracy degrades past K>15 items due to redundancy (validating SFLS + EBUS), while CARE-RAG removes DRAG's cloud-teacher GPT-4o dependency for pure local Apple Silicon execution.",
+    "formal_cite_eligible_2025_2026": true
+  }
+]

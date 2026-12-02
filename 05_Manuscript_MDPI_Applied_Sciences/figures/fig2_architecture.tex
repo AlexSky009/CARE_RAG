@@ -1,0 +1,75 @@
+% Figure 2: CARE-RAG Four-Module System Architecture (Pure TikZ Vector Graphic)
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    >=Latex,
+    stagebox/.style={draw=blue!55!black, fill=blue!4, rounded corners=4pt, line width=0.75pt, minimum width=3.15cm, minimum height=4.45cm},
+    stagehdr/.style={fill=blue!65!black, text=white, rounded corners=2pt, inner sep=3pt, font=\sffamily\bfseries\scriptsize, minimum width=2.95cm, align=center},
+    substep/.style={draw=black!45, fill=white, rounded corners=2.5pt, inner sep=3.2pt, text width=2.72cm, align=center, font=\sffamily\tiny},
+    iobox/.style={draw=teal!65!black, fill=teal!8, rounded corners=4pt, line width=0.75pt, inner sep=4.5pt, text width=2.05cm, align=center},
+    arr/.style={->, line width=0.9pt, draw=blue!60!black}
+]
+
+% Input Node
+\node[iobox] (inp) at (-0.2, 0) {
+    \textbf{Query $q$}\\
+    $+$\\
+    \textbf{Top-$K$ Chunks}\\
+    $\mathcal{D}=\{d_1,\dots,d_K\}$\\
+    ($\sim$1,800 Tokens)
+};
+
+% Module 1: CEBP
+\node[stagebox] (m1) at (3.0, 0) {};
+\node[stagehdr] at (3.0, 1.85) {Module 1: CEBP};
+\node[substep] (m1a) at (3.0, 0.95) {\textbf{Title \& Coref Repair}\\$u_i = [\tau(d);\, g_{\text{lead}};\, s_{d,k}]$};
+\node[substep] (m1b) at (3.0, -0.15) {\textbf{Unit--Entity Graph}\\$\mathcal{G}=(\mathcal{U}, \mathcal{E}, \mathbf{W})$};
+\node[substep] (m1c) at (3.0, -1.30) {\textbf{2-Step Bridge Prop.}\\Salience $b(q, u_i)$};
+\draw[->, thin, black!55] (m1a) -- (m1b);
+\draw[->, thin, black!55] (m1b) -- (m1c);
+
+% Module 2: QCTS
+\node[stagebox, fill=teal!4, draw=teal!60!black] (m2) at (6.55, 0) {};
+\node[stagehdr, fill=teal!65!black] at (6.55, 1.85) {Module 2: QCTS};
+\node[substep] (m2a) at (6.55, 1.00) {\textbf{Tri-Signal Scoring}\\Cross + Dense + BM25};
+\node[substep] (m2b) at (6.55, -0.15) {\textbf{Rank-Quantile \& IQR}\\Calibration $\tilde{\phi}_m(u_i)$};
+\node[substep] (m2c) at (6.55, -1.30) {\textbf{Bridge-Gated Fusion}\\Calibrated $r(q, u_i)$};
+\draw[->, thin, black!55] (m2a) -- (m2b);
+\draw[->, thin, black!55] (m2b) -- (m2c);
+
+% Module 3: SFLS
+\node[stagebox, fill=orange!5, draw=orange!65!black] (m3) at (10.10, 0) {};
+\node[stagehdr, fill=orange!70!black] at (10.10, 1.85) {Module 3: SFLS};
+\node[substep] (m3a) at (10.10, 1.00) {\textbf{Facility-Location}\\Coverage Gain $\gamma_{\text{cov}}$};
+\node[substep] (m3b) at (10.10, -0.15) {\textbf{Soft-Hinge Redundancy}\\$-\lambda_{\text{red}}\max(0,\text{sim}-\tau)^2$};
+\node[substep] (m3c) at (10.10, -1.30) {\textbf{Cost-Scaled Greedy}\\$\Delta F_q(u|S)/(c_u+c_0)^\kappa$};
+\draw[->, thin, black!55] (m3a) -- (m3b);
+\draw[->, thin, black!55] (m3b) -- (m3c);
+
+% Module 4: EBUS
+\node[stagebox, fill=purple!4, draw=purple!60!black] (m4) at (13.65, 0) {};
+\node[stagehdr, fill=purple!65!black] at (13.65, 1.85) {Module 4: EBUS};
+\node[substep] (m4a) at (13.65, 1.00) {\textbf{Shannon Entropy}\\$H_{\text{norm}}(q) + \xi(q)$};
+\node[substep] (m4b) at (13.65, -0.15) {\textbf{Dynamic Token Cap}\\$B(q)\in[B_{\min},B_{\max}]$};
+\node[substep] (m4c) at (13.65, -1.30) {\textbf{Coherent U-Schedule}\\Doc Primacy--Recency};
+\draw[->, thin, black!55] (m4a) -- (m4b);
+\draw[->, thin, black!55] (m4b) -- (m4c);
+
+% Output SLM Node
+\node[iobox, fill=blue!9, draw=blue!65!black] (outp) at (16.85, 0) {
+    \textbf{Edge 4-bit SLM}\\
+    (Apple M6 MLX)\\
+    $\sim$360 Tokens\\
+    \textbf{Concise Answer}
+};
+
+% Inter-module arrows
+\draw[arr] (inp.east) -- (m1.west);
+\draw[arr] (m1.east) -- (m2.west);
+\draw[arr] (m2.east) -- (m3.west);
+\draw[arr] (m3.east) -- (m4.west);
+\draw[arr] (m4.east) -- (outp.west);
+
+% Feedback budget arc from EBUS to SFLS
+\draw[->, dashed, thick, purple!65!black] (m4b.west) to[bend left=18] node[fill=white, inner sep=1pt, font=\sffamily\tiny, text=purple!65!black] {$B(q)$} (m3c.east);
+
+\end{tikzpicture}

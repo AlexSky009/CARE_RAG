@@ -1,0 +1,112 @@
+[
+  {
+    "index": 11,
+    "exact_title": "Provence: Efficient and Robust Context Pruning for Retrieval-Augmented Generation",
+    "first_author": "Nadezhda Chirkova",
+    "venue_tag": "ICLR",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "ICLR 2025 Conference Paper (PDF header: 'Published as a conference paper at ICLR 2025'; compiled 2025-05-18; pending CrossRef/OpenAlex DOI check)",
+    "topic_group": "Extractive Sentence-Level Context Pruning & Unified Reranking",
+    "care_rag_mapping": "Core 2025 extractive pruning baseline across all 4 reorganized benchmarks; its single-passage DeBERTa-v3 sequence labeling and fixed threshold T contrast directly with CARE-RAG training-free CEBP (multi-doc coreference/entity bridge), QCTS (quantile score calibration), SFLS (cross-doc submodular deduplication), and EBUS (explicit token budget).",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 12,
+    "exact_title": "COMPACT: Compressing Retrieved Documents Actively for Question Answering",
+    "first_author": "Chanwoong Yoon",
+    "venue_tag": "EMNLP",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "EMNLP 2024 Main Conference (PDF header: 'Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages 21424–21439, November 12-16, 2024')",
+    "topic_group": "Active Iterative Abstractive Document Compression for Multi-Hop QA",
+    "care_rag_mapping": "Conceptual reference for multi-hop cross-document synthesis and complexity-adaptive early stopping; highlights prohibitive multi-turn Mistral-7B autoregressive latency (~41.3s) and dual-model memory overhead on 32GB Apple Silicon, motivating training-free single-pass CEBP + EBUS.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 13,
+    "exact_title": "AttnComp: Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation",
+    "first_author": "Lvzhou Luo",
+    "venue_tag": "EMNLP",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "Findings of EMNLP 2025 (PDF header: 'Findings of the Association for Computational Linguistics: EMNLP 2025, pages 8456–8472, November 4-9, 2025'; pending CrossRef/OpenAlex DOI check)",
+    "topic_group": "Attention-Guided Adaptive Extractive Compression & RAG Confidence Estimation",
+    "care_rag_mapping": "Key 2025 adaptive compression competitor and empirical support for EBUS; its observation that short-dependency attention concentrates while multi-hop long-dependency attention disperses directly corroborates EBUS Shannon-entropy dynamic budget allocation, while SFLS overcomes Top-P redundancy crowding.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 14,
+    "exact_title": "Perception Compressor: A Training-Free Prompt Compression Framework in Long Context Scenarios",
+    "first_author": "Jiwei Tang",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "Findings of NAACL 2025 (Filename tagged ACL-2025, but PDF header verified as 'Findings of the Association for Computational Linguistics: NAACL 2025, pages 4093–4108, April 29 - May 4, 2025'; pending CrossRef/OpenAlex DOI check)",
+    "topic_group": "Training-Free Long-Context Prompt Compression & Position Reordering",
+    "care_rag_mapping": "Primary 2025 training-free prompt compression baseline for Lost-in-the-Middle & LongBench/MuSiQue evaluations; contrasts dual-pass 7B contrast-perplexity token pruning (which breaks subwords/syntax for SLMs) and monotonic front-loading against CARE-RAG discourse-intact CEBP and order-preserving U-shaped EBUS.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 15,
+    "exact_title": "Prompt Compression with Context-Aware Sentence Encoding for Fast and Improved LLM Inference",
+    "first_author": "Barys Liskavets",
+    "venue_tag": "AAAI",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "AAAI 2025 (PDF footer: 'Copyright © 2025, Association for the Advancement of Artificial Intelligence', template 2025.1; arXiv preprint stamp arXiv:2409.01227v3; pending CrossRef/OpenAlex DOI check)",
+    "topic_group": "Context-Aware Sentence-Level Prompt Compression via Bidirectional Contrastive Encoding",
+    "care_rag_mapping": "Direct 2025 literature justification and baseline for CEBP and EBUS; explicitly proves isolated sentence embeddings fail on cross-sentence pronoun coreference ('John/Mary/her two children') and restores original sentence order, whereas CARE-RAG CEBP + SFLS solves coreference and redundancy without a heavy 7B LoRA bidirectional encoder.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 16,
+    "exact_title": "An Analysis of Fusion Functions for Hybrid Retrieval",
+    "first_author": "Sebastian Bruch",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "pdf_verified_year_hint": "ACM Transactions on Information Systems (TOIS) 2023 (arXiv stamp: arXiv:2210.11934v2, May 2023; pre-2025)",
+    "topic_group": "Theoretical & Empirical Analysis of Hybrid Retrieval Score Fusion",
+    "care_rag_mapping": "Foundational mathematical inspiration for QCTS (Quantile-Calibrated Tri-Signal Scoring): establishes monotonicity, homogeneity, boundedness, and Lipschitz continuity desiderata, proving pure rank-based RRF discards metric score geometry while motivating outlier-resistant bounded quantile calibration.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 17,
+    "exact_title": "A Dense Representation Framework for Lexical and Semantic Matching",
+    "first_author": "Sheng-Chieh Lin",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "pdf_verified_year_hint": "ACM Transactions on Information Systems (TOIS) 2023 (arXiv stamp: arXiv:2206.09912v2, Feb 2023; pre-2025)",
+    "topic_group": "Densified Lexical Representations & Unified Hybrid Retrieval",
+    "care_rag_mapping": "Theoretical design reference for QCTS: demonstrates across 13 BEIR zero-shot datasets that exact lexical matching and compact dense semantic representations provide orthogonal, complementary gains on rare entities and out-of-domain queries.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 18,
+    "exact_title": "PARADE: Passage Representation Aggregation for Document Reranking",
+    "first_author": "Canjia Li",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "pdf_verified_year_hint": "ACM Transactions on Information Systems (TOIS) 2023 (PDF is arXiv:2008.09093v2, June 2021; published in ACM TOIS 2023; pre-2025)",
+    "topic_group": "Passage Representation Aggregation for Long-Document Reranking",
+    "care_rag_mapping": "Classical IR theoretical reference for EBUS and SFLS: empirically contrasts pinpoint single-passage queries (MS MARCO/TREC DL) vs broad multi-passage queries (GOV2/Robust04) under the Verbosity Hypothesis and Length Normalization Constraint (LNC1), motivating entropy-driven dynamic token budgeting.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 19,
+    "exact_title": "The Power of Selecting Key Blocks with Local Pre-ranking for Long Document Information Retrieval",
+    "first_author": "Minghan Li",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "pdf_verified_year_hint": "ACM Transactions on Information Systems (TOIS) 2023 (DOI: 10.1145/3568394; arXiv:2111.09852v3; extended from SIGIR 2021; pre-2025)",
+    "topic_group": "Local Pre-ranking Key Block Selection & Order-Preserving Long-Document IR",
+    "care_rag_mapping": "Methodological reference for punctuation-aware block segmentation, document-level IDF local BM25 scoring + semantic fuzzy matching in QCTS, and original-order-preserving block concatenation in EBUS.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 20,
+    "exact_title": "Dense Text Retrieval Based on Pretrained Language Models: A Survey",
+    "first_author": "Wayne Xin Zhao",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "ACM Transactions on Information Systems (TOIS) 2024 (PDF is arXiv:2211.14876v1, Nov 2022; published in ACM TOIS Vol. 42, 2024; pre-2025)",
+    "topic_group": "Comprehensive Survey on PLM-Based Dense Retrieval, ANNS Indexing & Reranking Pipelines",
+    "care_rag_mapping": "Macro-level architectural background for first-stage dense retrieval limitations (entity mismatch, zero-shot degradation, typo sensitivity, false-positive neighbors) and passage-passage repulsion constraints, motivating post-retrieval CARE-RAG filtering and deduplication.",
+    "formal_cite_eligible_2025_2026": false
+  }
+]

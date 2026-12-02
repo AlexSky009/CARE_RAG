@@ -1,0 +1,23 @@
+\begin{table}[H]
+\caption{Main end-to-end QA comparison across four benchmarks ($N = 1{,}600$ held-out test queries; backbone: \texttt{Qwen2.5-3B-Instruct-4bit} on Apple M6 32~GB). Metrics report Exact Match / Token F1 (\%).\label{tab:main_results}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\begin{tabularx}{\fulllength}{lCCCCCCC}
+\toprule
+\textbf{Method} & \textbf{HotpotQA} & \textbf{2Wiki} & \textbf{MuSiQue} & \textbf{TriviaQA} & \textbf{Macro EM / F1} & \textbf{Ctx.\ Tokens} & \textbf{Latency (ms)} \\
+\midrule
+B1: Direct SLM (No-RAG) & 10.8 / 13.3 & 11.0 / 11.8 & 1.2 / 3.2 & 29.0 / 33.6 & 13.00 / 15.47\textsuperscript{$\dagger$} & 0 & 335 (4.28$\times$) \\
+B2: Full Top-$K$ Naive RAG & 45.0 / 56.1 & 32.8 / 39.4 & 18.5 / 27.0 & 64.0 / 70.8 & 40.06 / 48.34\textsuperscript{$\dagger$} & 1467 ($-0\%$) & 1434 (1.00$\times$) \\
+B3: BM25 Chunk Top-4 & 39.5 / 50.4 & 30.8 / 35.3 & 14.5 / 20.8 & 63.8 / 70.1 & 37.12 / 44.16\textsuperscript{$\dagger$} & 600 ($-59\%$) & 690 (2.08$\times$) \\
+B4: Dense Bi-Encoder Top-4 & 46.8 / 57.8 & 36.0 / 42.6 & 17.5 / 25.2 & 63.8 / 71.8 & 41.00 / 49.34\textsuperscript{$\dagger$} & 572 ($-61\%$) & 726 (1.97$\times$) \\
+B5: Cross-Encoder Chunk Top-4 & 51.0 / 62.8 & 36.5 / 43.4 & 21.5 / 29.0 & 64.5 / 72.2 & 43.38 / 51.87 & 592 ($-60\%$) & 804 (1.78$\times$) \\
+B6: Unanchored Sent.\ Top-$k$ & 46.5 / 56.5 & 36.2 / 44.1 & 24.2 / 31.1 & 62.2 / 68.6 & 42.31 / 50.09 & 339 ($-77\%$) & 674 (2.13$\times$) \\
+B7: LLMLingua-2 Token Comp. & 34.8 / 47.7 & 32.0 / 37.4 & 13.8 / 23.2 & 62.2 / 70.3 & 35.69 / 44.70\textsuperscript{$\dagger$} & 646 ($-56\%$) & 830 (1.73$\times$) \\
+B8: Classic MMR Selection & 41.8 / 52.1 & 31.5 / 38.7 & 16.8 / 23.8 & 58.8 / 65.8 & 37.19 / 45.11\textsuperscript{$\dagger$} & 335 ($-77\%$) & 599 (2.39$\times$) \\
+\midrule
+\textbf{CARE-RAG (Ours)} & \textbf{53.2 / 64.6} & \textbf{37.0 / 44.5} & \textbf{23.8 / 32.4} & \textbf{62.0 / 69.5} & \textbf{44.00 / 52.74} & \textbf{360} ($-75\%$) & \textbf{815} (1.76$\times$) \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\tablefooter{\textsuperscript{$\dagger$} Statistically significant improvement of CARE-RAG over the baseline ($p < 0.01$, $10{,}000$-resample paired bootstrap test). Latency speedup is relative to B2 Full Top-$K$ RAG.}
+\end{table}

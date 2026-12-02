@@ -1,0 +1,16 @@
+\begin{table}[H]
+\caption{在 2--4 跳 \textit{MuSiQue} 压力测试集（$N=200$）上随候选段落规模 $K$ 从 $6$ 增至 $20$ 的抗噪鲁棒性结果（括号内为平均词元数）。\label{tab:noise_stress_cn}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\footnotesize
+\begin{tabularx}{\fulllength}{lCCCC}
+\toprule
+\textbf{候选池规模} & \textbf{未压缩全量拼接} & \textbf{交叉编码段落 Top-4} & \textbf{CARE-RAG（本文）} & \textbf{相对全量增益} \\
+\midrule
+$K = 6$ & 37.30 (805) & 38.00 (557) & \textbf{39.55} (\textbf{350}) & $+2.25$ \\
+$K = 10$ & 34.77 (1300) & 33.49 (554) & \textbf{34.56} (\textbf{361}) & $-0.21$ \\
+$K = 15$ & 23.89 (1927) & 26.43 (568) & \textbf{30.76} (\textbf{367}) & $+6.87$ \\
+$K = 20$ & 21.76 (2551) & 23.70 (564) & \textbf{27.66} (\textbf{373}) & $+5.90$ \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}

@@ -1,0 +1,54 @@
+% Figure 1 (Chinese): 端侧小语言模型 RAG 三种上下文处理范式对比（纯 TikZ 矢量图）
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >=Latex,
+    card/.style={draw=black!55, rounded corners=4pt, line width=0.65pt, inner sep=6pt},
+    hdr/.style={rounded corners=2.5pt, inner sep=3.5pt, font=\bfseries\footnotesize, align=center},
+    sentgood/.style={draw=teal!70!black, fill=teal!10, rounded corners=2pt, inner sep=3pt, text width=4.15cm, font=\scriptsize},
+    sentnoise/.style={draw=red!65!black, fill=red!7, rounded corners=2pt, inner sep=3pt, text width=4.15cm, font=\scriptsize},
+    sentdup/.style={draw=orange!75!black, fill=orange!10, rounded corners=2pt, inner sep=3pt, text width=4.15cm, font=\scriptsize},
+    sentbroken/.style={draw=purple!70!black, fill=purple!8, rounded corners=2pt, inner sep=3pt, text width=4.15cm, font=\scriptsize},
+    outcome/.style={rounded corners=3pt, inner sep=4pt, text width=4.15cm, align=center, font=\bfseries\scriptsize}
+]
+
+% --- (a) 粗粒度段落拼接 ---
+\node[card, fill=gray!4, minimum width=4.65cm, minimum height=7.4cm] (colA) at (0,0) {};
+\node[hdr, fill=red!14, text=red!55!black, minimum width=4.35cm] at (0, 3.25) {(a) 传统粗粒度段落 Top-$K$ 拼接};
+
+\node[sentnoise] (a1) at (0, 2.25) {[文档 1] 大量无关背景铺垫与衍生列表（约 180 词元）$\dots$};
+\node[sentgood]  (a2) at (0, 1.15) {[文档 1] \textbf{一跳锚点}：《盗梦空间》由克里斯托弗·诺兰执导。};
+\node[sentdup]   (a3) at (0, 0.10) {[文档 3] \textbf{同义克隆}：诺兰担任 2010 年《盗梦空间》导演。};
+\node[sentnoise] (a4) at (0, -0.95) {[文档 5] \textit{他}曾获多项奖$\dots$ \textcolor{red!70!black}{（淹没于中段噪声）}};
+\node[outcome, fill=red!12, draw=red!60!black, text=red!50!black] at (0, -2.55) {
+    75\%--85\% 干扰与重复词元\\
+    严重“迷失中间” + 预填充高延迟
+};
+
+% --- (b) 词元级剪枝 ---
+\node[card, fill=gray!4, minimum width=4.65cm, minimum height=7.4cm] (colB) at (5.05,0) {};
+\node[hdr, fill=orange!18, text=orange!55!black, minimum width=4.35cm] at (5.05, 3.25) {(b) 词元级提示词压缩};
+
+\node[sentbroken] (b1) at (5.05, 2.15) {《盗梦空间》 2010 科幻 \sout{由$\dots$执导} 克里斯托弗·诺兰$\dots$};
+\node[sentbroken] (b2) at (5.05, 0.90) {\sout{他的弟弟} 乔纳森·诺兰 出生 \sout{6月} 1976$\dots$};
+\node[sentdup]    (b3) at (5.05, -0.35) {诺兰 导演 盗梦空间 \textcolor{orange!65!black}{（跨段落语义重复仍残留）}};
+\node[outcome, fill=orange!14, draw=orange!70!black, text=orange!50!black] at (5.05, -2.55) {
+    介词与修饰关系断裂\\
+    小语言模型易产生实体错配幻觉
+};
+
+% --- (c) CARE-RAG ---
+\node[card, fill=blue!3, draw=blue!60!black, line width=0.9pt, minimum width=4.75cm, minimum height=7.4cm] (colC) at (10.15,0) {};
+\node[hdr, fill=blue!16, text=blue!60!black, minimum width=4.45cm] at (10.15, 3.25) {(c) CARE-RAG（本文方法）};
+
+\node[sentgood, draw=blue!70!black, fill=blue!8] (c1) at (10.15, 2.20) {\textbf{首部锚定} [盗梦空间]：由\textbf{克里斯托弗·诺兰}执导（一跳）。};
+\node[sentgood, draw=teal!75!black, fill=teal!9] (c2) at (10.15, 0.95) {\textbf{桥接激活} [C.诺兰]：其弟\textbf{乔纳森·诺兰}常合作编剧。};
+\node[sentgood, draw=blue!70!black, fill=blue!8] (c3) at (10.15, -0.30) {\textbf{尾部锚定} [J.诺兰]：乔纳森·诺兰生于 \textbf{1976年6月6日}。};
+\node[outcome, fill=teal!14, draw=teal!70!black, text=teal!45!black] at (10.15, -2.55) {
+    指代完整 + 子模去重 + 熵预算\\
+    兼顾高问答 F1 与端侧极速推理
+};
+
+\draw[->, thick, blue!65!black] (c1.south) -- node[right, font=\tiny, text=blue!65!black] {一跳实体桥} (c2.north);
+\draw[->, thick, teal!65!black] (c2.south) -- node[right, font=\tiny, text=teal!65!black] {二跳实体桥} (c3.north);
+
+\end{tikzpicture}

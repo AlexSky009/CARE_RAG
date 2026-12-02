@@ -1,0 +1,665 @@
+[
+  {
+    "index": 1,
+    "filename": "[01][IEEE-TKDE-2026] Dynamic Prompt Compression for Efficient Inference of Large Language Models.pdf",
+    "venue_tag": "IEEE-TKDE",
+    "year_tag": 2026,
+    "title_from_filename": "Dynamic Prompt Compression for Efficient Inference of Large Language Models",
+    "num_pages": 12,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2504.11004v1",
+      "arXiv:2409.13035",
+      "arXiv:2412.07448",
+      "arXiv:1707.06347",
+      "arXiv:2407.21783"
+    ]
+  },
+  {
+    "index": 2,
+    "filename": "[02][ACM-TOIS-2025] FIT-RAG - Black-Box RAG with Factual Information and Token Reduction.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2025,
+    "title_from_filename": "FIT-RAG - Black-Box RAG with Factual Information and Token Reduction",
+    "num_pages": 24,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2403.14374v1",
+      "arXiv:1704.00051",
+      "arXiv:2207.05221",
+      "arXiv:2001.08361",
+      "arXiv:2303.13375"
+    ]
+  },
+  {
+    "index": 3,
+    "filename": "[03][ACM-TOIS-2026] TeaRAG - A Token-Efficient Agentic Retrieval-Augmented Generation Framework.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "title_from_filename": "TeaRAG - A Token-Efficient Agentic Retrieval-Augmented Generation Framework",
+    "num_pages": 34,
+    "detected_dois_in_pdf": [
+      "10.1145/3818621"
+    ],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2511.05385v2",
+      "arXiv:2505.04588",
+      "arXiv:2503.12854",
+      "arXiv:2410.20753",
+      "arXiv:2504.14870"
+    ]
+  },
+  {
+    "index": 4,
+    "filename": "[04][IPM-2024] SelfCP - Compressing over-limit prompt via the frozen large language model itself.pdf",
+    "venue_tag": "IPM",
+    "year_tag": 2024,
+    "title_from_filename": "SelfCP - Compressing over-limit prompt via the frozen large language model itself",
+    "num_pages": 16,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2405.17052v2",
+      "arXiv:2210.03162",
+      "arXiv:2203.08913",
+      "arXiv:2302.08081",
+      "arXiv:2205.01068"
+    ]
+  },
+  {
+    "index": 5,
+    "filename": "[05][TACL-2024] FINCH - Prompt-guided Key-Value Cache Compression for Large Language Models.pdf",
+    "venue_tag": "TACL",
+    "year_tag": 2024,
+    "title_from_filename": "FINCH - Prompt-guided Key-Value Cache Compression for Large Language Models",
+    "num_pages": 16,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2408.00167v2",
+      "arXiv:1908.10084",
+      "arXiv:1701.03185",
+      "arXiv:2302.13971",
+      "arXiv:2307.09288"
+    ]
+  },
+  {
+    "index": 6,
+    "filename": "[06][ACL-2024] LLMLingua-2 - Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2024,
+    "title_from_filename": "LLMLingua-2 - Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression",
+    "num_pages": 19,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 7,
+    "filename": "[07][ACL-2024] LongLLMLingua - Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2024,
+    "title_from_filename": "LongLLMLingua - Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression",
+    "num_pages": 20,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 8,
+    "filename": "[08][EMNLP-2023] LLMLingua - Compressing Prompts for Accelerated Inference of Large Language Models.pdf",
+    "venue_tag": "EMNLP",
+    "year_tag": 2023,
+    "title_from_filename": "LLMLingua - Compressing Prompts for Accelerated Inference of Large Language Models",
+    "num_pages": 19,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 9,
+    "filename": "[09][ICLR-2024] RECOMP - Improving Retrieval-Augmented LMs with Compression and Selective Augmentation.pdf",
+    "venue_tag": "ICLR",
+    "year_tag": 2024,
+    "title_from_filename": "RECOMP - Improving Retrieval-Augmented LMs with Compression and Selective Augmentation",
+    "num_pages": 25,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 10,
+    "filename": "[10][ACL-2025] EXIT - Context-Aware Extractive Compression for Enhancing Retrieval-Augmented Generation.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "title_from_filename": "EXIT - Context-Aware Extractive Compression for Enhancing Retrieval-Augmented Generation",
+    "num_pages": 30,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 11,
+    "filename": "[11][ICLR-2025] Provence - efficient and robust context pruning for retrieval-augmented generation.pdf",
+    "venue_tag": "ICLR",
+    "year_tag": 2025,
+    "title_from_filename": "Provence - efficient and robust context pruning for retrieval-augmented generation",
+    "num_pages": 25,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 12,
+    "filename": "[12][EMNLP-2024] CompAct - Compressing Retrieved Documents Actively for Question Answering.pdf",
+    "venue_tag": "EMNLP",
+    "year_tag": 2024,
+    "title_from_filename": "CompAct - Compressing Retrieved Documents Actively for Question Answering",
+    "num_pages": 16,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 13,
+    "filename": "[13][EMNLP-2025] AttnComp - Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation.pdf",
+    "venue_tag": "EMNLP",
+    "year_tag": 2025,
+    "title_from_filename": "AttnComp - Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation",
+    "num_pages": 17,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 14,
+    "filename": "[14][ACL-2025] Perception Compressor - A Training-Free Prompt Compression Framework in Long Context Scenarios.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "title_from_filename": "Perception Compressor - A Training-Free Prompt Compression Framework in Long Context Scenarios",
+    "num_pages": 16,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 15,
+    "filename": "[15][AAAI-2025] Prompt Compression with Context-Aware Sentence Encoding for Fast and Improved LLM Inference.pdf",
+    "venue_tag": "AAAI",
+    "year_tag": 2025,
+    "title_from_filename": "Prompt Compression with Context-Aware Sentence Encoding for Fast and Improved LLM Inference",
+    "num_pages": 10,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2409.01227v3",
+      "arXiv:2308.14508",
+      "arXiv:2404.05961",
+      "arXiv:2004.05150",
+      "arXiv:2310.05029"
+    ]
+  },
+  {
+    "index": 16,
+    "filename": "[16][ACM-TOIS-2023] An Analysis of Fusion Functions for Hybrid Retrieval.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "title_from_filename": "An Analysis of Fusion Functions for Hybrid Retrieval",
+    "num_pages": 36,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2210.11934v2"
+    ]
+  },
+  {
+    "index": 17,
+    "filename": "[17][ACM-TOIS-2023] A Dense Representation Framework for Lexical and Semantic Matching.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "title_from_filename": "A Dense Representation Framework for Lexical and Semantic Matching",
+    "num_pages": 29,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2206.09912v2",
+      "arXiv:2010.02666",
+      "arXiv:2203.13088",
+      "arXiv:2112.09118",
+      "arXiv:2106.14807"
+    ]
+  },
+  {
+    "index": 18,
+    "filename": "[18][ACM-TOIS-2023] PARADE - Passage Representation Aggregation forDocument Reranking.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "title_from_filename": "PARADE - Passage Representation Aggregation forDocument Reranking",
+    "num_pages": 12,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2008.09093v2"
+    ]
+  },
+  {
+    "index": 19,
+    "filename": "[19][ACM-TOIS-2023] The Power of Selecting Key Blocks with Local Pre-ranking for Long Document Information Retrieval.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "title_from_filename": "The Power of Selecting Key Blocks with Local Pre-ranking for Long Document Information Retrieval",
+    "num_pages": 34,
+    "detected_dois_in_pdf": [
+      "10.1145/3568394"
+    ],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2111.09852v3",
+      "arXiv:2001.04451",
+      "arXiv:2008.09093",
+      "arXiv:1907.11692",
+      "arXiv:2010.12523"
+    ]
+  },
+  {
+    "index": 20,
+    "filename": "[20][ACM-TOIS-2024] Dense Text Retrieval Based on Pretrained Language Models - A Survey.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2024,
+    "title_from_filename": "Dense Text Retrieval Based on Pretrained Language Models - A Survey",
+    "num_pages": 41,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2211.14876v1",
+      "arXiv:2104.10129",
+      "arXiv:2109.06157",
+      "arXiv:2211.07886"
+    ]
+  },
+  {
+    "index": 21,
+    "filename": "[21][ESWA-2026] LLM-confidence reranker - A training-free approach for enhancing retrieval-augmented generation systems.pdf",
+    "venue_tag": "ESWA",
+    "year_tag": 2026,
+    "title_from_filename": "LLM-confidence reranker - A training-free approach for enhancing retrieval-augmented generation systems",
+    "num_pages": 21,
+    "detected_dois_in_pdf": [
+      "10.1016/j.eswa.2025.126711",
+      "10.18653/v1/2024.findings-naacl.97",
+      "10.18653/V1/2024.FINDINGS-NAACL.97",
+      "10.1609/AAAI.V39I18.34120",
+      "10.18653/v1/D19-1410"
+    ],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2602.13571v1"
+    ]
+  },
+  {
+    "index": 22,
+    "filename": "[22][IEEE-TKDE-2025] Atomic Fact Decomposition Helps Attributed Question Answering.pdf",
+    "venue_tag": "IEEE-TKDE",
+    "year_tag": 2025,
+    "title_from_filename": "Atomic Fact Decomposition Helps Attributed Question Answering",
+    "num_pages": 15,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2410.16708v2"
+    ]
+  },
+  {
+    "index": 23,
+    "filename": "[23][SIGIR-2024] C-Pack - Packed Resources For General Chinese Embeddings.pdf",
+    "venue_tag": "SIGIR",
+    "year_tag": 2024,
+    "title_from_filename": "C-Pack - Packed Resources For General Chinese Embeddings",
+    "num_pages": 9,
+    "detected_dois_in_pdf": [
+      "10.1145/3626772.3657878",
+      "10.5281/zenodo.5371628",
+      "10.1109/ACCESS.2018.2883637"
+    ],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2309.07597v5",
+      "arXiv:2301.03988",
+      "arXiv:2211.09260",
+      "arXiv:2108.13897",
+      "arXiv:1508.05326"
+    ]
+  },
+  {
+    "index": 24,
+    "filename": "[24][ACL-2024] M3-Embedding - Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2024,
+    "title_from_filename": "M3-Embedding - Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+    "num_pages": 18,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 25,
+    "filename": "[25][NeurIPS-2024] RankRAG - Unifying Context Ranking with Retrieval-Augmented Generation in LLMs.pdf",
+    "venue_tag": "NeurIPS",
+    "year_tag": 2024,
+    "title_from_filename": "RankRAG - Unifying Context Ranking with Retrieval-Augmented Generation in LLMs",
+    "num_pages": 23,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2407.02485v1"
+    ]
+  },
+  {
+    "index": 26,
+    "filename": "[26][ACL-2025] Shifting from Ranking to Set Selection for Retrieval Augmented Generation.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "title_from_filename": "Shifting from Ranking to Set Selection for Retrieval Augmented Generation",
+    "num_pages": 14,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 27,
+    "filename": "[27][TACL-2024] Lost in the Middle - How Language Models Use Long Contexts.pdf",
+    "venue_tag": "TACL",
+    "year_tag": 2024,
+    "title_from_filename": "Lost in the Middle - How Language Models Use Long Contexts",
+    "num_pages": 18,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2307.03172v3"
+    ]
+  },
+  {
+    "index": 28,
+    "filename": "[28][TACL-2024] Toward Robust RALMs - Revealing the Impact of Imperfect Retrieval on Retrieval-Augmented Language Models.pdf",
+    "venue_tag": "TACL",
+    "year_tag": 2024,
+    "title_from_filename": "Toward Robust RALMs - Revealing the Impact of Imperfect Retrieval on Retrieval-Augmented Language Models",
+    "num_pages": 17,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2410.15107v1"
+    ]
+  },
+  {
+    "index": 29,
+    "filename": "[29][TACL-2026] Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems.pdf",
+    "venue_tag": "TACL",
+    "year_tag": 2026,
+    "title_from_filename": "Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems",
+    "num_pages": 25,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2411.01101v3"
+    ]
+  },
+  {
+    "index": 30,
+    "filename": "[30][ACM-TOIS-2026] U-NIAH - Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "title_from_filename": "U-NIAH - Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack",
+    "num_pages": 19,
+    "detected_dois_in_pdf": [
+      "10.18653/v1/2024.acl-long.172",
+      "10.18653/v1/2024.findings-acl.306",
+      "10.18653/v1/2024.emnlp-",
+      "10.18653/v1/2024.emnlp-main.322",
+      "10.24963/ijcai.2024/917"
+    ],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2503.00353v1",
+      "arXiv:2412.15204",
+      "arXiv:2404.06283",
+      "arXiv:2304.11062",
+      "arXiv:2306.15595"
+    ]
+  },
+  {
+    "index": 31,
+    "filename": "[31][CL-2026] Evaluation Framework for Highlight Explanations of Context Utilization in Language Models.pdf",
+    "venue_tag": "CL",
+    "year_tag": 2026,
+    "title_from_filename": "Evaluation Framework for Highlight Explanations of Context Utilization in Language Models",
+    "num_pages": 33,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2510.02629v3"
+    ]
+  },
+  {
+    "index": 32,
+    "filename": "[32][ICML-2023] Large Language Models Can Be Easily Distracted by Irrelevant Context.pdf",
+    "venue_tag": "ICML",
+    "year_tag": 2023,
+    "title_from_filename": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+    "num_pages": 18,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 33,
+    "filename": "[33][EMNLP-2025] How Is LLM Reasoning Distracted by Irrelevant Context - An Analysis Using a Controlled Benchmark.pdf",
+    "venue_tag": "EMNLP",
+    "year_tag": 2025,
+    "title_from_filename": "How Is LLM Reasoning Distracted by Irrelevant Context - An Analysis Using a Controlled Benchmark",
+    "num_pages": 19,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 34,
+    "filename": "[34][SIGIR-2024] The Power of Noise - Redefining Retrieval for RAG Systems.pdf",
+    "venue_tag": "SIGIR",
+    "year_tag": 2024,
+    "title_from_filename": "The Power of Noise - Redefining Retrieval for RAG Systems",
+    "num_pages": 11,
+    "detected_dois_in_pdf": [
+      "10.1145/3626772.3657834",
+      "10.18653/v1/2023.findings-emnlp.1036",
+      "10.18653/v1/2020.emnlp-main.550",
+      "10.18653/v1/2023.emnlp-",
+      "10.1162/tacl_a_00276"
+    ],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2401.14887v4",
+      "arXiv:2311.16867",
+      "arXiv:2310.11511",
+      "arXiv:2304.08177",
+      "arXiv:2401.08281"
+    ]
+  },
+  {
+    "index": 35,
+    "filename": "[35][ICLR-2024] Making Retrieval-Augmented Language Models Robust to Irrelevant Context.pdf",
+    "venue_tag": "ICLR",
+    "year_tag": 2024,
+    "title_from_filename": "Making Retrieval-Augmented Language Models Robust to Irrelevant Context",
+    "num_pages": 22,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 36,
+    "filename": "[36][EMNLP-2024] Chain-of-Note - Enhancing Robustness in Retrieval-Augmented Language Models.pdf",
+    "venue_tag": "EMNLP",
+    "year_tag": 2024,
+    "title_from_filename": "Chain-of-Note - Enhancing Robustness in Retrieval-Augmented Language Models",
+    "num_pages": 14,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 37,
+    "filename": "[37][ACM-TOIS-2025] Query Performance Prediction Using Relevance Judgments Generated by Large Language Models.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2025,
+    "title_from_filename": "Query Performance Prediction Using Relevance Judgments Generated by Large Language Models",
+    "num_pages": 35,
+    "detected_dois_in_pdf": [
+      "10.1145/3736402"
+    ],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2404.01012v3",
+      "arXiv:2306.11270",
+      "arXiv:2411.06877",
+      "arXiv:2310.07712",
+      "arXiv:2302.13971"
+    ]
+  },
+  {
+    "index": 38,
+    "filename": "[38][ACM-TOIS-2026] Direct Retrieval-augmented Optimization - Synergizing Knowledge Selection and Language Models.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "title_from_filename": "Direct Retrieval-augmented Optimization - Synergizing Knowledge Selection and Language Models",
+    "num_pages": 26,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2505.03075v1",
+      "arXiv:2204.07496",
+      "arXiv:2301.12652",
+      "arXiv:2406.14891",
+      "arXiv:2307.09288"
+    ]
+  },
+  {
+    "index": 39,
+    "filename": "[39][ACL-2026] MiniRAG - A Lightweight RAG system with Small Language Models.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2026,
+    "title_from_filename": "MiniRAG - A Lightweight RAG system with Small Language Models",
+    "num_pages": 24,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 40,
+    "filename": "[40][ACL-2025] DRAG - Distilling RAG for SLMs from LLMs to Transfer Knowledge and Mitigate Hallucination via Evidence and Graph-based Distillatio.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "title_from_filename": "DRAG - Distilling RAG for SLMs from LLMs to Transfer Knowledge and Mitigate Hallucination via Evidence and Graph-based Distillatio",
+    "num_pages": 21,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 41,
+    "filename": "[41][NAACL-2024] Adaptive-RAG - Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity.pdf",
+    "venue_tag": "NAACL",
+    "year_tag": 2024,
+    "title_from_filename": "Adaptive-RAG - Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+    "num_pages": 15,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 42,
+    "filename": "[42][ICLR-2024] Self-RAG - Learning to Retrieve, Generate, and Critique through Self-Reflection.pdf",
+    "venue_tag": "ICLR",
+    "year_tag": 2024,
+    "title_from_filename": "Self-RAG - Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "num_pages": 30,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 43,
+    "filename": "[43][ICLR-2025] Speculative RAG - Enhancing Retrieval Augmented Generation through Drafting.pdf",
+    "venue_tag": "ICLR",
+    "year_tag": 2025,
+    "title_from_filename": "Speculative RAG - Enhancing Retrieval Augmented Generation through Drafting",
+    "num_pages": 23,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": []
+  },
+  {
+    "index": 44,
+    "filename": "[44][Nature-2026] Synthesizing scientific literature with retrieval-augmented language models.pdf",
+    "venue_tag": "Nature",
+    "year_tag": 2026,
+    "title_from_filename": "Synthesizing scientific literature with retrieval-augmented language models",
+    "num_pages": 53,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2411.14199v1"
+    ]
+  },
+  {
+    "index": 45,
+    "filename": "[45][ACM-CSUR-2026] A Survey on Retrieval-Augmented Text Generation for Large Language Models.pdf",
+    "venue_tag": "ACM-CSUR",
+    "year_tag": 2026,
+    "title_from_filename": "A Survey on Retrieval-Augmented Text Generation for Large Language Models",
+    "num_pages": 37,
+    "detected_dois_in_pdf": [
+      "10.1145/3397271.3401323"
+    ],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2404.10981v2"
+    ]
+  },
+  {
+    "index": 46,
+    "filename": "[46][ACM-TOIS-2026] Modular RAG - Transforming RAG Systems into LEGO-like Reconfigurable Frameworks.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "title_from_filename": "Modular RAG - Transforming RAG Systems into LEGO-like Reconfigurable Frameworks",
+    "num_pages": 17,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2407.21059v1",
+      "arXiv:2309.01219",
+      "arXiv:2312.10997",
+      "arXiv:2312.05708",
+      "arXiv:2303.14524"
+    ]
+  },
+  {
+    "index": 47,
+    "filename": "[47][ACM-CSUR-2026] Towards Trustworthy Retrieval Augmented Generation for Large Language Models - A Survey.pdf",
+    "venue_tag": "ACM-CSUR",
+    "year_tag": 2026,
+    "title_from_filename": "Towards Trustworthy Retrieval Augmented Generation for Large Language Models - A Survey",
+    "num_pages": 49,
+    "detected_dois_in_pdf": [
+      "10.1016/j.chb.2018.03.045",
+      "10.18653/v1/2023.acl-long.117",
+      "10.18653/v1/2024.naacl-long.224",
+      "10.18653/v1/2024.naacl-long",
+      "10.48550/arXiv.2406.14773"
+    ],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2502.06872v1",
+      "arXiv:2310.01558",
+      "arXiv:2312.10997",
+      "arXiv:1905.07830",
+      "arXiv:2406.14773"
+    ]
+  },
+  {
+    "index": 48,
+    "filename": "[48][ACM-CSUR-2026] Beyond Efficiency - A Systematic Survey of Resource-Efficient Large Language Models.pdf",
+    "venue_tag": "ACM-CSUR",
+    "year_tag": 2026,
+    "title_from_filename": "Beyond Efficiency - A Systematic Survey of Resource-Efficient Large Language Models",
+    "num_pages": 70,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2401.00625v4",
+      "arXiv:1606.05250",
+      "arXiv:1806.03822",
+      "arXiv:2205.15237",
+      "arXiv:2011.04006"
+    ]
+  },
+  {
+    "index": 49,
+    "filename": "[49][ACM-TOIS-2025] Large Language Models for Information Retrieval - A Survey.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2025,
+    "title_from_filename": "Large Language Models for Information Retrieval - A Survey",
+    "num_pages": 43,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2308.07107v5"
+    ]
+  },
+  {
+    "index": 50,
+    "filename": "[50][TACL-2023] In-Context Retrieval-Augmented Language Models.pdf",
+    "venue_tag": "TACL",
+    "year_tag": 2023,
+    "title_from_filename": "In-Context Retrieval-Augmented Language Models",
+    "num_pages": 15,
+    "detected_dois_in_pdf": [],
+    "detected_arxiv_in_pdf": [
+      "arXiv:2302.00083v3"
+    ]
+  }
+]

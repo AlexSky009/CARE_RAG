@@ -1,0 +1,112 @@
+[
+  {
+    "index": 41,
+    "exact_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+    "first_author": "Soyeong Jeong",
+    "venue_tag": "NAACL",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "2024 (Published in NAACL-HLT 2024 Volume 1: Long Papers, pp. 7036–7050)",
+    "topic_group": "Query-Complexity-Aware Adaptive RAG Routing",
+    "care_rag_mapping": "Inspires and contrasts with EBUS & CEBP: replaces supervised 770M complexity classifier and slow 27.18s multi-step loops with training-free Shannon-entropy dynamic token budgeting (EBUS) and single-pass bipartite entity-bridge propagation (CEBP) across single-hop and multi-hop QA benchmarks.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 42,
+    "exact_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "first_author": "Akari Asai",
+    "venue_tag": "ICLR",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "2024 (Published as a conference paper at ICLR 2024)",
+    "topic_group": "Self-Reflective Retrieval & Critique-Guided Generation",
+    "care_rag_mapping": "Conceptual precursor to QCTS: decomposes evidence utility into relevance (ISREL), factual support (ISSUP), and usefulness (ISUSE), motivating CARE-RAG to shift multi-criteria evaluation into training-free post-retrieval quantile-calibrated tri-signal scoring (QCTS) plus SFLS without vocabulary expansion or parallel tree decoding.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 43,
+    "exact_title": "Speculative RAG: Enhancing Retrieval Augmented Generation through Drafting",
+    "first_author": "Zilong Wang",
+    "venue_tag": "ICLR",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "2025 (Published as a conference paper at ICLR 2025; pending CrossRef/OpenAlex record check)",
+    "topic_group": "Collaborative Draft-then-Verify RAG & Multi-Perspective Sampling",
+    "care_rag_mapping": "Directly supports SFLS & CEBP and serves as a key 2025 comparison baseline: empirically proves redundancy hurts accuracy (more docs per draft degrades PubHealth from 76.4% to 67.6%) and validates multi-perspective de-duplication, while CARE-RAG achieves single-model training-free submodular selection (SFLS) and deterministic entity bridging (CEBP) within 32GB unified memory.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 44,
+    "exact_title": "Synthesizing scientific literature with retrieval-augmented language models (PDF preprint title: OpenScholar: Synthesizing Scientific Literature with Retrieval-Augmented LMs)",
+    "first_author": "Akari Asai",
+    "venue_tag": "Nature",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2026 (Tagged Nature 2026; local PDF is arXiv:2411.14199v1 dated 2024-11-21 — must verify formal Nature 2026 DOI via CrossRef/OpenAlex before citing)",
+    "topic_group": "Scientific Literature Synthesis & Citation-Grounded RAG",
+    "care_rag_mapping": "High-impact motivation for QCTS, SFLS & EBUS on SLMs: demonstrates that vanilla 8B models with 128K context severely degrade in correctness and citation F1 beyond 10 retrieved passages and suffer a 19.7-point Cite-F1 drop without reranking, justifying fine-grained post-retrieval compression for training-free SLMs.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 45,
+    "exact_title": "A Survey on Retrieval-Augmented Text Generation for Large Language Models (PDF manuscript title: The Survey of Retrieval-Augmented Text Generation in Large Language Models)",
+    "first_author": "Yizheng Huang",
+    "venue_tag": "ACM-CSUR",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2026 (Tagged ACM-CSUR 2026; local PDF is arXiv:2404.10981v2 dated 2024-08-23 — must verify formal 2025–2026 ACM CSUR DOI via CrossRef/OpenAlex)",
+    "topic_group": "IR-Centric RAG Lifecycle Taxonomy & Multi-Dimensional Evaluation Survey",
+    "care_rag_mapping": "Supports overall CARE-RAG motivation, QCTS, SFLS & 4 benchmark suites: highlights BERGEN evidence that 7B–8B SLMs gain disproportionately more from clean retrieval than 70B models, shows naive RRF-4 fusion degrades accuracy due to noisy retrievers (supporting QCTS), and systematizes noise/counterfactual evaluation.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 46,
+    "exact_title": "Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable Frameworks",
+    "first_author": "Yunfan Gao",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2026 (Tagged ACM-TOIS 2026; local PDF is arXiv:2407.21059v1 dated 2024-07-26 — must verify formal 2025–2026 ACM TOIS publication & DOI via CrossRef/OpenAlex)",
+    "topic_group": "Modular RAG Architecture, Operators & Computational Flow Patterns",
+    "care_rag_mapping": "Provides architectural formalism for all four CARE-RAG operators (CEBP, QCTS, SFLS, EBUS): formalizes Post-Retrieval Rerank/Compression/Selection and Orchestration Scheduling, while explicitly noting Selective Context ignores inter-chunk dependencies and chunking causes unclear reference trajectories.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 47,
+    "exact_title": "Towards Trustworthy Retrieval Augmented Generation for Large Language Models: A Survey",
+    "first_author": "Bo Ni",
+    "venue_tag": "ACM-CSUR",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2025/2026 (Tagged ACM-CSUR 2026; local PDF is arXiv:2502.06872v1 dated 2025-02-08 — must verify formal journal DOI via CrossRef/OpenAlex)",
+    "topic_group": "Trustworthy RAG Survey (Reliability, Privacy, Safety, Fairness, Explainability, Accountability)",
+    "care_rag_mapping": "Theoretically grounds QCTS, SFLS & EBUS: connects quantile-based conformal risk control (balancing 1-alpha coverage vs. minimal set size |A_ret|) with resilience against pseudo-relevant answerless noise and counterfactual distractors, while validating on-device privacy preservation.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 48,
+    "exact_title": "Beyond Efficiency: A Systematic Survey of Resource-Efficient Large Language Models",
+    "first_author": "Guangji Bai",
+    "venue_tag": "ACM-CSUR",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "2026 (Tagged ACM-CSUR 2026; local PDF is arXiv:2401.00625v4 dated 2024-12-29 — must verify formal 2025–2026 ACM CSUR DOI via CrossRef/OpenAlex)",
+    "topic_group": "Resource-Efficient LLMs & Dynamic Input Pruning Survey",
+    "care_rag_mapping": "Grounds hardware-efficiency motivation & evaluation metrics for SFLS and EBUS on Apple Silicon 32GB: formalizes O(T^2 d) prefill attention bottleneck, dynamic input pruning (TTFT & latency speedups), compressed-model noise vulnerability, and Pareto optimality across accuracy, TTFT, TPS, and peak memory.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 49,
+    "exact_title": "Large Language Models for Information Retrieval: A Survey",
+    "first_author": "Yutao Zhu",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "2025 (Published in ACM TOIS 2025; local PDF is arXiv:2308.07107v5 updated 2025-09-17 — verify exact ACM TOIS DOI via CrossRef/OpenAlex)",
+    "topic_group": "LLMs for Information Retrieval (Rewriter, Retriever, Reranker, Reader/Compressor & Agents)",
+    "care_rag_mapping": "Comprehensive theoretical backing across CEBP, QCTS, SFLS & EBUS: warns against LLM query-expansion concept drift while highlighting coreference resolution (supporting CEBP), proves lightweight discriminative rerankers rival 20B–154B generative rerankers (supporting QCTS), critiques isolated-passage aggregation (supporting SFLS), and codifies U-shaped positional bias (supporting EBUS).",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 50,
+    "exact_title": "In-Context Retrieval-Augmented Language Models",
+    "first_author": "Ori Ram",
+    "venue_tag": "TACL",
+    "year_tag": 2023,
+    "pdf_verified_year_hint": "2023 (Published in TACL 2023; local PDF is arXiv:2302.00083v3 dated 2023-08-01)",
+    "topic_group": "Training-Free In-Context RALM & LM-Oriented Reranking",
+    "care_rag_mapping": "Foundational training-free RAG precursor motivating CEBP, QCTS & single-pass EBUS: proves frozen 1.5B–6.7B LMs match 2–10x larger LMs via prepended BM25/reranked passages, while exposing stride-4 KV-cache invalidation, single-passage multi-hop blindness, and short-window pronoun coreference loss that CARE-RAG resolves.",
+    "formal_cite_eligible_2025_2026": false
+  }
+]

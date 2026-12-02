@@ -1,0 +1,1620 @@
+[
+  {
+    "doi": "10.3390/app16094400",
+    "title": "EduMSRA: A Multi-Source Educational Research Agent Integrating Retrieval-Augmented Generation and Model Context Protocol for Adaptive Intelligent Tutoring Systems",
+    "authors": [
+      {
+        "given": "Thi-Linh",
+        "family": "Ho"
+      },
+      {
+        "given": "Thanh-Phong",
+        "family": "Lam"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "9",
+    "page": "4400",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16041875",
+    "title": "Context-Aware Code Review Automation: A Retrieval-Augmented Approach",
+    "authors": [
+      {
+        "given": "Büşra",
+        "family": "İçöz"
+      },
+      {
+        "given": "Göksel",
+        "family": "Biricik"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "4",
+    "page": "1875",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16020586",
+    "title": "Schema Retrieval with Embeddings and Vector Stores Using Retrieval-Augmented Generation and LLM-Based SQL Query Generation",
+    "authors": [
+      {
+        "given": "Mehmet",
+        "family": "Bozdemir"
+      },
+      {
+        "given": "Metin",
+        "family": "Bilgin"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "2",
+    "page": "586",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app15084234",
+    "title": "Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications",
+    "authors": [
+      {
+        "given": "Jakub",
+        "family": "Swacha"
+      },
+      {
+        "given": "Michał",
+        "family": "Gracel"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "volume": "15",
+    "issue": "8",
+    "page": "4234",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app15116247",
+    "title": "Retrieval-Augmented Generation to Generate Knowledge Assets and Creation of Action Drivers",
+    "authors": [
+      {
+        "given": "Antony",
+        "family": "James"
+      },
+      {
+        "given": "Marcello",
+        "family": "Trovati"
+      },
+      {
+        "given": "Simon",
+        "family": "Bolton"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "volume": "15",
+    "issue": "11",
+    "page": "6247",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16052244",
+    "title": "Hybrid Retrieval-Augmented Generation: Semantic and Structural Integration for Large Language Model Reasoning",
+    "authors": [
+      {
+        "given": "Hyewon",
+        "family": "Lee"
+      },
+      {
+        "given": "Sungsu",
+        "family": "Lim"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "5",
+    "page": "2244",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app15020524",
+    "title": "Leveraging Retrieval-Augmented Generation for Swahili Language Conversation Systems",
+    "authors": [
+      {
+        "given": "Edmund V.",
+        "family": "Ndimbo"
+      },
+      {
+        "given": "Qin",
+        "family": "Luo"
+      },
+      {
+        "given": "Gimo C.",
+        "family": "Fernando"
+      },
+      {
+        "given": "Xu",
+        "family": "Yang"
+      },
+      {
+        "given": "Bang",
+        "family": "Wang"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "volume": "15",
+    "issue": "2",
+    "page": "524",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app15179398",
+    "title": "An Intelligent Docent System with a Small Large Language Model (sLLM) Based on Retrieval-Augmented Generation (RAG)",
+    "authors": [
+      {
+        "given": "Taemoon",
+        "family": "Jung"
+      },
+      {
+        "given": "Inwhee",
+        "family": "Joe"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "volume": "15",
+    "issue": "17",
+    "page": "9398",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16094533",
+    "title": "TRAG: A Rule Retrieval-Augmented Generation Framework for Emergency Triage",
+    "authors": [
+      {
+        "given": "Luluah",
+        "family": "Alhusain"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "9",
+    "page": "4533",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16020903",
+    "title": "HiSem-RAG: A Hierarchical Semantic-Driven Retrieval-Augmented Generation Method",
+    "authors": [
+      {
+        "given": "Dongju",
+        "family": "Yang"
+      },
+      {
+        "given": "Junming",
+        "family": "Wang"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "2",
+    "page": "903",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app162211184",
+    "title": "A Fine-Tuned Multi-Agent Large Language Model Platform with Retrieval-Augmented Generation for Clinical Case Report Analysis",
+    "authors": [
+      {
+        "given": "Mateusz",
+        "family": "Walo"
+      },
+      {
+        "given": "Dariusz",
+        "family": "Majerek"
+      },
+      {
+        "given": "Izolda",
+        "family": "Gorgol"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "22",
+    "page": "11184",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16010368",
+    "title": "Retrieval-Augmented Generation (RAG) and Large Language Models (LLMs) for Enterprise Knowledge Management and Document Automation: A Systematic Literature Review",
+    "authors": [
+      {
+        "given": "Ehlullah",
+        "family": "Karakurt"
+      },
+      {
+        "given": "Akhan",
+        "family": "Akbulut"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "volume": "16",
+    "issue": "1",
+    "page": "368",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app15158175",
+    "title": "NOVA: A Retrieval-Augmented Generation Assistant in Spanish for Parallel Computing Education with Large Language Models",
+    "authors": [
+      {
+        "given": "Gabriel A.",
+        "family": "León-Paredes"
+      },
+      {
+        "given": "Luis A.",
+        "family": "Alba-Narváez"
+      },
+      {
+        "given": "Kelly D.",
+        "family": "Paltin-Guzmán"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "volume": "15",
+    "issue": "15",
+    "page": "8175",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16136425",
+    "title": "Robustness of Large Vision Language Model Features Under Wireless Channel Degradation for Medical Visual Question Answering",
+    "authors": [
+      {
+        "given": "Merve",
+        "family": "Güllü"
+      },
+      {
+        "given": "Necaattin",
+        "family": "Barışçı"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "13",
+    "page": "6425",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16189003",
+    "title": "A Knowledge Graph-Augmented Large Language Model Framework for Context-Aware Question-Answering and Intelligent Feedback Generation",
+    "authors": [
+      {
+        "given": "Bihter",
+        "family": "Das"
+      },
+      {
+        "given": "Pınar",
+        "family": "Gokcimen"
+      },
+      {
+        "given": "Tunahan",
+        "family": "Gokcimen"
+      },
+      {
+        "given": "Muzeyyen",
+        "family": "Bulut Ozek"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "18",
+    "page": "9003",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16126158",
+    "title": "Med-LLaMA3: Advancing Medical Question-Answering Through Parameter-Efficient Fine-Tuning of Large Language Models",
+    "authors": [
+      {
+        "given": "Mohamed Ahmed Abo",
+        "family": "El-Enen"
+      },
+      {
+        "given": "Sally S.",
+        "family": "Ismail"
+      },
+      {
+        "given": "Taymoor Mohamed",
+        "family": "Nazmy"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "12",
+    "page": "6158",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16199919",
+    "title": "Assessing Graph Data Serialization and Context Selection for Knowledge-Augmented Question Answering with Large Language Models",
+    "authors": [
+      {
+        "given": "Marko",
+        "family": "Horvat"
+      },
+      {
+        "given": "Sven Leo",
+        "family": "Kupres"
+      },
+      {
+        "given": "Marko",
+        "family": "Delimar"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "19",
+    "page": "9919",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16020971",
+    "title": "Building and Validating a Coal Mine Safety Question-Answering System with a Large Language Model Through a Two-Stage Fine-Tuning Method",
+    "authors": [
+      {
+        "given": "Zongyu",
+        "family": "Li"
+      },
+      {
+        "given": "Xingli",
+        "family": "Liu"
+      },
+      {
+        "given": "Shiqun",
+        "family": "Liu"
+      },
+      {
+        "given": "He",
+        "family": "Ma"
+      },
+      {
+        "given": "Gang",
+        "family": "Wu"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "2",
+    "page": "971",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app15073992",
+    "title": "Advancing Multimodal Large Language Models: Optimizing Prompt Engineering Strategies for Enhanced Performance",
+    "authors": [
+      {
+        "given": "Minjun",
+        "family": "Son"
+      },
+      {
+        "given": "Sungjin",
+        "family": "Lee"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "volume": "15",
+    "issue": "7",
+    "page": "3992",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app15179482",
+    "title": "Distance-Based Compression Method for Large Language Models",
+    "authors": [
+      {
+        "given": "Hongxin",
+        "family": "Shen"
+      },
+      {
+        "given": "Baokun",
+        "family": "Hu"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "volume": "15",
+    "issue": "17",
+    "page": "9482",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16104967",
+    "title": "Prompt Engineering for Big Data Analysis Using Large Language Models: A Study for Smart Maintenance in Industry 4.0",
+    "authors": [
+      {
+        "given": "Leonel",
+        "family": "Patrício"
+      },
+      {
+        "given": "Leonilde",
+        "family": "Varela"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "10",
+    "page": "4967",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app152010968",
+    "title": "Large Language Models for Machine Learning Design Assistance: Prompt-Driven Algorithm Selection and Optimization in Diverse Supervised Learning Tasks",
+    "authors": [
+      {
+        "given": "Fidan",
+        "family": "Kaya Gülağız"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "volume": "15",
+    "issue": "20",
+    "page": "10968",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16073552",
+    "title": "Design and Evaluation of a Question-Answering System Based on Knowledge Graph-Augmented Large Language Models in K–12 Artificial Intelligence Curriculum",
+    "authors": [
+      {
+        "given": "Jingxiu",
+        "family": "Huang"
+      },
+      {
+        "given": "Feiyu",
+        "family": "Lai"
+      },
+      {
+        "given": "Zixuan",
+        "family": "Zheng"
+      },
+      {
+        "given": "Ruilin",
+        "family": "Lai"
+      },
+      {
+        "given": "Xingyu",
+        "family": "Chen"
+      },
+      {
+        "given": "Jun",
+        "family": "Tian"
+      },
+      {
+        "given": "Yunxiang",
+        "family": "Zheng"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "7",
+    "page": "3552",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16052221",
+    "title": "DualGraphRAG: A Dual-View Graph-Enhanced Retrieval-Augmented Generation Framework for Reliable and Efficient Question Answering",
+    "authors": [
+      {
+        "given": "Mengqi",
+        "family": "Li"
+      },
+      {
+        "given": "Rufu",
+        "family": "Qin"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "5",
+    "page": "2221",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16209995",
+    "title": "PARM: Passage-Anchored Relation-Aware Multi-Hop Retrieval for Evidence-Grounded Question Answering",
+    "authors": [
+      {
+        "given": "Muzhi",
+        "family": "Wang"
+      },
+      {
+        "given": "Fajie",
+        "family": "Wu"
+      },
+      {
+        "given": "Guangyue",
+        "family": "Jia"
+      },
+      {
+        "given": "Lei",
+        "family": "Han"
+      },
+      {
+        "given": "Ruohan",
+        "family": "Shi"
+      },
+      {
+        "given": "Haozheng",
+        "family": "Zhu"
+      },
+      {
+        "given": "Zhaobo",
+        "family": "Qi"
+      },
+      {
+        "given": "Feng",
+        "family": "Xu"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "20",
+    "page": "9995",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app162110461",
+    "title": "Beyond Answer Accuracy: An Audit-First Framework for Claim-Level Faithfulness Evaluation of Multimodal Retrieval-Augmented Generation in Chest X-Ray Question Answering",
+    "authors": [
+      {
+        "given": "Becky Firomssa",
+        "family": "Gudeta"
+      },
+      {
+        "given": "Saurabh",
+        "family": "Singh"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "21",
+    "page": "10461",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16083966",
+    "title": "ToR-Lite: A Lightweight Semantic Query Decomposition for Multi-Hop Retrieval-Augmented Generation in Cloud-Based AI Systems",
+    "authors": [
+      {
+        "given": "Hee-Kyong",
+        "family": "Yoo"
+      },
+      {
+        "given": "Wonbae",
+        "family": "Kim"
+      },
+      {
+        "given": "Nammee",
+        "family": "Moon"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "8",
+    "page": "3966",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app15126722",
+    "title": "DRKG: Faithful and Interpretable Multi-Hop Knowledge Graph Question Answering via LLM-Guided Reasoning Plans",
+    "authors": [
+      {
+        "given": "Yan",
+        "family": "Chen"
+      },
+      {
+        "given": "Shuai",
+        "family": "Sun"
+      },
+      {
+        "given": "Xiaochun",
+        "family": "Hu"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "volume": "15",
+    "issue": "12",
+    "page": "6722",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app162311604",
+    "title": "Agri-MRAG: Parameter-Enhanced Multimodal Retrieval-Augmented Generation for Agricultural Visual Question Answering",
+    "authors": [
+      {
+        "given": "Fuyong",
+        "family": "Liu"
+      },
+      {
+        "given": "Xiantao",
+        "family": "Lei"
+      },
+      {
+        "given": "Xining",
+        "family": "Zhang"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "23",
+    "page": "11604",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/app16083963",
+    "title": "DMAR: Dynamic Multi-Anchor Retrieval with Structure-Aware Query Reformulation for Knowledge-Augmented Generation",
+    "authors": [
+      {
+        "given": "Zhou",
+        "family": "Lei"
+      },
+      {
+        "given": "Yanqi",
+        "family": "Xu"
+      },
+      {
+        "given": "Shengbo",
+        "family": "Chen"
+      }
+    ],
+    "venue": "Applied Sciences",
+    "year": 2026,
+    "volume": "16",
+    "issue": "8",
+    "page": "3963",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/info17040372",
+    "title": "TSQA: Integrating Text Summarization and Question Answering to Improve Information Retrieval from Documents Using Retrieval-Augmented Generation",
+    "authors": [
+      {
+        "given": "Ahmed Sami",
+        "family": "Jaddoa"
+      },
+      {
+        "given": "Jaber",
+        "family": "Karimpour"
+      },
+      {
+        "given": "Pedram",
+        "family": "Salehpour"
+      }
+    ],
+    "venue": "Information",
+    "year": 2026,
+    "volume": "17",
+    "issue": "4",
+    "page": "372",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/info17020133",
+    "title": "Enhancing Medical Question Answering with LLMs via a Hybrid Retrieval-Augmented Generation Framework",
+    "authors": [
+      {
+        "given": "Bushra",
+        "family": "Aljohani"
+      },
+      {
+        "given": "Tawfeeq",
+        "family": "Alsanoosy"
+      }
+    ],
+    "venue": "Information",
+    "year": 2026,
+    "volume": "17",
+    "issue": "2",
+    "page": "133",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/info17121223",
+    "title": "Dialect-Aware Retrieval-Augmented Generation for Arabic Question Answering: Measuring and Mitigating the Moroccan Darija–MSA Retrieval Gap",
+    "authors": [
+      {
+        "given": "Rania",
+        "family": "Khaoudane"
+      },
+      {
+        "given": "Adnane El",
+        "family": "Amrani"
+      },
+      {
+        "given": "Yousra",
+        "family": "Chtouki"
+      },
+      {
+        "given": "Karim",
+        "family": "Bouzoubaa"
+      },
+      {
+        "given": "Mohammad",
+        "family": "Salman"
+      },
+      {
+        "given": "Hasan Abu",
+        "family": "Hilal"
+      }
+    ],
+    "venue": "Information",
+    "year": 2026,
+    "volume": "17",
+    "issue": "12",
+    "page": "1223",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/info16090766",
+    "title": "Retrieval-Augmented Generation vs. Baseline LLMs: A Multi-Metric Evaluation for Knowledge-Intensive Content",
+    "authors": [
+      {
+        "given": "Aparna",
+        "family": "Vinayan Kozhipuram"
+      },
+      {
+        "given": "Samar",
+        "family": "Shailendra"
+      },
+      {
+        "given": "Rajan",
+        "family": "Kadel"
+      }
+    ],
+    "venue": "Information",
+    "year": 2025,
+    "volume": "16",
+    "issue": "9",
+    "page": "766",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/info16090786",
+    "title": "Analysis of Large Language Models for Company Annual Reports Based on Retrieval-Augmented Generation",
+    "authors": [
+      {
+        "given": "Abhijit",
+        "family": "Mokashi"
+      },
+      {
+        "given": "Bennet",
+        "family": "Puthuparambil"
+      },
+      {
+        "given": "Chaissy",
+        "family": "Daniel"
+      },
+      {
+        "given": "Thomas",
+        "family": "Hanne"
+      }
+    ],
+    "venue": "Information",
+    "year": 2025,
+    "volume": "16",
+    "issue": "9",
+    "page": "786",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/info16090744",
+    "title": "Feasibility Evaluation of Secure Offline Large Language Models with Retrieval-Augmented Generation for CPU-Only Inference",
+    "authors": [
+      {
+        "given": "Erick",
+        "family": "Tyndall"
+      },
+      {
+        "given": "Torrey",
+        "family": "Wagner"
+      },
+      {
+        "given": "Colleen",
+        "family": "Gayheart"
+      },
+      {
+        "given": "Alexandre",
+        "family": "Some"
+      },
+      {
+        "given": "Brent",
+        "family": "Langhals"
+      }
+    ],
+    "venue": "Information",
+    "year": 2025,
+    "volume": "16",
+    "issue": "9",
+    "page": "744",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/info17020138",
+    "title": "FusionGraphRAG: An Adaptive Retrieval-Augmented Generation Framework for Complex Disease Management in the Elderly",
+    "authors": [
+      {
+        "given": "Shaofu",
+        "family": "Lin"
+      },
+      {
+        "given": "Shengze",
+        "family": "Shao"
+      },
+      {
+        "given": "Xiliang",
+        "family": "Liu"
+      },
+      {
+        "given": "Haoru",
+        "family": "Su"
+      }
+    ],
+    "venue": "Information",
+    "year": 2026,
+    "volume": "17",
+    "issue": "2",
+    "page": "138",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/info17070660",
+    "title": "Retrieval-Augmented Generation for Curated Thematic Corpora: A Critical Survey, Bibliometric Evidence, and the ThemePath-RAG Framework",
+    "authors": [
+      {
+        "given": "Winda",
+        "family": "Monika"
+      },
+      {
+        "given": "Deshinta Arrova",
+        "family": "Dewi"
+      },
+      {
+        "given": "Arbi Haza",
+        "family": "Nasution"
+      },
+      {
+        "given": "Aytuğ",
+        "family": "Onan"
+      },
+      {
+        "given": "Yohei",
+        "family": "Murakami"
+      }
+    ],
+    "venue": "Information",
+    "year": 2026,
+    "volume": "17",
+    "issue": "7",
+    "page": "660",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/info17121227",
+    "title": "Score-Distribution Confidence for Adaptive Evidence Budgets in Retrieval-Augmented Generation: An Empirical Study",
+    "authors": [
+      {
+        "given": "Ahmad A.",
+        "family": "AlRababah"
+      },
+      {
+        "given": "Hatem A.",
+        "family": "Almazarqi"
+      }
+    ],
+    "venue": "Information",
+    "year": 2026,
+    "volume": "17",
+    "issue": "12",
+    "page": "1227",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/info17101040",
+    "title": "A Textile Standardization Large Language Model Integrating LoRA Fine-Tuning and Retrieval-Augmented Generation",
+    "authors": [
+      {
+        "given": "Kaili",
+        "family": "Wu"
+      },
+      {
+        "given": "Xiaosi",
+        "family": "Lv"
+      },
+      {
+        "given": "Xiaolong",
+        "family": "Wang"
+      },
+      {
+        "given": "Bin",
+        "family": "Lin"
+      },
+      {
+        "given": "Jinfei",
+        "family": "Ye"
+      },
+      {
+        "given": "Jianping",
+        "family": "Jiang"
+      },
+      {
+        "given": "Guyue",
+        "family": "Zhang"
+      }
+    ],
+    "venue": "Information",
+    "year": 2026,
+    "volume": "17",
+    "issue": "10",
+    "page": "1040",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/electronics15122567",
+    "title": "Private-RAG: A Privacy-Preserving Retrieval-Augmented Generation Method for Large Model Inference",
+    "authors": [
+      {
+        "given": "Qianren",
+        "family": "Yang"
+      },
+      {
+        "given": "Yong",
+        "family": "Li"
+      },
+      {
+        "given": "Xiang",
+        "family": "Ma"
+      }
+    ],
+    "venue": "Electronics",
+    "year": 2026,
+    "volume": "15",
+    "issue": "12",
+    "page": "2567",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/electronics15071409",
+    "title": "Federated Retrieval-Augmented Generation for Cybersecurity in Resource-Constrained IoT and Edge Environments: A Deployment-Oriented Scoping Review",
+    "authors": [
+      {
+        "given": "Hangyu",
+        "family": "He"
+      },
+      {
+        "given": "Xin",
+        "family": "Yuan"
+      },
+      {
+        "given": "Kai",
+        "family": "Wu"
+      },
+      {
+        "given": "Wei",
+        "family": "Ni"
+      }
+    ],
+    "venue": "Electronics",
+    "year": 2026,
+    "volume": "15",
+    "issue": "7",
+    "page": "1409",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/electronics15030555",
+    "title": "Retrieval-Augmented Large Language Model for Clinical Decision Support with a Medical Knowledge Graph",
+    "authors": [
+      {
+        "given": "Fatima",
+        "family": "Saidu"
+      },
+      {
+        "given": "Julie",
+        "family": "Wall"
+      }
+    ],
+    "venue": "Electronics",
+    "year": 2026,
+    "volume": "15",
+    "issue": "3",
+    "page": "555",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/electronics14122472",
+    "title": "Multimedia Graph Codes for Fast and Semantic Retrieval-Augmented Generation",
+    "authors": [
+      {
+        "given": "Stefan",
+        "family": "Wagenpfeil"
+      }
+    ],
+    "venue": "Electronics",
+    "year": 2025,
+    "volume": "14",
+    "issue": "12",
+    "page": "2472",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/electronics15225229",
+    "title": "Security, Privacy, and Trustworthy Design for Retrieval-Augmented Generation Systems",
+    "authors": [
+      {
+        "given": "Abdulrahman Abdullah",
+        "family": "Alghamdi"
+      }
+    ],
+    "venue": "Electronics",
+    "year": 2026,
+    "volume": "15",
+    "issue": "22",
+    "page": "5229",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/electronics14214227",
+    "title": "Evaluating Retrieval-Augmented Generation Variants for Clinical Decision Support: Hallucination Mitigation and Secure On-Premises Deployment",
+    "authors": [
+      {
+        "given": "Krzysztof",
+        "family": "Wołk"
+      }
+    ],
+    "venue": "Electronics",
+    "year": 2025,
+    "volume": "14",
+    "issue": "21",
+    "page": "4227",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/electronics14173488",
+    "title": "Improving GPT-Driven Medical Question Answering Model Using SPARQL–Retrieval-Augmented Generation Techniques",
+    "authors": [
+      {
+        "given": "Abdulelah",
+        "family": "Algosaibi"
+      },
+      {
+        "given": "Abdul Rahaman Wahab",
+        "family": "Sait"
+      }
+    ],
+    "venue": "Electronics",
+    "year": 2025,
+    "volume": "14",
+    "issue": "17",
+    "page": "3488",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/electronics15173778",
+    "title": "Retrieval-Augmented Floor Plan Generation with Pre-Trained Text-to-Image Models: A Saudi Building Code Study",
+    "authors": [
+      {
+        "given": "Fayha",
+        "family": "Almutairy"
+      }
+    ],
+    "venue": "Electronics",
+    "year": 2026,
+    "volume": "15",
+    "issue": "17",
+    "page": "3778",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/electronics15112451",
+    "title": "Benchmarking Large Language Model Inference on Limited-Resource Edge Systems",
+    "authors": [
+      {
+        "given": "Henrikas",
+        "family": "Giedra"
+      },
+      {
+        "given": "Dalius",
+        "family": "Matuzevičius"
+      },
+      {
+        "given": "Tomyslav",
+        "family": "Sledevič"
+      },
+      {
+        "given": "Giga",
+        "family": "Shubitidze"
+      },
+      {
+        "given": "Artūras",
+        "family": "Serackis"
+      }
+    ],
+    "venue": "Electronics",
+    "year": 2026,
+    "volume": "15",
+    "issue": "11",
+    "page": "2451",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.3390/electronics15225289",
+    "title": "STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented Generation on Knowledge Graphs",
+    "authors": [
+      {
+        "given": "Zhenshu",
+        "family": "Zhong"
+      },
+      {
+        "given": "Kan",
+        "family": "Chen"
+      },
+      {
+        "given": "Yechen",
+        "family": "Yin"
+      },
+      {
+        "given": "Song",
+        "family": "Ming"
+      },
+      {
+        "given": "Qian",
+        "family": "Sun"
+      }
+    ],
+    "venue": "Electronics",
+    "year": 2026,
+    "volume": "15",
+    "issue": "22",
+    "page": "5289",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  {
+    "doi": "10.13053/cys-30-3-6608",
+    "title": "A Lightweight Extractive Compression Pipeline for Long-Context Retrieval-Augmented Generation",
+    "authors": [
+      {
+        "given": "Alikhan",
+        "family": "Zhamankhan"
+      },
+      {
+        "given": "Iskander",
+        "family": "Akhmetov"
+      },
+      {
+        "given": "Alex",
+        "family": "Pak"
+      },
+      {
+        "given": "Assel",
+        "family": "Zhaxylykova"
+      },
+      {
+        "given": "Alexander",
+        "family": "Gelbukh"
+      }
+    ],
+    "venue": "Computación y Sistemas",
+    "year": 2026,
+    "volume": "30",
+    "issue": "3",
+    "page": "",
+    "type": "journal-article",
+    "publisher": "Instituto Politecnico Nacional/Centro de Investigacion en Computacion"
+  },
+  {
+    "doi": "10.1109/access.2026.3718025",
+    "title": "SAC-RAG: Semantic Adaptive Context Compression for Retrieval-Augmented Generation",
+    "authors": [
+      {
+        "given": "Deyu",
+        "family": "Zhang"
+      },
+      {
+        "given": "Hongqiang",
+        "family": "Yu"
+      },
+      {
+        "given": "Jinze",
+        "family": "Huo"
+      },
+      {
+        "given": "Mo",
+        "family": "Su"
+      }
+    ],
+    "venue": "IEEE Access",
+    "year": 2026,
+    "volume": "14",
+    "issue": "",
+    "page": "117406-117418",
+    "type": "journal-article",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  {
+    "doi": "10.47833/2025.2.csc.005",
+    "title": "Model context protocol as a possible implementation for the operation of Retrieval-augmented generation",
+    "authors": [
+      {
+        "given": "Kálmán",
+        "family": "Bolla"
+      }
+    ],
+    "venue": "Gradus",
+    "year": 2025,
+    "volume": "12",
+    "issue": "2",
+    "page": "",
+    "type": "journal-article",
+    "publisher": "Neumann Janos Egyetem"
+  },
+  {
+    "doi": "10.7759/cureus.88167",
+    "title": "Context-Aware Retrieval-Augmented Generation for Artificial Intelligence in Urology",
+    "authors": [
+      {
+        "given": "Aadhitya",
+        "family": "Sriram"
+      },
+      {
+        "given": "Maheswaran",
+        "family": "N"
+      },
+      {
+        "given": "Bose",
+        "family": "Sundan"
+      },
+      {
+        "given": "Sriram",
+        "family": "Krishnamoorthy"
+      }
+    ],
+    "venue": "Cureus",
+    "year": 2025,
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "type": "journal-article",
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  {
+    "doi": "10.2308/isys-2025-045",
+    "title": "Auditing Artificial Intelligence: Context Engineering with Retrieval-Augmented Generation",
+    "authors": [
+      {
+        "given": "Mark D.",
+        "family": "Sheldon"
+      }
+    ],
+    "venue": "Journal of Information Systems",
+    "year": 2026,
+    "volume": "40",
+    "issue": "3",
+    "page": "107-133",
+    "type": "journal-article",
+    "publisher": "American Accounting Association"
+  },
+  {
+    "doi": "10.1038/s41598-026-65702-2",
+    "title": "Efficient retrieval-augmented generation via multi-signal token compression",
+    "authors": [
+      {
+        "given": "Faraz",
+        "family": "Masood"
+      },
+      {
+        "given": "Saurav",
+        "family": "Singh"
+      },
+      {
+        "given": "Arman",
+        "family": "Rasool Faridi"
+      },
+      {
+        "given": "Ali Haider",
+        "family": "Shamsan"
+      }
+    ],
+    "venue": "Scientific Reports",
+    "year": 2026,
+    "volume": "16",
+    "issue": "1",
+    "page": "37265",
+    "type": "journal-article",
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  {
+    "doi": "10.21275/sr251104092705",
+    "title": "Retrieval-Augmented Generation: Enhancing AI with Reliable Knowledge.",
+    "authors": [
+      {
+        "given": "Raja",
+        "family": "Patnaik"
+      }
+    ],
+    "venue": "International Journal of Science and Research (IJSR)",
+    "year": 2025,
+    "volume": "",
+    "issue": "",
+    "page": "124-128",
+    "type": "journal-article",
+    "publisher": "International Journal of Science and Research"
+  },
+  {
+    "doi": "10.3389/frai.2026.1861536",
+    "title": "Hierarchical context enhancement for long-tail entity retrieval augmented generation",
+    "authors": [
+      {
+        "given": "Yixuan",
+        "family": "Peng"
+      },
+      {
+        "given": "Kewu",
+        "family": "Pan"
+      }
+    ],
+    "venue": "Frontiers in Artificial Intelligence",
+    "year": 2026,
+    "volume": "9",
+    "issue": "",
+    "page": "1861536",
+    "type": "journal-article",
+    "publisher": "Frontiers Media SA"
+  },
+  {
+    "doi": "10.15276/hait.09.2026.19",
+    "title": "Context-aware educational chatbots via retrieval-augmented generation",
+    "authors": [
+      {
+        "given": "",
+        "family": "The Vinh"
+      },
+      {
+        "given": "",
+        "family": "Thi Khanh Tien"
+      },
+      {
+        "given": "",
+        "family": "Tran Nhat Linh"
+      }
+    ],
+    "venue": "Herald of Advanced Information Technology",
+    "year": 2026,
+    "volume": "9",
+    "issue": "3",
+    "page": "289-306",
+    "type": "journal-article",
+    "publisher": "Odessa Polytechnic National University"
+  },
+  {
+    "doi": "10.20935/acadai8242",
+    "title": "AtomRAG: atomic query decomposition for multi-hop retrieval-augmented generation",
+    "authors": [
+      {
+        "given": "Nikita",
+        "family": "Igolnikov"
+      },
+      {
+        "given": "Noorhan",
+        "family": "Abbas"
+      }
+    ],
+    "venue": "Academia AI and Applications",
+    "year": 2026,
+    "volume": "2",
+    "issue": "2",
+    "page": "",
+    "type": "journal-article",
+    "publisher": "Academia.edu Journals"
+  },
+  {
+    "doi": "10.1051/itmconf/20268403023",
+    "title": "Optimizing Retrieval-Augmented Generation for Small Language Models via Output Alignment",
+    "authors": [
+      {
+        "given": "Runkai",
+        "family": "Dong"
+      }
+    ],
+    "venue": "ITM Web of Conferences",
+    "year": 2026,
+    "volume": "84",
+    "issue": "",
+    "page": "03023",
+    "type": "journal-article",
+    "publisher": "EDP Sciences"
+  },
+  {
+    "doi": "10.66245/jyi.v1.i1.002",
+    "title": "The Impact of Query Decomposition and Cross-Encoder Reranking in Multi-Hop Retrieval-Augmented Generation",
+    "authors": [
+      {
+        "given": "Hail",
+        "family": "Lim"
+      }
+    ],
+    "venue": "Journal of Youth Impact",
+    "year": 2026,
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "type": "journal-article",
+    "publisher": "SixThirty Group"
+  },
+  {
+    "doi": "10.24321/3051.424x.202605",
+    "title": "An Efficient Small Language Model with Retrieval-Augmented Generation for Educational Information Systems",
+    "authors": [
+      {
+        "given": "Sujitkumar",
+        "family": "Chaudhari"
+      }
+    ],
+    "venue": "Journal of Advanced Research in Computational Linguistics: Journal of Computer Science Language",
+    "year": 2026,
+    "volume": "2",
+    "issue": "2",
+    "page": "10-16",
+    "type": "journal-article",
+    "publisher": "Advanced Research Publications"
+  },
+  {
+    "doi": "10.24321/3051.424x.202606",
+    "title": "Retrieval-Augmented Generation for Large Language Models: Architectures, Applications, and Challenges",
+    "authors": [
+      {
+        "given": "Pooja  Deepaksing",
+        "family": "Deshmukh"
+      }
+    ],
+    "venue": "Journal of Advanced Research in Computational Linguistics: Journal of Computer Science Languag",
+    "year": 2026,
+    "volume": "2",
+    "issue": "2",
+    "page": "17-20",
+    "type": "journal-article",
+    "publisher": "Advanced Research Publications"
+  },
+  {
+    "doi": "10.1007/s00117-025-01416-2",
+    "title": "Optimierte Interaktion mit Large Language Models",
+    "authors": [
+      {
+        "given": "Anna",
+        "family": "Fink"
+      },
+      {
+        "given": "Alexander",
+        "family": "Rau"
+      },
+      {
+        "given": "Elmar",
+        "family": "Kotter"
+      },
+      {
+        "given": "Fabian",
+        "family": "Bamberg"
+      },
+      {
+        "given": "Maximilian Frederik",
+        "family": "Russe"
+      }
+    ],
+    "venue": "Die Radiologie",
+    "year": 2025,
+    "volume": "65",
+    "issue": "4",
+    "page": "235-242",
+    "type": "journal-article",
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  {
+    "doi": "10.56975/ijvra.v4i6.707942",
+    "title": "MINDMATRIX: A RETRIEVAL-AUGMENTED GENERATION FRAMEWORK FOR MULTI-CLASS MENTAL HEALTH RISK ASSESSMENT USING LARGE LANGUAGE MODELS",
+    "authors": [
+      {
+        "given": "Rama",
+        "family": "Krishna Biradar"
+      },
+      {
+        "given": "Dr.",
+        "family": "B Harikrishna"
+      }
+    ],
+    "venue": "International Journal of Versatile Research and Analysis",
+    "year": 2026,
+    "volume": "4",
+    "issue": "6",
+    "page": "",
+    "type": "journal-article",
+    "publisher": "IJ Research Organization"
+  }
+]

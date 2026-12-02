@@ -1,0 +1,55 @@
+% Figure 1: Three-Paradigm Comparison for Edge SLM-RAG (Pure TikZ Vector Graphic)
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    >=Latex,
+    card/.style={draw=black!55, rounded corners=4pt, line width=0.65pt, inner sep=6pt},
+    hdr/.style={rounded corners=2.5pt, inner sep=3.5pt, font=\sffamily\bfseries\footnotesize, align=center},
+    sentgood/.style={draw=teal!70!black, fill=teal!10, rounded corners=2pt, inner sep=3pt, text width=4.15cm, font=\sffamily\scriptsize},
+    sentnoise/.style={draw=red!65!black, fill=red!7, rounded corners=2pt, inner sep=3pt, text width=4.15cm, font=\sffamily\scriptsize},
+    sentdup/.style={draw=orange!75!black, fill=orange!10, rounded corners=2pt, inner sep=3pt, text width=4.15cm, font=\sffamily\scriptsize},
+    sentbroken/.style={draw=purple!70!black, fill=purple!8, rounded corners=2pt, inner sep=3pt, text width=4.15cm, font=\sffamily\scriptsize},
+    outcome/.style={rounded corners=3pt, inner sep=4pt, text width=4.15cm, align=center, font=\sffamily\bfseries\scriptsize}
+]
+
+% --- Column (a): Coarse Chunk Reranking ---
+\node[card, fill=gray!4, minimum width=4.65cm, minimum height=7.4cm] (colA) at (0,0) {};
+\node[hdr, fill=red!14, text=red!55!black, minimum width=4.35cm] at (0, 3.25) {(a) Coarse Chunk Top-$K$ RAG};
+
+\node[sentnoise] (a1) at (0, 2.25) {[Doc 1] Background trivia \& unrelated discography ($\sim$180 tok)...};
+\node[sentgood]  (a2) at (0, 1.15) {[Doc 1] \textbf{Hop-1}: \textit{Inception} was directed by Christopher Nolan.};
+\node[sentdup]   (a3) at (0, 0.10) {[Doc 3] \textbf{Clone}: Nolan served as director of \textit{Inception} (2010).};
+\node[sentnoise] (a4) at (0, -0.95) {[Doc 5] \textit{He} won awards... \textcolor{red!70!black}{(buried in middle noise)}};
+\node[outcome, fill=red!12, draw=red!60!black, text=red!50!black] at (0, -2.55) {
+    75\%--85\% Distractor \& Clone Tokens\\
+    Lost-in-the-Middle + Slow Prefill
+};
+
+% --- Column (b): Token-Level Pruning ---
+\node[card, fill=gray!4, minimum width=4.65cm, minimum height=7.4cm] (colB) at (5.05,0) {};
+\node[hdr, fill=orange!18, text=orange!55!black, minimum width=4.35cm] at (5.05, 3.25) {(b) Token-Level Compression};
+
+\node[sentbroken] (b1) at (5.05, 2.15) {\texttt{Inception 2010 sci-fi film} \sout{\texttt{directed by}} \texttt{Christopher Nolan...}};
+\node[sentbroken] (b2) at (5.05, 0.90) {\sout{\texttt{His younger}} \texttt{brother Jonathan Nolan born} \sout{\texttt{6}} \texttt{June 1976...}};
+\node[sentdup]    (b3) at (5.05, -0.35) {\texttt{Nolan director Inception film} \textcolor{orange!65!black}{(retains cross-chunk clones)}};
+\node[outcome, fill=orange!14, draw=orange!70!black, text=orange!50!black] at (5.05, -2.55) {
+    Broken Syntax \& Lost Relations\\
+    SLM Entity Hallucination Risk
+};
+
+% --- Column (c): CARE-RAG (Ours) ---
+\node[card, fill=blue!3, draw=blue!60!black, line width=0.9pt, minimum width=4.75cm, minimum height=7.4cm] (colC) at (10.15,0) {};
+\node[hdr, fill=blue!16, text=blue!60!black, minimum width=4.45cm] at (10.15, 3.25) {(c) CARE-RAG (Ours)};
+
+\node[sentgood, draw=blue!70!black, fill=blue!8] (c1) at (10.15, 2.20) {\textbf{Primacy Head} [Inception]: Directed by \textbf{Christopher Nolan} (Hop-1).};
+\node[sentgood, draw=teal!75!black, fill=teal!9] (c2) at (10.15, 0.95) {\textbf{Bridged Context} [C. Nolan]: His brother \textbf{Jonathan Nolan} writes...};
+\node[sentgood, draw=blue!70!black, fill=blue!8] (c3) at (10.15, -0.30) {\textbf{Recency Tail} [J. Nolan]: Jonathan Nolan was born \textbf{6 June 1976}.};
+\node[outcome, fill=teal!14, draw=teal!70!black, text=teal!45!black] at (10.15, -2.55) {
+    Intact Discourse + Zero Clones\\
+    Entropy Budgeted $\rightarrow$ High F1 \& Fast
+};
+
+% Bridge indicator arrow inside CARE-RAG
+\draw[->, thick, blue!65!black] (c1.south) -- node[right, font=\sffamily\tiny, text=blue!65!black] {Entity Bridge} (c2.north);
+\draw[->, thick, teal!65!black] (c2.south) -- node[right, font=\sffamily\tiny, text=teal!65!black] {2nd-Step Bridge} (c3.north);
+
+\end{tikzpicture}

@@ -1,0 +1,682 @@
+{
+  "Qwen2.5-1.5B-Instruct-4bit": {
+    "Full_TopK": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_Full_TopK",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 38.0,
+          "f1": 49.387826062826065,
+          "sub_em": 42.0,
+          "avg_context_tokens": 1394.29,
+          "avg_prompt_tokens": 1489.23,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 327.667415
+        },
+        "2wikimultihopqa": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_Full_TopK",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 34.0,
+          "f1": 42.14388528138528,
+          "sub_em": 40.0,
+          "avg_context_tokens": 1029.17,
+          "avg_prompt_tokens": 1119.965,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 263.540005
+        },
+        "musique": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_Full_TopK",
+          "dataset": "musique",
+          "n": 200,
+          "em": 23.0,
+          "f1": 30.896239725187094,
+          "sub_em": 24.5,
+          "avg_context_tokens": 1550.37,
+          "avg_prompt_tokens": 1646.185,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 361.557325
+        },
+        "triviaqa": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_Full_TopK",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 59.0,
+          "f1": 67.4270202020202,
+          "sub_em": 67.0,
+          "avg_context_tokens": 1941.2,
+          "avg_prompt_tokens": 2034.83,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 432.197085
+        }
+      },
+      "macro_em": 38.5,
+      "macro_f1": 47.46374281785466,
+      "macro_context_tokens": 1478.7575,
+      "macro_latency_ms": 346.2404575
+    },
+    "Cross_Chunk_Top4": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 45.5,
+          "f1": 61.26940836940837,
+          "sub_em": 52.0,
+          "avg_context_tokens": 505.32,
+          "avg_prompt_tokens": 600.265,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 266.224945
+        },
+        "2wikimultihopqa": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 36.0,
+          "f1": 43.32162698412698,
+          "sub_em": 40.5,
+          "avg_context_tokens": 531.755,
+          "avg_prompt_tokens": 622.545,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 279.91476
+        },
+        "musique": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "musique",
+          "n": 200,
+          "em": 23.0,
+          "f1": 31.927886002886,
+          "sub_em": 26.5,
+          "avg_context_tokens": 561.49,
+          "avg_prompt_tokens": 657.31,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 278.49345
+        },
+        "triviaqa": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 61.5,
+          "f1": 69.71349206349207,
+          "sub_em": 68.0,
+          "avg_context_tokens": 786.54,
+          "avg_prompt_tokens": 880.155,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 310.34453
+        }
+      },
+      "macro_em": 41.5,
+      "macro_f1": 51.55810335497836,
+      "macro_context_tokens": 596.27625,
+      "macro_latency_ms": 283.74442125
+    },
+    "CARE_RAG": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_CARE_RAG",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 45.0,
+          "f1": 60.002438248026486,
+          "sub_em": 50.5,
+          "avg_context_tokens": 351.85,
+          "avg_prompt_tokens": 446.795,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 360.39916
+        },
+        "2wikimultihopqa": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_CARE_RAG",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 37.5,
+          "f1": 44.55880369630369,
+          "sub_em": 42.0,
+          "avg_context_tokens": 354.76,
+          "avg_prompt_tokens": 445.545,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 366.54345
+        },
+        "musique": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_CARE_RAG",
+          "dataset": "musique",
+          "n": 200,
+          "em": 25.0,
+          "f1": 33.16269841269841,
+          "sub_em": 27.5,
+          "avg_context_tokens": 362.5,
+          "avg_prompt_tokens": 458.305,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 366.06572500000004
+        },
+        "triviaqa": {
+          "method": "Qwen2.5-1.5B-Instruct-4bit_CARE_RAG",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 62.0,
+          "f1": 68.87821067821068,
+          "sub_em": 68.0,
+          "avg_context_tokens": 370.15,
+          "avg_prompt_tokens": 463.255,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 362.25202999999993
+        }
+      },
+      "macro_em": 42.375,
+      "macro_f1": 51.65053775880982,
+      "macro_context_tokens": 359.81500000000005,
+      "macro_latency_ms": 363.81509124999997
+    }
+  },
+  "Qwen2.5-3B-Instruct-4bit": {
+    "Full_TopK": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Qwen2.5-3B-Instruct-4bit_Full_TopK",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 47.5,
+          "f1": 57.77985347985348,
+          "sub_em": 50.0,
+          "avg_context_tokens": 1394.29,
+          "avg_prompt_tokens": 1489.23,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 734.126795
+        },
+        "2wikimultihopqa": {
+          "method": "Qwen2.5-3B-Instruct-4bit_Full_TopK",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 33.0,
+          "f1": 40.44107281607282,
+          "sub_em": 37.0,
+          "avg_context_tokens": 1029.17,
+          "avg_prompt_tokens": 1119.965,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 580.627375
+        },
+        "musique": {
+          "method": "Qwen2.5-3B-Instruct-4bit_Full_TopK",
+          "dataset": "musique",
+          "n": 200,
+          "em": 17.5,
+          "f1": 27.629809079809082,
+          "sub_em": 20.0,
+          "avg_context_tokens": 1550.37,
+          "avg_prompt_tokens": 1646.185,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 797.836215
+        },
+        "triviaqa": {
+          "method": "Qwen2.5-3B-Instruct-4bit_Full_TopK",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 63.0,
+          "f1": 70.95714285714286,
+          "sub_em": 69.0,
+          "avg_context_tokens": 1941.2,
+          "avg_prompt_tokens": 2034.83,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 958.12097
+        }
+      },
+      "macro_em": 40.25,
+      "macro_f1": 49.20196955821956,
+      "macro_context_tokens": 1478.7575,
+      "macro_latency_ms": 767.6778387500001
+    },
+    "Cross_Chunk_Top4": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Qwen2.5-3B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 49.5,
+          "f1": 59.93906926406926,
+          "sub_em": 52.0,
+          "avg_context_tokens": 505.32,
+          "avg_prompt_tokens": 600.265,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 444.48925
+        },
+        "2wikimultihopqa": {
+          "method": "Qwen2.5-3B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 35.5,
+          "f1": 43.66874098124098,
+          "sub_em": 40.0,
+          "avg_context_tokens": 531.755,
+          "avg_prompt_tokens": 622.545,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 467.99135500000006
+        },
+        "musique": {
+          "method": "Qwen2.5-3B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "musique",
+          "n": 200,
+          "em": 20.5,
+          "f1": 28.899747474747475,
+          "sub_em": 21.5,
+          "avg_context_tokens": 561.49,
+          "avg_prompt_tokens": 657.31,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 466.94721000000004
+        },
+        "triviaqa": {
+          "method": "Qwen2.5-3B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 63.0,
+          "f1": 71.16984126984127,
+          "sub_em": 70.0,
+          "avg_context_tokens": 786.54,
+          "avg_prompt_tokens": 880.155,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 558.731945
+        }
+      },
+      "macro_em": 42.125,
+      "macro_f1": 50.91934974747475,
+      "macro_context_tokens": 596.27625,
+      "macro_latency_ms": 484.53994
+    },
+    "CARE_RAG": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Qwen2.5-3B-Instruct-4bit_CARE_RAG",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 57.5,
+          "f1": 67.82002164502164,
+          "sub_em": 60.5,
+          "avg_context_tokens": 351.85,
+          "avg_prompt_tokens": 446.795,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 496.9349100000001
+        },
+        "2wikimultihopqa": {
+          "method": "Qwen2.5-3B-Instruct-4bit_CARE_RAG",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 35.0,
+          "f1": 43.092586580086575,
+          "sub_em": 37.5,
+          "avg_context_tokens": 354.76,
+          "avg_prompt_tokens": 445.545,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 506.38712499999997
+        },
+        "musique": {
+          "method": "Qwen2.5-3B-Instruct-4bit_CARE_RAG",
+          "dataset": "musique",
+          "n": 200,
+          "em": 26.0,
+          "f1": 35.55248917748918,
+          "sub_em": 27.0,
+          "avg_context_tokens": 362.5,
+          "avg_prompt_tokens": 458.305,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 504.590355
+        },
+        "triviaqa": {
+          "method": "Qwen2.5-3B-Instruct-4bit_CARE_RAG",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 62.0,
+          "f1": 70.20595238095238,
+          "sub_em": 69.0,
+          "avg_context_tokens": 370.15,
+          "avg_prompt_tokens": 463.255,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 497.4610799999999
+        }
+      },
+      "macro_em": 45.125,
+      "macro_f1": 54.16776244588745,
+      "macro_context_tokens": 359.81500000000005,
+      "macro_latency_ms": 501.3433675
+    }
+  },
+  "Qwen2.5-7B-Instruct-4bit": {
+    "Full_TopK": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Qwen2.5-7B-Instruct-4bit_Full_TopK",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 54.0,
+          "f1": 65.52017427017427,
+          "sub_em": 57.5,
+          "avg_context_tokens": 1394.29,
+          "avg_prompt_tokens": 1489.23,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 1719.59156
+        },
+        "2wikimultihopqa": {
+          "method": "Qwen2.5-7B-Instruct-4bit_Full_TopK",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 39.5,
+          "f1": 48.90986652236652,
+          "sub_em": 44.5,
+          "avg_context_tokens": 1029.17,
+          "avg_prompt_tokens": 1119.965,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 1348.77981
+        },
+        "musique": {
+          "method": "Qwen2.5-7B-Instruct-4bit_Full_TopK",
+          "dataset": "musique",
+          "n": 200,
+          "em": 26.0,
+          "f1": 35.60052973342447,
+          "sub_em": 29.0,
+          "avg_context_tokens": 1550.37,
+          "avg_prompt_tokens": 1646.185,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 1896.09397
+        },
+        "triviaqa": {
+          "method": "Qwen2.5-7B-Instruct-4bit_Full_TopK",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 75.0,
+          "f1": 82.13650793650794,
+          "sub_em": 81.0,
+          "avg_context_tokens": 1941.2,
+          "avg_prompt_tokens": 2034.83,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 2287.7225900000003
+        }
+      },
+      "macro_em": 48.625,
+      "macro_f1": 58.0417696156183,
+      "macro_context_tokens": 1478.7575,
+      "macro_latency_ms": 1813.0469825
+    },
+    "Cross_Chunk_Top4": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Qwen2.5-7B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 53.5,
+          "f1": 67.24336219336219,
+          "sub_em": 60.5,
+          "avg_context_tokens": 505.32,
+          "avg_prompt_tokens": 600.265,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 884.3833050000001
+        },
+        "2wikimultihopqa": {
+          "method": "Qwen2.5-7B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 38.5,
+          "f1": 47.763060550560546,
+          "sub_em": 44.0,
+          "avg_context_tokens": 531.755,
+          "avg_prompt_tokens": 622.545,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 922.9349849999999
+        },
+        "musique": {
+          "method": "Qwen2.5-7B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "musique",
+          "n": 200,
+          "em": 29.0,
+          "f1": 39.9724025974026,
+          "sub_em": 32.0,
+          "avg_context_tokens": 561.49,
+          "avg_prompt_tokens": 657.31,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 953.90094
+        },
+        "triviaqa": {
+          "method": "Qwen2.5-7B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 71.0,
+          "f1": 78.94126984126983,
+          "sub_em": 79.5,
+          "avg_context_tokens": 786.54,
+          "avg_prompt_tokens": 880.155,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 1172.68417
+        }
+      },
+      "macro_em": 48.0,
+      "macro_f1": 58.48002379564879,
+      "macro_context_tokens": 596.27625,
+      "macro_latency_ms": 983.4758499999999
+    },
+    "CARE_RAG": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Qwen2.5-7B-Instruct-4bit_CARE_RAG",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 55.5,
+          "f1": 69.89080086580087,
+          "sub_em": 63.5,
+          "avg_context_tokens": 351.85,
+          "avg_prompt_tokens": 446.795,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 839.4055400000001
+        },
+        "2wikimultihopqa": {
+          "method": "Qwen2.5-7B-Instruct-4bit_CARE_RAG",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 41.5,
+          "f1": 50.07674963924964,
+          "sub_em": 47.0,
+          "avg_context_tokens": 354.76,
+          "avg_prompt_tokens": 445.545,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 854.9822099999999
+        },
+        "musique": {
+          "method": "Qwen2.5-7B-Instruct-4bit_CARE_RAG",
+          "dataset": "musique",
+          "n": 200,
+          "em": 35.5,
+          "f1": 47.09069512358987,
+          "sub_em": 40.0,
+          "avg_context_tokens": 362.5,
+          "avg_prompt_tokens": 458.305,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 868.0127650000001
+        },
+        "triviaqa": {
+          "method": "Qwen2.5-7B-Instruct-4bit_CARE_RAG",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 67.0,
+          "f1": 75.49007936507937,
+          "sub_em": 75.0,
+          "avg_context_tokens": 370.15,
+          "avg_prompt_tokens": 463.255,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 846.69213
+        }
+      },
+      "macro_em": 49.875,
+      "macro_f1": 60.637081248429936,
+      "macro_context_tokens": 359.81500000000005,
+      "macro_latency_ms": 852.2731612499999
+    }
+  },
+  "Llama-3.2-3B-Instruct-4bit": {
+    "Full_TopK": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Llama-3.2-3B-Instruct-4bit_Full_TopK",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 44.0,
+          "f1": 58.427962723550955,
+          "sub_em": 50.0,
+          "avg_context_tokens": 1329.13,
+          "avg_prompt_tokens": 1445.445,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 628.285415
+        },
+        "2wikimultihopqa": {
+          "method": "Llama-3.2-3B-Instruct-4bit_Full_TopK",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 31.0,
+          "f1": 40.99319985569985,
+          "sub_em": 37.0,
+          "avg_context_tokens": 972.15,
+          "avg_prompt_tokens": 1084.755,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 459.72593499999994
+        },
+        "musique": {
+          "method": "Llama-3.2-3B-Instruct-4bit_Full_TopK",
+          "dataset": "musique",
+          "n": 200,
+          "em": 25.0,
+          "f1": 35.460350841968484,
+          "sub_em": 29.0,
+          "avg_context_tokens": 1471.485,
+          "avg_prompt_tokens": 1589.035,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 681.536875
+        },
+        "triviaqa": {
+          "method": "Llama-3.2-3B-Instruct-4bit_Full_TopK",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 68.5,
+          "f1": 76.54444444444444,
+          "sub_em": 76.0,
+          "avg_context_tokens": 1875.835,
+          "avg_prompt_tokens": 1990.825,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 873.121005
+        }
+      },
+      "macro_em": 42.125,
+      "macro_f1": 52.85648946641594,
+      "macro_context_tokens": 1412.15,
+      "macro_latency_ms": 660.6673074999999
+    },
+    "Cross_Chunk_Top4": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Llama-3.2-3B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 51.5,
+          "f1": 65.23873626373626,
+          "sub_em": 57.0,
+          "avg_context_tokens": 480.855,
+          "avg_prompt_tokens": 597.175,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 375.96067999999997
+        },
+        "2wikimultihopqa": {
+          "method": "Llama-3.2-3B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 35.5,
+          "f1": 46.02258436008436,
+          "sub_em": 41.5,
+          "avg_context_tokens": 501.765,
+          "avg_prompt_tokens": 614.365,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 372.39160000000004
+        },
+        "musique": {
+          "method": "Llama-3.2-3B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "musique",
+          "n": 200,
+          "em": 25.5,
+          "f1": 35.54509803921569,
+          "sub_em": 29.5,
+          "avg_context_tokens": 533.015,
+          "avg_prompt_tokens": 650.57,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 386.43994
+        },
+        "triviaqa": {
+          "method": "Llama-3.2-3B-Instruct-4bit_Cross_Chunk_Top4",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 69.5,
+          "f1": 77.64206349206349,
+          "sub_em": 78.5,
+          "avg_context_tokens": 757.99,
+          "avg_prompt_tokens": 872.965,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 492.2195999999999
+        }
+      },
+      "macro_em": 45.5,
+      "macro_f1": 56.112120538774946,
+      "macro_context_tokens": 568.40625,
+      "macro_latency_ms": 406.752955
+    },
+    "CARE_RAG": {
+      "datasets": {
+        "hotpotqa": {
+          "method": "Llama-3.2-3B-Instruct-4bit_CARE_RAG",
+          "dataset": "hotpotqa",
+          "n": 200,
+          "em": 52.0,
+          "f1": 67.13034188034187,
+          "sub_em": 58.0,
+          "avg_context_tokens": 336.17,
+          "avg_prompt_tokens": 452.49,
+          "avg_full_tokens": 1394.29,
+          "avg_latency_ms": 438.80129
+        },
+        "2wikimultihopqa": {
+          "method": "Llama-3.2-3B-Instruct-4bit_CARE_RAG",
+          "dataset": "2wikimultihopqa",
+          "n": 200,
+          "em": 37.0,
+          "f1": 47.143217893217894,
+          "sub_em": 43.5,
+          "avg_context_tokens": 337.635,
+          "avg_prompt_tokens": 450.23,
+          "avg_full_tokens": 1029.17,
+          "avg_latency_ms": 420.68818
+        },
+        "musique": {
+          "method": "Llama-3.2-3B-Instruct-4bit_CARE_RAG",
+          "dataset": "musique",
+          "n": 200,
+          "em": 33.5,
+          "f1": 43.131526251526246,
+          "sub_em": 37.5,
+          "avg_context_tokens": 346.455,
+          "avg_prompt_tokens": 463.995,
+          "avg_full_tokens": 1550.37,
+          "avg_latency_ms": 432.402795
+        },
+        "triviaqa": {
+          "method": "Llama-3.2-3B-Instruct-4bit_CARE_RAG",
+          "dataset": "triviaqa",
+          "n": 200,
+          "em": 71.0,
+          "f1": 77.96984126984127,
+          "sub_em": 79.0,
+          "avg_context_tokens": 358.145,
+          "avg_prompt_tokens": 472.61,
+          "avg_full_tokens": 1941.2,
+          "avg_latency_ms": 453.02728499999995
+        }
+      },
+      "macro_em": 48.375,
+      "macro_f1": 58.843731823731815,
+      "macro_context_tokens": 344.60125,
+      "macro_latency_ms": 436.22988749999996
+    }
+  }
+}

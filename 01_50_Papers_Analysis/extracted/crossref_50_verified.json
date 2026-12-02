@@ -1,0 +1,2076 @@
+[
+  {
+    "index": 1,
+    "filename": "[01][IEEE-TKDE-2026] Dynamic Prompt Compression for Efficient Inference of Large Language Models.pdf",
+    "venue_tag": "IEEE-TKDE",
+    "year_tag": 2026,
+    "title_from_filename": "Dynamic Prompt Compression for Efficient Inference of Large Language Models",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2504.11004v1",
+      "arXiv:2409.13035",
+      "arXiv:2412.07448",
+      "arXiv:1707.06347",
+      "arXiv:2407.21783"
+    ],
+    "crossref_match": {
+      "doi": "10.1109/tkde.2026.3669558",
+      "title": "Dynamic Prompt Compression for Efficient Inference of Large Language Models",
+      "authors": [
+        {
+          "given": "Jinwu",
+          "family": "Hu"
+        },
+        {
+          "given": "Wei",
+          "family": "Zhang"
+        },
+        {
+          "given": "Yufeng",
+          "family": "Wang"
+        },
+        {
+          "given": "Yu",
+          "family": "Hu"
+        },
+        {
+          "given": "Bin",
+          "family": "Xiao"
+        },
+        {
+          "given": "Mingkui",
+          "family": "Tan"
+        },
+        {
+          "given": "Qing",
+          "family": "Du"
+        }
+      ],
+      "venue": "IEEE Transactions on Knowledge and Data Engineering",
+      "year": 2026,
+      "volume": "38",
+      "issue": "5",
+      "page": "2731-2744",
+      "type": "journal-article",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 2,
+    "filename": "[02][ACM-TOIS-2025] FIT-RAG - Black-Box RAG with Factual Information and Token Reduction.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2025,
+    "title_from_filename": "FIT-RAG - Black-Box RAG with Factual Information and Token Reduction",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2403.14374v1",
+      "arXiv:1704.00051",
+      "arXiv:2207.05221",
+      "arXiv:2001.08361",
+      "arXiv:2303.13375"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3676957",
+      "title": "FIT-RAG: Black-Box RAG with Factual Information and Token Reduction",
+      "authors": [
+        {
+          "given": "Yuren",
+          "family": "Mao"
+        },
+        {
+          "given": "Xuemei",
+          "family": "Dong"
+        },
+        {
+          "given": "Wenyi",
+          "family": "Xu"
+        },
+        {
+          "given": "Yunjun",
+          "family": "Gao"
+        },
+        {
+          "given": "Bin",
+          "family": "Wei"
+        },
+        {
+          "given": "Ying",
+          "family": "Zhang"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2025,
+      "volume": "43",
+      "issue": "2",
+      "page": "1-27",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 3,
+    "filename": "[03][ACM-TOIS-2026] TeaRAG - A Token-Efficient Agentic Retrieval-Augmented Generation Framework.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "title_from_filename": "TeaRAG - A Token-Efficient Agentic Retrieval-Augmented Generation Framework",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2511.05385v2",
+      "arXiv:2505.04588",
+      "arXiv:2503.12854",
+      "arXiv:2410.20753",
+      "arXiv:2504.14870"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3818621",
+      "title": "TeaRAG: A Token-Efficient Agentic Retrieval-Augmented Generation Framework",
+      "authors": [
+        {
+          "given": "Chao",
+          "family": "Zhang"
+        },
+        {
+          "given": "Yuhao",
+          "family": "Wang"
+        },
+        {
+          "given": "Derong",
+          "family": "Xu"
+        },
+        {
+          "given": "Haoxin",
+          "family": "Zhang"
+        },
+        {
+          "given": "Yuanjie",
+          "family": "Lyu"
+        },
+        {
+          "given": "Yuhao",
+          "family": "Chen"
+        },
+        {
+          "given": "Shuochen",
+          "family": "Liu"
+        },
+        {
+          "given": "Tong",
+          "family": "Xu"
+        },
+        {
+          "given": "Xiangyu",
+          "family": "Zhao"
+        },
+        {
+          "given": "Yan",
+          "family": "Gao"
+        },
+        {
+          "given": "Yao",
+          "family": "Hu"
+        },
+        {
+          "given": "Enhong",
+          "family": "Chen"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2026,
+      "volume": "44",
+      "issue": "6",
+      "page": "1-35",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 4,
+    "filename": "[04][IPM-2024] SelfCP - Compressing over-limit prompt via the frozen large language model itself.pdf",
+    "venue_tag": "IPM",
+    "year_tag": 2024,
+    "title_from_filename": "SelfCP - Compressing over-limit prompt via the frozen large language model itself",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2405.17052v2",
+      "arXiv:2210.03162",
+      "arXiv:2203.08913",
+      "arXiv:2302.08081",
+      "arXiv:2205.01068"
+    ],
+    "crossref_match": {
+      "doi": "10.1016/j.ipm.2024.103873",
+      "title": "SelfCP: Compressing over-limit prompt via the frozen large language model itself",
+      "authors": [
+        {
+          "given": "Jun",
+          "family": "Gao"
+        },
+        {
+          "given": "Ziqiang",
+          "family": "Cao"
+        },
+        {
+          "given": "Wenjie",
+          "family": "Li"
+        }
+      ],
+      "venue": "Information Processing &amp; Management",
+      "year": 2024,
+      "volume": "61",
+      "issue": "6",
+      "page": "103873",
+      "type": "journal-article",
+      "publisher": "Elsevier BV",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 5,
+    "filename": "[05][TACL-2024] FINCH - Prompt-guided Key-Value Cache Compression for Large Language Models.pdf",
+    "venue_tag": "TACL",
+    "year_tag": 2024,
+    "title_from_filename": "FINCH - Prompt-guided Key-Value Cache Compression for Large Language Models",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2408.00167v2",
+      "arXiv:1908.10084",
+      "arXiv:1701.03185",
+      "arXiv:2302.13971",
+      "arXiv:2307.09288"
+    ],
+    "crossref_match": {
+      "doi": "10.1162/tacl_a_00716",
+      "title": "FINCH: Prompt-guided Key-Value Cache Compression for Large Language Models",
+      "authors": [
+        {
+          "given": "Giulio",
+          "family": "Corallo"
+        },
+        {
+          "given": "Paolo",
+          "family": "Papotti"
+        }
+      ],
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "year": 2024,
+      "volume": "12",
+      "issue": "",
+      "page": "1517-1532",
+      "type": "journal-article",
+      "publisher": "MIT Press",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 6,
+    "filename": "[06][ACL-2024] LLMLingua-2 - Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2024,
+    "title_from_filename": "LLMLingua-2 - Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2024.findings-acl.57",
+      "title": "LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression",
+      "authors": [
+        {
+          "given": "Zhuoshi",
+          "family": "Pan"
+        },
+        {
+          "given": "Qianhui",
+          "family": "Wu"
+        },
+        {
+          "given": "Huiqiang",
+          "family": "Jiang"
+        },
+        {
+          "given": "Menglin",
+          "family": "Xia"
+        },
+        {
+          "given": "Xufang",
+          "family": "Luo"
+        },
+        {
+          "given": "Jue",
+          "family": "Zhang"
+        },
+        {
+          "given": "Qingwei",
+          "family": "Lin"
+        },
+        {
+          "given": "Victor",
+          "family": "Rühle"
+        },
+        {
+          "given": "Yuqing",
+          "family": "Yang"
+        },
+        {
+          "given": "Chin-Yew",
+          "family": "Lin"
+        },
+        {
+          "given": "H. Vicky",
+          "family": "Zhao"
+        },
+        {
+          "given": "Lili",
+          "family": "Qiu"
+        },
+        {
+          "given": "Dongmei",
+          "family": "Zhang"
+        }
+      ],
+      "venue": "Findings of the Association for Computational Linguistics ACL 2024",
+      "year": 2024,
+      "volume": "",
+      "issue": "",
+      "page": "963-981",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 7,
+    "filename": "[07][ACL-2024] LongLLMLingua - Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2024,
+    "title_from_filename": "LongLLMLingua - Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2024.acl-long.91",
+      "title": "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression",
+      "authors": [
+        {
+          "given": "Huiqiang",
+          "family": "Jiang"
+        },
+        {
+          "given": "Qianhui",
+          "family": "Wu"
+        },
+        {
+          "given": "Xufang",
+          "family": "Luo"
+        },
+        {
+          "given": "Dongsheng",
+          "family": "Li"
+        },
+        {
+          "given": "Chin-Yew",
+          "family": "Lin"
+        },
+        {
+          "given": "Yuqing",
+          "family": "Yang"
+        },
+        {
+          "given": "Lili",
+          "family": "Qiu"
+        }
+      ],
+      "venue": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "year": 2024,
+      "volume": "",
+      "issue": "",
+      "page": "1658-1677",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 8,
+    "filename": "[08][EMNLP-2023] LLMLingua - Compressing Prompts for Accelerated Inference of Large Language Models.pdf",
+    "venue_tag": "EMNLP",
+    "year_tag": 2023,
+    "title_from_filename": "LLMLingua - Compressing Prompts for Accelerated Inference of Large Language Models",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2023.emnlp-main.825",
+      "title": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+      "authors": [
+        {
+          "given": "Huiqiang",
+          "family": "Jiang"
+        },
+        {
+          "given": "Qianhui",
+          "family": "Wu"
+        },
+        {
+          "given": "Chin-Yew",
+          "family": "Lin"
+        },
+        {
+          "given": "Yuqing",
+          "family": "Yang"
+        },
+        {
+          "given": "Lili",
+          "family": "Qiu"
+        }
+      ],
+      "venue": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+      "year": 2023,
+      "volume": "",
+      "issue": "",
+      "page": "13358-13376",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 9,
+    "filename": "[09][ICLR-2024] RECOMP - Improving Retrieval-Augmented LMs with Compression and Selective Augmentation.pdf",
+    "venue_tag": "ICLR",
+    "year_tag": 2024,
+    "title_from_filename": "RECOMP - Improving Retrieval-Augmented LMs with Compression and Selective Augmentation",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": null
+  },
+  {
+    "index": 10,
+    "filename": "[10][ACL-2025] EXIT - Context-Aware Extractive Compression for Enhancing Retrieval-Augmented Generation.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "title_from_filename": "EXIT - Context-Aware Extractive Compression for Enhancing Retrieval-Augmented Generation",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2025.findings-acl.253",
+      "title": "EXIT: Context-Aware Extractive Compression for Enhancing Retrieval-Augmented Generation",
+      "authors": [
+        {
+          "given": "Taeho",
+          "family": "Hwang"
+        },
+        {
+          "given": "Sukmin",
+          "family": "Cho"
+        },
+        {
+          "given": "Soyeong",
+          "family": "Jeong"
+        },
+        {
+          "given": "Hoyun",
+          "family": "Song"
+        },
+        {
+          "given": "SeungYoon",
+          "family": "Han"
+        },
+        {
+          "given": "Jong C.",
+          "family": "Park"
+        }
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: ACL 2025",
+      "year": 2025,
+      "volume": "",
+      "issue": "",
+      "page": "4895-4924",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 11,
+    "filename": "[11][ICLR-2025] Provence - efficient and robust context pruning for retrieval-augmented generation.pdf",
+    "venue_tag": "ICLR",
+    "year_tag": 2025,
+    "title_from_filename": "Provence - efficient and robust context pruning for retrieval-augmented generation",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": null
+  },
+  {
+    "index": 12,
+    "filename": "[12][EMNLP-2024] CompAct - Compressing Retrieved Documents Actively for Question Answering.pdf",
+    "venue_tag": "EMNLP",
+    "year_tag": 2024,
+    "title_from_filename": "CompAct - Compressing Retrieved Documents Actively for Question Answering",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2024.emnlp-main.1194",
+      "title": "CompAct: Compressing Retrieved Documents Actively for Question Answering",
+      "authors": [
+        {
+          "given": "Chanwoong",
+          "family": "Yoon"
+        },
+        {
+          "given": "Taewhoo",
+          "family": "Lee"
+        },
+        {
+          "given": "Hyeon",
+          "family": "Hwang"
+        },
+        {
+          "given": "Minbyul",
+          "family": "Jeong"
+        },
+        {
+          "given": "Jaewoo",
+          "family": "Kang"
+        }
+      ],
+      "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing",
+      "year": 2024,
+      "volume": "",
+      "issue": "",
+      "page": "21424-21439",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 13,
+    "filename": "[13][EMNLP-2025] AttnComp - Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation.pdf",
+    "venue_tag": "EMNLP",
+    "year_tag": 2025,
+    "title_from_filename": "AttnComp - Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2025.findings-emnlp.449",
+      "title": "AttnComp: Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation",
+      "authors": [
+        {
+          "given": "Lvzhou",
+          "family": "Luo"
+        },
+        {
+          "given": "Yixuan",
+          "family": "Cao"
+        },
+        {
+          "given": "Ping",
+          "family": "Luo"
+        }
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2025",
+      "year": 2025,
+      "volume": "",
+      "issue": "",
+      "page": "8456-8472",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 14,
+    "filename": "[14][ACL-2025] Perception Compressor - A Training-Free Prompt Compression Framework in Long Context Scenarios.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "title_from_filename": "Perception Compressor - A Training-Free Prompt Compression Framework in Long Context Scenarios",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2025.findings-naacl.229",
+      "title": "Perception Compressor: A Training-Free Prompt Compression Framework in Long Context Scenarios",
+      "authors": [
+        {
+          "given": "Jiwei",
+          "family": "Tang"
+        },
+        {
+          "given": "Jin",
+          "family": "Xu"
+        },
+        {
+          "given": "Tingwei",
+          "family": "Lu"
+        },
+        {
+          "given": "Zhicheng",
+          "family": "Zhang"
+        },
+        {
+          "given": "YimingZhao",
+          "family": "YimingZhao"
+        },
+        {
+          "given": "LinHai",
+          "family": "LinHai"
+        },
+        {
+          "given": "Hai-Tao",
+          "family": "Zheng"
+        }
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: NAACL 2025",
+      "year": 2025,
+      "volume": "",
+      "issue": "",
+      "page": "4093-4108",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 15,
+    "filename": "[15][AAAI-2025] Prompt Compression with Context-Aware Sentence Encoding for Fast and Improved LLM Inference.pdf",
+    "venue_tag": "AAAI",
+    "year_tag": 2025,
+    "title_from_filename": "Prompt Compression with Context-Aware Sentence Encoding for Fast and Improved LLM Inference",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2409.01227v3",
+      "arXiv:2308.14508",
+      "arXiv:2404.05961",
+      "arXiv:2004.05150",
+      "arXiv:2310.05029"
+    ],
+    "crossref_match": {
+      "doi": "10.1609/aaai.v39i23.34639",
+      "title": "Prompt Compression with Context-Aware Sentence Encoding for Fast and Improved LLM Inference",
+      "authors": [
+        {
+          "given": "Barys",
+          "family": "Liskavets"
+        },
+        {
+          "given": "Maxim",
+          "family": "Ushakov"
+        },
+        {
+          "given": "Shuvendu",
+          "family": "Roy"
+        },
+        {
+          "given": "Mark",
+          "family": "Klibanov"
+        },
+        {
+          "given": "Ali",
+          "family": "Etemad"
+        },
+        {
+          "given": "Shane K.",
+          "family": "Luke"
+        }
+      ],
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "year": 2025,
+      "volume": "39",
+      "issue": "23",
+      "page": "24595-24604",
+      "type": "journal-article",
+      "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 16,
+    "filename": "[16][ACM-TOIS-2023] An Analysis of Fusion Functions for Hybrid Retrieval.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "title_from_filename": "An Analysis of Fusion Functions for Hybrid Retrieval",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2210.11934v2"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3596512",
+      "title": "An Analysis of Fusion Functions for Hybrid Retrieval",
+      "authors": [
+        {
+          "given": "Sebastian",
+          "family": "Bruch"
+        },
+        {
+          "given": "Siyu",
+          "family": "Gai"
+        },
+        {
+          "given": "Amir",
+          "family": "Ingber"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2024,
+      "volume": "42",
+      "issue": "1",
+      "page": "1-35",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 17,
+    "filename": "[17][ACM-TOIS-2023] A Dense Representation Framework for Lexical and Semantic Matching.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "title_from_filename": "A Dense Representation Framework for Lexical and Semantic Matching",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2206.09912v2",
+      "arXiv:2010.02666",
+      "arXiv:2203.13088",
+      "arXiv:2112.09118",
+      "arXiv:2106.14807"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3582426",
+      "title": "A Dense Representation Framework for Lexical and Semantic Matching",
+      "authors": [
+        {
+          "given": "Sheng-Chieh",
+          "family": "Lin"
+        },
+        {
+          "given": "Jimmy",
+          "family": "Lin"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2023,
+      "volume": "41",
+      "issue": "4",
+      "page": "1-29",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 18,
+    "filename": "[18][ACM-TOIS-2023] PARADE - Passage Representation Aggregation forDocument Reranking.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "title_from_filename": "PARADE - Passage Representation Aggregation forDocument Reranking",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2008.09093v2"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3600088",
+      "title": "PARADE: Passage Representation Aggregation forDocument Reranking",
+      "authors": [
+        {
+          "given": "Canjia",
+          "family": "Li"
+        },
+        {
+          "given": "Andrew",
+          "family": "Yates"
+        },
+        {
+          "given": "Sean",
+          "family": "MacAvaney"
+        },
+        {
+          "given": "Ben",
+          "family": "He"
+        },
+        {
+          "given": "Yingfei",
+          "family": "Sun"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2024,
+      "volume": "42",
+      "issue": "2",
+      "page": "1-26",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 19,
+    "filename": "[19][ACM-TOIS-2023] The Power of Selecting Key Blocks with Local Pre-ranking for Long Document Information Retrieval.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2023,
+    "title_from_filename": "The Power of Selecting Key Blocks with Local Pre-ranking for Long Document Information Retrieval",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2111.09852v3",
+      "arXiv:2001.04451",
+      "arXiv:2008.09093",
+      "arXiv:1907.11692",
+      "arXiv:2010.12523"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3568394",
+      "title": "The Power of Selecting Key Blocks with Local Pre-ranking for Long Document Information Retrieval",
+      "authors": [
+        {
+          "given": "Minghan",
+          "family": "Li"
+        },
+        {
+          "given": "Diana Nicoleta",
+          "family": "Popa"
+        },
+        {
+          "given": "Johan",
+          "family": "Chagnon"
+        },
+        {
+          "given": "Yagmur Gizem",
+          "family": "Cinar"
+        },
+        {
+          "given": "Eric",
+          "family": "Gaussier"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2023,
+      "volume": "41",
+      "issue": "3",
+      "page": "1-35",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 20,
+    "filename": "[20][ACM-TOIS-2024] Dense Text Retrieval Based on Pretrained Language Models - A Survey.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2024,
+    "title_from_filename": "Dense Text Retrieval Based on Pretrained Language Models - A Survey",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2211.14876v1",
+      "arXiv:2104.10129",
+      "arXiv:2109.06157",
+      "arXiv:2211.07886"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3637870",
+      "title": "Dense Text Retrieval Based on Pretrained Language Models: A Survey",
+      "authors": [
+        {
+          "given": "Wayne Xin",
+          "family": "Zhao"
+        },
+        {
+          "given": "Jing",
+          "family": "Liu"
+        },
+        {
+          "given": "Ruiyang",
+          "family": "Ren"
+        },
+        {
+          "given": "Ji-Rong",
+          "family": "Wen"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2024,
+      "volume": "42",
+      "issue": "4",
+      "page": "1-60",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 21,
+    "filename": "[21][ESWA-2026] LLM-confidence reranker - A training-free approach for enhancing retrieval-augmented generation systems.pdf",
+    "venue_tag": "ESWA",
+    "year_tag": 2026,
+    "title_from_filename": "LLM-confidence reranker - A training-free approach for enhancing retrieval-augmented generation systems",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2602.13571v1"
+    ],
+    "crossref_match": {
+      "doi": "10.1016/j.eswa.2026.131627",
+      "title": "LLM-confidence reranker: A training-free approach for enhancing retrieval-augmented generation systems",
+      "authors": [
+        {
+          "given": "Zhipeng",
+          "family": "Song"
+        },
+        {
+          "given": "Xiangyu",
+          "family": "Kong"
+        },
+        {
+          "given": "Xinrui",
+          "family": "Bao"
+        },
+        {
+          "given": "Yizhi",
+          "family": "Zhou"
+        },
+        {
+          "given": "Jiulong",
+          "family": "Jiao"
+        },
+        {
+          "given": "Sitong",
+          "family": "Liu"
+        },
+        {
+          "given": "Yuhang",
+          "family": "Zhou"
+        },
+        {
+          "given": "Heng",
+          "family": "Qi"
+        }
+      ],
+      "venue": "Expert Systems with Applications",
+      "year": 2026,
+      "volume": "314",
+      "issue": "",
+      "page": "131627",
+      "type": "journal-article",
+      "publisher": "Elsevier BV",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 22,
+    "filename": "[22][IEEE-TKDE-2025] Atomic Fact Decomposition Helps Attributed Question Answering.pdf",
+    "venue_tag": "IEEE-TKDE",
+    "year_tag": 2025,
+    "title_from_filename": "Atomic Fact Decomposition Helps Attributed Question Answering",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2410.16708v2"
+    ],
+    "crossref_match": {
+      "doi": "10.1109/tkde.2025.3608716",
+      "title": "Atomic Fact Decomposition Helps Attributed Question Answering",
+      "authors": [
+        {
+          "given": "Zhichao",
+          "family": "Yan"
+        },
+        {
+          "given": "Jiapu",
+          "family": "Wang"
+        },
+        {
+          "given": "Jiaoyan",
+          "family": "Chen"
+        },
+        {
+          "given": "Xiaoli",
+          "family": "Li"
+        },
+        {
+          "given": "Jiye",
+          "family": "Liang"
+        },
+        {
+          "given": "Ru",
+          "family": "Li"
+        },
+        {
+          "given": "Jeff Z.",
+          "family": "Pan"
+        }
+      ],
+      "venue": "IEEE Transactions on Knowledge and Data Engineering",
+      "year": 2025,
+      "volume": "37",
+      "issue": "12",
+      "page": "6959-6972",
+      "type": "journal-article",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 23,
+    "filename": "[23][SIGIR-2024] C-Pack - Packed Resources For General Chinese Embeddings.pdf",
+    "venue_tag": "SIGIR",
+    "year_tag": 2024,
+    "title_from_filename": "C-Pack - Packed Resources For General Chinese Embeddings",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2309.07597v5",
+      "arXiv:2301.03988",
+      "arXiv:2211.09260",
+      "arXiv:2108.13897",
+      "arXiv:1508.05326"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3626772.3657878",
+      "title": "C-Pack: Packed Resources For General Chinese Embeddings",
+      "authors": [
+        {
+          "given": "Shitao",
+          "family": "Xiao"
+        },
+        {
+          "given": "Zheng",
+          "family": "Liu"
+        },
+        {
+          "given": "Peitian",
+          "family": "Zhang"
+        },
+        {
+          "given": "Niklas",
+          "family": "Muennighoff"
+        },
+        {
+          "given": "Defu",
+          "family": "Lian"
+        },
+        {
+          "given": "Jian-Yun",
+          "family": "Nie"
+        }
+      ],
+      "venue": "Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval",
+      "year": 2024,
+      "volume": "",
+      "issue": "",
+      "page": "641-649",
+      "type": "proceedings-article",
+      "publisher": "ACM",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 24,
+    "filename": "[24][ACL-2024] M3-Embedding - Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2024,
+    "title_from_filename": "M3-Embedding - Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2024.findings-acl.137",
+      "title": "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+      "authors": [
+        {
+          "given": "Jianlyu",
+          "family": "Chen"
+        },
+        {
+          "given": "Shitao",
+          "family": "Xiao"
+        },
+        {
+          "given": "Peitian",
+          "family": "Zhang"
+        },
+        {
+          "given": "Kun",
+          "family": "Luo"
+        },
+        {
+          "given": "Defu",
+          "family": "Lian"
+        },
+        {
+          "given": "Zheng",
+          "family": "Liu"
+        }
+      ],
+      "venue": "Findings of the Association for Computational Linguistics ACL 2024",
+      "year": 2024,
+      "volume": "",
+      "issue": "",
+      "page": "2318-2335",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 25,
+    "filename": "[25][NeurIPS-2024] RankRAG - Unifying Context Ranking with Retrieval-Augmented Generation in LLMs.pdf",
+    "venue_tag": "NeurIPS",
+    "year_tag": 2024,
+    "title_from_filename": "RankRAG - Unifying Context Ranking with Retrieval-Augmented Generation in LLMs",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2407.02485v1"
+    ],
+    "crossref_match": {
+      "doi": "10.52202/079017-3850",
+      "title": "RankRAG: Unifying Context Ranking with Retrieval-Augmented Generation in LLMs",
+      "authors": [
+        {
+          "given": "Yue",
+          "family": "Yu"
+        },
+        {
+          "given": "Wei",
+          "family": "Ping"
+        },
+        {
+          "given": "Zihan",
+          "family": "Liu"
+        },
+        {
+          "given": "Boxin",
+          "family": "Wang"
+        },
+        {
+          "given": "Jiaxuan",
+          "family": "You"
+        },
+        {
+          "given": "Chao",
+          "family": "Zhang"
+        },
+        {
+          "given": "Mohammad",
+          "family": "Shoeybi"
+        },
+        {
+          "given": "Bryan",
+          "family": "Catanzaro"
+        }
+      ],
+      "venue": "Advances in Neural Information Processing Systems 37",
+      "year": 2024,
+      "volume": "",
+      "issue": "",
+      "page": "121156-121184",
+      "type": "proceedings-article",
+      "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 26,
+    "filename": "[26][ACL-2025] Shifting from Ranking to Set Selection for Retrieval Augmented Generation.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "title_from_filename": "Shifting from Ranking to Set Selection for Retrieval Augmented Generation",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2025.acl-long.861",
+      "title": "Shifting from Ranking to Set Selection for Retrieval Augmented Generation",
+      "authors": [
+        {
+          "given": "Dahyun",
+          "family": "Lee"
+        },
+        {
+          "given": "Yongrae",
+          "family": "Jo"
+        },
+        {
+          "given": "Haeju",
+          "family": "Park"
+        },
+        {
+          "given": "Moontae",
+          "family": "Lee"
+        }
+      ],
+      "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "year": 2025,
+      "volume": "",
+      "issue": "",
+      "page": "17606-17619",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 27,
+    "filename": "[27][TACL-2024] Lost in the Middle - How Language Models Use Long Contexts.pdf",
+    "venue_tag": "TACL",
+    "year_tag": 2024,
+    "title_from_filename": "Lost in the Middle - How Language Models Use Long Contexts",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2307.03172v3"
+    ],
+    "crossref_match": {
+      "doi": "10.1162/tacl_a_00638",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": [
+        {
+          "given": "Nelson F.",
+          "family": "Liu"
+        },
+        {
+          "given": "Kevin",
+          "family": "Lin"
+        },
+        {
+          "given": "John",
+          "family": "Hewitt"
+        },
+        {
+          "given": "Ashwin",
+          "family": "Paranjape"
+        },
+        {
+          "given": "Michele",
+          "family": "Bevilacqua"
+        },
+        {
+          "given": "Fabio",
+          "family": "Petroni"
+        },
+        {
+          "given": "Percy",
+          "family": "Liang"
+        }
+      ],
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "year": 2024,
+      "volume": "12",
+      "issue": "",
+      "page": "157-173",
+      "type": "journal-article",
+      "publisher": "MIT Press",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 28,
+    "filename": "[28][TACL-2024] Toward Robust RALMs - Revealing the Impact of Imperfect Retrieval on Retrieval-Augmented Language Models.pdf",
+    "venue_tag": "TACL",
+    "year_tag": 2024,
+    "title_from_filename": "Toward Robust RALMs - Revealing the Impact of Imperfect Retrieval on Retrieval-Augmented Language Models",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2410.15107v1"
+    ],
+    "crossref_match": {
+      "doi": "10.1162/tacl_a_00724",
+      "title": "Toward Robust RALMs: Revealing the Impact of Imperfect Retrieval on Retrieval-Augmented Language Models",
+      "authors": [
+        {
+          "given": "Seong-Il",
+          "family": "Park"
+        },
+        {
+          "given": "Jay-Yoon",
+          "family": "Lee"
+        }
+      ],
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "year": 2024,
+      "volume": "12",
+      "issue": "",
+      "page": "1686-1702",
+      "type": "journal-article",
+      "publisher": "MIT Press",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 29,
+    "filename": "[29][TACL-2026] Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems.pdf",
+    "venue_tag": "TACL",
+    "year_tag": 2026,
+    "title_from_filename": "Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2411.01101v3"
+    ],
+    "crossref_match": {
+      "doi": "10.1162/tacl.a.625",
+      "title": "<i>Self-Consistency Falls Short!</i>\n                    The Adverse Effects of Positional Bias on Long-Context Problems",
+      "authors": [
+        {
+          "given": "Adam",
+          "family": "Byerly"
+        },
+        {
+          "given": "Daniel",
+          "family": "Khashabi"
+        }
+      ],
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "year": 2026,
+      "volume": "14",
+      "issue": "",
+      "page": "292-317",
+      "type": "journal-article",
+      "publisher": "MIT Press",
+      "match_similarity": 0.9787
+    }
+  },
+  {
+    "index": 30,
+    "filename": "[30][ACM-TOIS-2026] U-NIAH - Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "title_from_filename": "U-NIAH - Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2503.00353v1",
+      "arXiv:2412.15204",
+      "arXiv:2404.06283",
+      "arXiv:2304.11062",
+      "arXiv:2306.15595"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3786609",
+      "title": "U-NIAH: Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack",
+      "authors": [
+        {
+          "given": "Yunfan",
+          "family": "Gao"
+        },
+        {
+          "given": "Yun",
+          "family": "Xiong"
+        },
+        {
+          "given": "Wenlong",
+          "family": "Wu"
+        },
+        {
+          "given": "Bohan",
+          "family": "Li"
+        },
+        {
+          "given": "Yijie",
+          "family": "Zhong"
+        },
+        {
+          "given": "Haofen",
+          "family": "Wang"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2026,
+      "volume": "44",
+      "issue": "3",
+      "page": "1-30",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 31,
+    "filename": "[31][CL-2026] Evaluation Framework for Highlight Explanations of Context Utilization in Language Models.pdf",
+    "venue_tag": "CL",
+    "year_tag": 2026,
+    "title_from_filename": "Evaluation Framework for Highlight Explanations of Context Utilization in Language Models",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2510.02629v3"
+    ],
+    "crossref_match": {
+      "doi": "10.1162/coli.a.621",
+      "title": "Evaluation Framework for Highlight Explanations of Context Utilization in Language Models",
+      "authors": [
+        {
+          "given": "Jingyi",
+          "family": "Sun"
+        },
+        {
+          "given": "Pepa",
+          "family": "Atanasova"
+        },
+        {
+          "given": "Sagnik Ray",
+          "family": "Choudhury"
+        },
+        {
+          "given": "Sekh Mainul",
+          "family": "Islam"
+        },
+        {
+          "given": "Isabelle",
+          "family": "Augenstein"
+        }
+      ],
+      "venue": "Computational Linguistics",
+      "year": 2026,
+      "volume": "52",
+      "issue": "3",
+      "page": "1207-1241",
+      "type": "journal-article",
+      "publisher": "MIT Press",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 32,
+    "filename": "[32][ICML-2023] Large Language Models Can Be Easily Distracted by Irrelevant Context.pdf",
+    "venue_tag": "ICML",
+    "year_tag": 2023,
+    "title_from_filename": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": null
+  },
+  {
+    "index": 33,
+    "filename": "[33][EMNLP-2025] How Is LLM Reasoning Distracted by Irrelevant Context - An Analysis Using a Controlled Benchmark.pdf",
+    "venue_tag": "EMNLP",
+    "year_tag": 2025,
+    "title_from_filename": "How Is LLM Reasoning Distracted by Irrelevant Context - An Analysis Using a Controlled Benchmark",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2025.emnlp-main.674",
+      "title": "How Is LLM Reasoning Distracted by Irrelevant Context? An Analysis Using a Controlled Benchmark",
+      "authors": [
+        {
+          "given": "Minglai",
+          "family": "Yang"
+        },
+        {
+          "given": "Ethan",
+          "family": "Huang"
+        },
+        {
+          "given": "Liang",
+          "family": "Zhang"
+        },
+        {
+          "given": "Mihai",
+          "family": "Surdeanu"
+        },
+        {
+          "given": "William Yang",
+          "family": "Wang"
+        },
+        {
+          "given": "Liangming",
+          "family": "Pan"
+        }
+      ],
+      "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing",
+      "year": 2025,
+      "volume": "",
+      "issue": "",
+      "page": "13340-13358",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 34,
+    "filename": "[34][SIGIR-2024] The Power of Noise - Redefining Retrieval for RAG Systems.pdf",
+    "venue_tag": "SIGIR",
+    "year_tag": 2024,
+    "title_from_filename": "The Power of Noise - Redefining Retrieval for RAG Systems",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2401.14887v4",
+      "arXiv:2311.16867",
+      "arXiv:2310.11511",
+      "arXiv:2304.08177",
+      "arXiv:2401.08281"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3626772.3657834",
+      "title": "The Power of Noise: Redefining Retrieval for RAG Systems",
+      "authors": [
+        {
+          "given": "Florin",
+          "family": "Cuconasu"
+        },
+        {
+          "given": "Giovanni",
+          "family": "Trappolini"
+        },
+        {
+          "given": "Federico",
+          "family": "Siciliano"
+        },
+        {
+          "given": "Simone",
+          "family": "Filice"
+        },
+        {
+          "given": "Cesare",
+          "family": "Campagnano"
+        },
+        {
+          "given": "Yoelle",
+          "family": "Maarek"
+        },
+        {
+          "given": "Nicola",
+          "family": "Tonellotto"
+        },
+        {
+          "given": "Fabrizio",
+          "family": "Silvestri"
+        }
+      ],
+      "venue": "Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval",
+      "year": 2024,
+      "volume": "",
+      "issue": "",
+      "page": "719-729",
+      "type": "proceedings-article",
+      "publisher": "ACM",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 35,
+    "filename": "[35][ICLR-2024] Making Retrieval-Augmented Language Models Robust to Irrelevant Context.pdf",
+    "venue_tag": "ICLR",
+    "year_tag": 2024,
+    "title_from_filename": "Making Retrieval-Augmented Language Models Robust to Irrelevant Context",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": null
+  },
+  {
+    "index": 36,
+    "filename": "[36][EMNLP-2024] Chain-of-Note - Enhancing Robustness in Retrieval-Augmented Language Models.pdf",
+    "venue_tag": "EMNLP",
+    "year_tag": 2024,
+    "title_from_filename": "Chain-of-Note - Enhancing Robustness in Retrieval-Augmented Language Models",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2024.emnlp-main.813",
+      "title": "Chain-of-Note: Enhancing Robustness in Retrieval-Augmented Language Models",
+      "authors": [
+        {
+          "given": "Wenhao",
+          "family": "Yu"
+        },
+        {
+          "given": "Hongming",
+          "family": "Zhang"
+        },
+        {
+          "given": "Xiaoman",
+          "family": "Pan"
+        },
+        {
+          "given": "Peixin",
+          "family": "Cao"
+        },
+        {
+          "given": "Kaixin",
+          "family": "Ma"
+        },
+        {
+          "given": "Jian",
+          "family": "Li"
+        },
+        {
+          "given": "Hongwei",
+          "family": "Wang"
+        },
+        {
+          "given": "Dong",
+          "family": "Yu"
+        }
+      ],
+      "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing",
+      "year": 2024,
+      "volume": "",
+      "issue": "",
+      "page": "14672-14685",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 37,
+    "filename": "[37][ACM-TOIS-2025] Query Performance Prediction Using Relevance Judgments Generated by Large Language Models.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2025,
+    "title_from_filename": "Query Performance Prediction Using Relevance Judgments Generated by Large Language Models",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2404.01012v3",
+      "arXiv:2306.11270",
+      "arXiv:2411.06877",
+      "arXiv:2310.07712",
+      "arXiv:2302.13971"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3736402",
+      "title": "Query Performance Prediction Using Relevance Judgments Generated by Large Language Models",
+      "authors": [
+        {
+          "given": "Chuan",
+          "family": "Meng"
+        },
+        {
+          "given": "Negar",
+          "family": "Arabzadeh"
+        },
+        {
+          "given": "Arian",
+          "family": "Askari"
+        },
+        {
+          "given": "Mohammad",
+          "family": "Aliannejadi"
+        },
+        {
+          "given": "Maarten de",
+          "family": "Rijke"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2025,
+      "volume": "43",
+      "issue": "4",
+      "page": "1-35",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 38,
+    "filename": "[38][ACM-TOIS-2026] Direct Retrieval-augmented Optimization - Synergizing Knowledge Selection and Language Models.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "title_from_filename": "Direct Retrieval-augmented Optimization - Synergizing Knowledge Selection and Language Models",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2505.03075v1",
+      "arXiv:2204.07496",
+      "arXiv:2301.12652",
+      "arXiv:2406.14891",
+      "arXiv:2307.09288"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3795527",
+      "title": "Direct Retrieval-augmented Optimization: Synergizing Knowledge Selection and Language Models",
+      "authors": [
+        {
+          "given": "Zhengliang",
+          "family": "Shi"
+        },
+        {
+          "given": "Lingyong",
+          "family": "Yan"
+        },
+        {
+          "given": "Weiwei",
+          "family": "Sun"
+        },
+        {
+          "given": "Yue",
+          "family": "Feng"
+        },
+        {
+          "given": "Pengjie",
+          "family": "Ren"
+        },
+        {
+          "given": "Xinyu",
+          "family": "Ma"
+        },
+        {
+          "given": "Shuaiqiang",
+          "family": "Wang"
+        },
+        {
+          "given": "Dawei",
+          "family": "Yin"
+        },
+        {
+          "given": "Maarten",
+          "family": "de Rijke"
+        },
+        {
+          "given": "Zhaochun",
+          "family": "Ren"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2026,
+      "volume": "44",
+      "issue": "4",
+      "page": "1-30",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 39,
+    "filename": "[39][ACL-2026] MiniRAG - A Lightweight RAG system with Small Language Models.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2026,
+    "title_from_filename": "MiniRAG - A Lightweight RAG system with Small Language Models",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2026.acl-long.1721",
+      "title": "MiniRAG: A Lightweight RAG system with Small Language Models",
+      "authors": [
+        {
+          "given": "Tianyu",
+          "family": "Fan"
+        },
+        {
+          "given": "Jingyuan",
+          "family": "Wang"
+        },
+        {
+          "given": "Xubin",
+          "family": "Ren"
+        },
+        {
+          "given": "Chao",
+          "family": "Huang"
+        }
+      ],
+      "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "year": 2026,
+      "volume": "",
+      "issue": "",
+      "page": "37121-37144",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 40,
+    "filename": "[40][ACL-2025] DRAG - Distilling RAG for SLMs from LLMs to Transfer Knowledge and Mitigate Hallucination via Evidence and Graph-based Distillatio.pdf",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "title_from_filename": "DRAG - Distilling RAG for SLMs from LLMs to Transfer Knowledge and Mitigate Hallucination via Evidence and Graph-based Distillatio",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2025.acl-long.358",
+      "title": "DRAG: Distilling RAG for SLMs from LLMs to Transfer Knowledge and Mitigate Hallucination via Evidence and Graph-based Distillation",
+      "authors": [
+        {
+          "given": "Jennifer",
+          "family": "Chen"
+        },
+        {
+          "given": "Aidar",
+          "family": "Myrzakhan"
+        },
+        {
+          "given": "Yaxin",
+          "family": "Luo"
+        },
+        {
+          "given": "Hassaan Muhammad",
+          "family": "Khan"
+        },
+        {
+          "given": "Sondos Mahmoud",
+          "family": "Bsharat"
+        },
+        {
+          "given": "Zhiqiang",
+          "family": "Shen"
+        }
+      ],
+      "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "year": 2025,
+      "volume": "",
+      "issue": "",
+      "page": "7240-7260",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 0.9961
+    }
+  },
+  {
+    "index": 41,
+    "filename": "[41][NAACL-2024] Adaptive-RAG - Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity.pdf",
+    "venue_tag": "NAACL",
+    "year_tag": 2024,
+    "title_from_filename": "Adaptive-RAG - Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": {
+      "doi": "10.18653/v1/2024.naacl-long.389",
+      "title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+      "authors": [
+        {
+          "given": "Soyeong",
+          "family": "Jeong"
+        },
+        {
+          "given": "Jinheon",
+          "family": "Baek"
+        },
+        {
+          "given": "Sukmin",
+          "family": "Cho"
+        },
+        {
+          "given": "Sung Ju",
+          "family": "Hwang"
+        },
+        {
+          "given": "Jong",
+          "family": "Park"
+        }
+      ],
+      "venue": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+      "year": 2024,
+      "volume": "",
+      "issue": "",
+      "page": "7036-7050",
+      "type": "proceedings-article",
+      "publisher": "Association for Computational Linguistics",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 42,
+    "filename": "[42][ICLR-2024] Self-RAG - Learning to Retrieve, Generate, and Critique through Self-Reflection.pdf",
+    "venue_tag": "ICLR",
+    "year_tag": 2024,
+    "title_from_filename": "Self-RAG - Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": null
+  },
+  {
+    "index": 43,
+    "filename": "[43][ICLR-2025] Speculative RAG - Enhancing Retrieval Augmented Generation through Drafting.pdf",
+    "venue_tag": "ICLR",
+    "year_tag": 2025,
+    "title_from_filename": "Speculative RAG - Enhancing Retrieval Augmented Generation through Drafting",
+    "detected_arxiv_in_pdf": [],
+    "crossref_match": null
+  },
+  {
+    "index": 44,
+    "filename": "[44][Nature-2026] Synthesizing scientific literature with retrieval-augmented language models.pdf",
+    "venue_tag": "Nature",
+    "year_tag": 2026,
+    "title_from_filename": "Synthesizing scientific literature with retrieval-augmented language models",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2411.14199v1"
+    ],
+    "crossref_match": null
+  },
+  {
+    "index": 45,
+    "filename": "[45][ACM-CSUR-2026] A Survey on Retrieval-Augmented Text Generation for Large Language Models.pdf",
+    "venue_tag": "ACM-CSUR",
+    "year_tag": 2026,
+    "title_from_filename": "A Survey on Retrieval-Augmented Text Generation for Large Language Models",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2404.10981v2"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3805774",
+      "title": "A Survey on Retrieval-Augmented Text Generation for Large Language Models",
+      "authors": [
+        {
+          "given": "Yizheng",
+          "family": "Huang"
+        },
+        {
+          "given": "Jimmy Xiangji",
+          "family": "Huang"
+        }
+      ],
+      "venue": "ACM Computing Surveys",
+      "year": 2026,
+      "volume": "58",
+      "issue": "12",
+      "page": "1-38",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 46,
+    "filename": "[46][ACM-TOIS-2026] Modular RAG - Transforming RAG Systems into LEGO-like Reconfigurable Frameworks.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "title_from_filename": "Modular RAG - Transforming RAG Systems into LEGO-like Reconfigurable Frameworks",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2407.21059v1",
+      "arXiv:2309.01219",
+      "arXiv:2312.10997",
+      "arXiv:2312.05708",
+      "arXiv:2303.14524"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3837856",
+      "title": "Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable Frameworks",
+      "authors": [
+        {
+          "given": "Yunfan",
+          "family": "Gao"
+        },
+        {
+          "given": "Yun",
+          "family": "Xiong"
+        },
+        {
+          "given": "Meng",
+          "family": "Wang"
+        },
+        {
+          "given": "Haofen",
+          "family": "Wang"
+        }
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "year": 2026,
+      "volume": "44",
+      "issue": "7",
+      "page": "1-53",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 47,
+    "filename": "[47][ACM-CSUR-2026] Towards Trustworthy Retrieval Augmented Generation for Large Language Models - A Survey.pdf",
+    "venue_tag": "ACM-CSUR",
+    "year_tag": 2026,
+    "title_from_filename": "Towards Trustworthy Retrieval Augmented Generation for Large Language Models - A Survey",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2502.06872v1",
+      "arXiv:2310.01558",
+      "arXiv:2312.10997",
+      "arXiv:1905.07830",
+      "arXiv:2406.14773"
+    ],
+    "crossref_match": {
+      "doi": "10.1002/9781394374717.ch03",
+      "title": "Retrieval‐Augmented Generation",
+      "authors": [],
+      "venue": "Advanced Retrieval‐Augmented Generation",
+      "year": 2026,
+      "volume": "",
+      "issue": "",
+      "page": "123-156",
+      "type": "other",
+      "publisher": "Wiley",
+      "match_similarity": 0.9
+    }
+  },
+  {
+    "index": 48,
+    "filename": "[48][ACM-CSUR-2026] Beyond Efficiency - A Systematic Survey of Resource-Efficient Large Language Models.pdf",
+    "venue_tag": "ACM-CSUR",
+    "year_tag": 2026,
+    "title_from_filename": "Beyond Efficiency - A Systematic Survey of Resource-Efficient Large Language Models",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2401.00625v4",
+      "arXiv:1606.05250",
+      "arXiv:1806.03822",
+      "arXiv:2205.15237",
+      "arXiv:2011.04006"
+    ],
+    "crossref_match": {
+      "doi": "10.1145/3845797",
+      "title": "Beyond Efficiency: A Systematic Survey of Resource-Efficient Large Language Models",
+      "authors": [
+        {
+          "given": "Guangji",
+          "family": "Bai"
+        },
+        {
+          "given": "Zheng",
+          "family": "Chai"
+        },
+        {
+          "given": "Chen",
+          "family": "Ling"
+        },
+        {
+          "given": "Shiyu",
+          "family": "Wang"
+        },
+        {
+          "given": "Jiaying",
+          "family": "Lu"
+        },
+        {
+          "given": "Nan",
+          "family": "Zhang"
+        },
+        {
+          "given": "Tingwei",
+          "family": "Shi"
+        },
+        {
+          "given": "Ziyang",
+          "family": "Yu"
+        },
+        {
+          "given": "Mengdan",
+          "family": "Zhu"
+        },
+        {
+          "given": "Yifei",
+          "family": "Zhang"
+        },
+        {
+          "given": "Xinyuan",
+          "family": "Song"
+        },
+        {
+          "given": "Carl",
+          "family": "Yang"
+        },
+        {
+          "given": "Yue",
+          "family": "Cheng"
+        },
+        {
+          "given": "Liang",
+          "family": "Zhao"
+        }
+      ],
+      "venue": "ACM Computing Surveys",
+      "year": 2026,
+      "volume": "58",
+      "issue": "16",
+      "page": "1-45",
+      "type": "journal-article",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "match_similarity": 1.0
+    }
+  },
+  {
+    "index": 49,
+    "filename": "[49][ACM-TOIS-2025] Large Language Models for Information Retrieval - A Survey.pdf",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2025,
+    "title_from_filename": "Large Language Models for Information Retrieval - A Survey",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2308.07107v5"
+    ],
+    "crossref_match": {
+      "doi": "10.1002/9781394374717.ch01",
+      "title": "Information Retrieval",
+      "authors": [],
+      "venue": "Advanced Retrieval‐Augmented Generation",
+      "year": 2026,
+      "volume": "",
+      "issue": "",
+      "page": "3-48",
+      "type": "other",
+      "publisher": "Wiley",
+      "match_similarity": 0.9
+    }
+  },
+  {
+    "index": 50,
+    "filename": "[50][TACL-2023] In-Context Retrieval-Augmented Language Models.pdf",
+    "venue_tag": "TACL",
+    "year_tag": 2023,
+    "title_from_filename": "In-Context Retrieval-Augmented Language Models",
+    "detected_arxiv_in_pdf": [
+      "arXiv:2302.00083v3"
+    ],
+    "crossref_match": {
+      "doi": "10.59350/ch3em-a4h27",
+      "title": "Deeper understanding of In-Context Retrieval-Augmented Language Models",
+      "authors": [
+        {
+          "given": "Qingqin",
+          "family": "Fang"
+        }
+      ],
+      "venue": "Front Matter",
+      "year": 2024,
+      "volume": "",
+      "issue": "",
+      "page": "",
+      "type": "posted-content",
+      "publisher": "Front Matter",
+      "match_similarity": 0.9
+    }
+  }
+]

@@ -1,0 +1,334 @@
+{
+  "calibrated_on": "dev_400_calibration.jsonl (strictly zero test-set access)",
+  "selected_hyperparameters": {
+    "w_cross": 0.64,
+    "w_dense": 0.18,
+    "w_lex": 0.18,
+    "eta_bridge": 0.34,
+    "gamma_cov": 0.2,
+    "lambda_red": 0.35,
+    "tau_sim": 0.62,
+    "cost_smoothing": 16.0,
+    "cost_exponent": 0.3,
+    "b_min": 210,
+    "b_max": 530,
+    "softmax_temp": 0.16,
+    "rho_entropy": 0.55
+  },
+  "top3_dev_results": [
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.35,
+      "dev_proxy_utility": 0.7552423,
+      "dev_answer_recall": 83.5,
+      "dev_avg_tokens": 362.535,
+      "dev_slm_f1": 53.07140706515706,
+      "dev_slm_em": 44.75
+    },
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.7,
+      "dev_proxy_utility": 0.7529282,
+      "dev_answer_recall": 83.25,
+      "dev_avg_tokens": 361.69,
+      "dev_slm_f1": 50.10196262071262,
+      "dev_slm_em": 42.25
+    },
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.5,
+      "dev_proxy_utility": 0.7528632999999999,
+      "dev_answer_recall": 83.25,
+      "dev_avg_tokens": 361.985,
+      "dev_slm_f1": 50.331129287379284,
+      "dev_slm_em": 42.0
+    }
+  ],
+  "all_grid_results": [
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.35,
+      "dev_proxy_utility": 0.7552423,
+      "dev_answer_recall": 83.5,
+      "dev_avg_tokens": 362.535,
+      "dev_slm_f1": 53.07140706515706,
+      "dev_slm_em": 44.75
+    },
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.7,
+      "dev_proxy_utility": 0.7529282,
+      "dev_answer_recall": 83.25,
+      "dev_avg_tokens": 361.69,
+      "dev_slm_f1": 50.10196262071262,
+      "dev_slm_em": 42.25
+    },
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.5,
+      "dev_proxy_utility": 0.7528632999999999,
+      "dev_answer_recall": 83.25,
+      "dev_avg_tokens": 361.985,
+      "dev_slm_f1": 50.331129287379284,
+      "dev_slm_em": 42.0
+    },
+    {
+      "w_cross": 0.58,
+      "w_dense": 0.21,
+      "w_lex": 0.21,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.35,
+      "dev_proxy_utility": 0.7524485999999999,
+      "dev_answer_recall": 83.25,
+      "dev_avg_tokens": 363.87
+    },
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.26,
+      "lambda_red": 0.35,
+      "dev_proxy_utility": 0.7505117999999998,
+      "dev_answer_recall": 83.0,
+      "dev_avg_tokens": 361.31
+    },
+    {
+      "w_cross": 0.58,
+      "w_dense": 0.21,
+      "w_lex": 0.21,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.7,
+      "dev_proxy_utility": 0.7499838,
+      "dev_answer_recall": 83.0,
+      "dev_avg_tokens": 363.71
+    },
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.26,
+      "lambda_red": 0.5,
+      "dev_proxy_utility": 0.7480266499999999,
+      "dev_answer_recall": 82.75,
+      "dev_avg_tokens": 361.2425
+    },
+    {
+      "w_cross": 0.58,
+      "w_dense": 0.21,
+      "w_lex": 0.21,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.5,
+      "dev_proxy_utility": 0.7474788499999999,
+      "dev_answer_recall": 82.75,
+      "dev_avg_tokens": 363.7325
+    },
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.26,
+      "lambda_red": 0.7,
+      "dev_proxy_utility": 0.7431905499999999,
+      "dev_answer_recall": 82.25,
+      "dev_avg_tokens": 360.4975
+    },
+    {
+      "w_cross": 0.52,
+      "w_dense": 0.24,
+      "w_lex": 0.24,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.35,
+      "dev_proxy_utility": 0.7423182499999998,
+      "dev_answer_recall": 82.25,
+      "dev_avg_tokens": 364.4625
+    },
+    {
+      "w_cross": 0.52,
+      "w_dense": 0.24,
+      "w_lex": 0.24,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.7,
+      "dev_proxy_utility": 0.7423099999999999,
+      "dev_answer_recall": 82.25,
+      "dev_avg_tokens": 364.5
+    },
+    {
+      "w_cross": 0.52,
+      "w_dense": 0.24,
+      "w_lex": 0.24,
+      "eta_bridge": 0.26,
+      "lambda_red": 0.5,
+      "dev_proxy_utility": 0.7422747999999999,
+      "dev_answer_recall": 82.25,
+      "dev_avg_tokens": 364.66
+    },
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.18,
+      "lambda_red": 0.35,
+      "dev_proxy_utility": 0.7405547000000001,
+      "dev_answer_recall": 82.0,
+      "dev_avg_tokens": 361.115
+    },
+    {
+      "w_cross": 0.58,
+      "w_dense": 0.21,
+      "w_lex": 0.21,
+      "eta_bridge": 0.26,
+      "lambda_red": 0.35,
+      "dev_proxy_utility": 0.7401323,
+      "dev_answer_recall": 82.0,
+      "dev_avg_tokens": 363.035
+    },
+    {
+      "w_cross": 0.52,
+      "w_dense": 0.24,
+      "w_lex": 0.24,
+      "eta_bridge": 0.26,
+      "lambda_red": 0.35,
+      "dev_proxy_utility": 0.7397792,
+      "dev_answer_recall": 82.0,
+      "dev_avg_tokens": 364.64
+    },
+    {
+      "w_cross": 0.58,
+      "w_dense": 0.21,
+      "w_lex": 0.21,
+      "eta_bridge": 0.18,
+      "lambda_red": 0.35,
+      "dev_proxy_utility": 0.7376619999999999,
+      "dev_answer_recall": 81.75,
+      "dev_avg_tokens": 362.9
+    },
+    {
+      "w_cross": 0.58,
+      "w_dense": 0.21,
+      "w_lex": 0.21,
+      "eta_bridge": 0.26,
+      "lambda_red": 0.5,
+      "dev_proxy_utility": 0.7376306499999998,
+      "dev_answer_recall": 81.75,
+      "dev_avg_tokens": 363.0425
+    },
+    {
+      "w_cross": 0.52,
+      "w_dense": 0.24,
+      "w_lex": 0.24,
+      "eta_bridge": 0.34,
+      "lambda_red": 0.5,
+      "dev_proxy_utility": 0.7373182499999998,
+      "dev_answer_recall": 81.75,
+      "dev_avg_tokens": 364.4625
+    },
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.18,
+      "lambda_red": 0.5,
+      "dev_proxy_utility": 0.7356366499999999,
+      "dev_answer_recall": 81.5,
+      "dev_avg_tokens": 360.7425
+    },
+    {
+      "w_cross": 0.58,
+      "w_dense": 0.21,
+      "w_lex": 0.21,
+      "eta_bridge": 0.26,
+      "lambda_red": 0.7,
+      "dev_proxy_utility": 0.7351949999999999,
+      "dev_answer_recall": 81.5,
+      "dev_avg_tokens": 362.75
+    },
+    {
+      "w_cross": 0.58,
+      "w_dense": 0.21,
+      "w_lex": 0.21,
+      "eta_bridge": 0.18,
+      "lambda_red": 0.5,
+      "dev_proxy_utility": 0.73274395,
+      "dev_answer_recall": 81.25,
+      "dev_avg_tokens": 362.5275
+    },
+    {
+      "w_cross": 0.64,
+      "w_dense": 0.18,
+      "w_lex": 0.18,
+      "eta_bridge": 0.18,
+      "lambda_red": 0.7,
+      "dev_proxy_utility": 0.7307637,
+      "dev_answer_recall": 81.0,
+      "dev_avg_tokens": 360.165
+    },
+    {
+      "w_cross": 0.52,
+      "w_dense": 0.24,
+      "w_lex": 0.24,
+      "eta_bridge": 0.18,
+      "lambda_red": 0.35,
+      "dev_proxy_utility": 0.7274012999999999,
+      "dev_answer_recall": 80.75,
+      "dev_avg_tokens": 364.085
+    },
+    {
+      "w_cross": 0.52,
+      "w_dense": 0.24,
+      "w_lex": 0.24,
+      "eta_bridge": 0.26,
+      "lambda_red": 0.7,
+      "dev_proxy_utility": 0.72476105,
+      "dev_answer_recall": 80.5,
+      "dev_avg_tokens": 364.7225
+    },
+    {
+      "w_cross": 0.52,
+      "w_dense": 0.24,
+      "w_lex": 0.24,
+      "eta_bridge": 0.18,
+      "lambda_red": 0.5,
+      "dev_proxy_utility": 0.7224474999999998,
+      "dev_answer_recall": 80.25,
+      "dev_avg_tokens": 363.875
+    },
+    {
+      "w_cross": 0.58,
+      "w_dense": 0.21,
+      "w_lex": 0.21,
+      "eta_bridge": 0.18,
+      "lambda_red": 0.7,
+      "dev_proxy_utility": 0.7202203,
+      "dev_answer_recall": 80.0,
+      "dev_avg_tokens": 362.635
+    },
+    {
+      "w_cross": 0.52,
+      "w_dense": 0.24,
+      "w_lex": 0.24,
+      "eta_bridge": 0.18,
+      "lambda_red": 0.7,
+      "dev_proxy_utility": 0.7024596,
+      "dev_answer_recall": 78.25,
+      "dev_avg_tokens": 363.82
+    }
+  ]
+}

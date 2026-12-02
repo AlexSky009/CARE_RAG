@@ -1,0 +1,112 @@
+[
+  {
+    "index": 1,
+    "exact_title": "Dynamic Compressing Prompts for Efficient Inference of Large Language Models",
+    "first_author": "Jinwu Hu",
+    "venue_tag": "IEEE-TKDE",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "arXiv:2504.11004v1 [cs.CL] 15 Apr 2025 (IEEE journal manuscript format; filename tagged IEEE-TKDE-2026, pending CrossRef/OpenAlex DOI verification)",
+    "topic_group": "Reinforcement Learning & Sequential MDP Task-Agnostic Token-Level Prompt Compression",
+    "care_rag_mapping": "Contrasts sequential RL token pruning (heavy PPO + Llama-3-8B surrogate fine-tuning, query-agnostic token fragmentation) with CARE-RAG training-free SFLS submodular set selection and CEBP discourse-intact extraction.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 2,
+    "exact_title": "FIT-RAG: Black-Box RAG with Factual Information and Token Reduction",
+    "first_author": "Yuren Mao",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "arXiv:2403.14374v1 [cs.CL] 21 Mar 2024 in local PDF (ACM manuscript format; filename tagged ACM-TOIS-2025, pending CrossRef/OpenAlex formal 2025 journal DOI verification)",
+    "topic_group": "Black-Box RAG Bi-Label Scoring, Self-Knowledge Gating & Sub-Document Token Reduction",
+    "care_rag_mapping": "Directly motivates QCTS multi-signal calibration (replacing supervised LoRA-T5 bi-label training), CEBP coreference-safe anchoring (overcoming 3-sentence sliding-window coreference loss), SFLS redundancy filtering, and EBUS entropy-driven budget control.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 3,
+    "exact_title": "TeaRAG: A Token-Efficient Agentic Retrieval-Augmented Generation Framework",
+    "first_author": "Chao Zhang",
+    "venue_tag": "ACM-TOIS",
+    "year_tag": 2026,
+    "pdf_verified_year_hint": "ACM Trans. Inf. Syst., Vol. 1, No. 1, Publication date: January 2026; DOI: 10.1145/3818621; arXiv:2511.05385v2",
+    "topic_group": "Token-Efficient Agentic RAG, Knowledge Association Graph (KAG) & Personalized PageRank Filtering",
+    "care_rag_mapping": "Validates graph propagation + anchor-biased PPR for context compression; CARE-RAG CEBP achieves lightweight online local discourse-entity bipartite propagation without TeaRAG's 389-GPU-hour offline 131M-triplet KG index or IP-DPO training.",
+    "formal_cite_eligible_2025_2026": true
+  },
+  {
+    "index": 4,
+    "exact_title": "SelfCP: Compressing Over-Limit Prompt via the Frozen Large Language Model Itself",
+    "first_author": "Jun Gao",
+    "venue_tag": "IPM",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "arXiv:2405.17052v2 [cs.CL] 18 Jun 2024; Preprint submitted to Elsevier (Information Processing & Management, 2024)",
+    "topic_group": "Soft Prompt / Dense Memory Token Compression via Frozen Backbone & Linear Connector",
+    "care_rag_mapping": "Provides empirical evidence that 7B SLMs suffer severe degradation on LLMLingua discrete token-pruned prompts (supporting CEBP intact discourse granularity) and inspires EBUS hybrid position-aware budget allocation; excluded from formal 2025-2026 References.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 5,
+    "exact_title": "FINCH: Prompt-guided Key-Value Cache Compression for Large Language Models",
+    "first_author": "Giulio Corallo",
+    "venue_tag": "TACL",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "arXiv:2408.00167v2 [cs.AI] 13 Aug 2024 (Transactions of the Association for Computational Linguistics, 2024)",
+    "topic_group": "Training-Free White-Box Prefill-Stage KV Cache Compression",
+    "care_rag_mapping": "Serves as orthogonal white-box KV-eviction reference highlighting CARE-RAG's FlashAttention/MLX compatibility, QCTS+EBUS cross-chunk adaptive noise rejection (solving FINCH's fixed per-chunk quota limitation), and Lost-in-the-Middle benchmark design; excluded from formal 2025-2026 References.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 6,
+    "exact_title": "LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression",
+    "first_author": "Zhuoshi Pan",
+    "venue_tag": "ACL",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "Findings of the Association for Computational Linguistics: ACL 2024, pages 963-981, August 11-16, 2024",
+    "topic_group": "GPT-4 Distilled Bidirectional Encoder Token Classification for Task-Agnostic Prompt Compression",
+    "care_rag_mapping": "Primary task-agnostic fast compression baseline; its large gap behind query-aware methods on MultiDoc QA (33.1 vs 42.2) motivates CARE-RAG's query-aware QCTS scoring and CEBP intact sentence/discourse units; excluded from formal 2025-2026 References.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 7,
+    "exact_title": "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression",
+    "first_author": "Huiqiang Jiang",
+    "venue_tag": "ACL",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1658-1677, August 11-16, 2024",
+    "topic_group": "Question-Aware Coarse-to-Fine Contrastive Perplexity Compression & Document Reordering",
+    "care_rag_mapping": "Core query-aware baseline across all 4 CARE-RAG modules: QCTS replaces its 46.39-TFLOPs 7B dual-pass contrastive PPL, CEBP replaces post-hoc entity subsequence patching, SFLS adds cross-document deduplication, and EBUS upgrades monotonic reordering to order-preserving U-shaped scheduling; excluded from formal 2025-2026 References.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 8,
+    "exact_title": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+    "first_author": "Huiqiang Jiang",
+    "venue_tag": "EMNLP",
+    "year_tag": 2023,
+    "pdf_verified_year_hint": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 13358-13376, December 6-10, 2023",
+    "topic_group": "Foundational Coarse-to-Fine Causal Perplexity Iterative Token-Level Prompt Compression",
+    "care_rag_mapping": "Foundational reference illustrating component-heterogeneous budget control and why unconditional high-PPL token retention fails under noisy RAG retrieval and on-device SLMs (where c_small << c_LLM no longer holds); excluded from formal 2025-2026 References.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 9,
+    "exact_title": "RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation",
+    "first_author": "Fangyuan Xu",
+    "venue_tag": "ICLR",
+    "year_tag": 2024,
+    "pdf_verified_year_hint": "Published as a conference paper at ICLR 2024",
+    "topic_group": "Retrieve-Compress-Prepend Extractive/Abstractive RALM Compression & Selective Augmentation",
+    "care_rag_mapping": "Validates extractive over abstractive RAG compression (7.7x faster, avoiding 33% multi-hop hallucination); CARE-RAG overcomes RECOMP-Extr's dataset-specific training, rigid fixed-N selection, isolated sentence scoring, and lack of deduplication via QCTS, CEBP, SFLS, and EBUS; excluded from formal 2025-2026 References.",
+    "formal_cite_eligible_2025_2026": false
+  },
+  {
+    "index": 10,
+    "exact_title": "EXIT: Context-Aware Extractive Compression for Enhancing Retrieval-Augmented Generation",
+    "first_author": "Taeho Hwang",
+    "venue_tag": "ACL",
+    "year_tag": 2025,
+    "pdf_verified_year_hint": "Findings of the Association for Computational Linguistics: ACL 2025, pages 4895-4924, July 27 - August 1, 2025",
+    "topic_group": "Parallel Context-Aware Adaptive Sentence-Level Extractive RAG Compression",
+    "care_rag_mapping": "Top-tier 2025 direct SOTA competitor & benchmark anchor: CARE-RAG eliminates EXIT's 90-GPU-hour supervision and 35.44-TFLOPs Gemma-2B repeated-passage compute bottleneck via training-free QCTS, fixes intermediate-sentence coreference breaks via CEBP, adds set-level deduplication via SFLS, and upgrades static thresholding via EBUS.",
+    "formal_cite_eligible_2025_2026": true
+  }
+]

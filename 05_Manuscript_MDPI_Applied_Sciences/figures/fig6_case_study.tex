@@ -1,0 +1,35 @@
+\begin{tikzpicture}[
+    font=\footnotesize,
+    box/.style={draw=black!55, rounded corners=4pt, line width=0.65pt, inner sep=6pt, text width=14.6cm},
+    colbox/.style={draw=black!55, rounded corners=4pt, line width=0.65pt, inner sep=5pt, text width=4.55cm, minimum height=3.2cm}
+]
+\node[box, fill=gray!6] (qbox) at (0, 2.55) {
+    \textbf{Held-Out Multi-Hop Query} (\texttt{musique\_4hop1\_\_802394\_153080\_33897\_81096}): \textit{Who won the Indy Car Race in the largest populated city of the state where the performer of Mingus Plays Piano is from?}\\
+    \textbf{Gold Answer}: \textcolor{teal!65!black}{\textbf{Mario Andretti}} \quad | \quad
+    Full Context: \textbf{1669} tokens $\rightarrow$ CARE-RAG: \textbf{340} tokens
+};
+
+\node[colbox, fill=red!5, draw=red!60!black] (m_b2) at (-5.05, 0) {
+    \textbf{\textcolor{red!60!black}{B2: Full Top-K Concatenation}}\\[3pt]
+    Context: 1669 tokens\\
+    Latency: 1586 ms\\[4pt]
+    SLM Output: \texttt{Denny Hamlin}\\
+    \textbf{\textcolor{red!65!black}{EM = 0.0\% (Distracted)}}
+};
+
+\node[colbox, fill=orange!6, draw=orange!65!black] (m_b7) at (0, 0) {
+    \textbf{\textcolor{orange!60!black}{B7: LLMLingua-2 Token Pruning}}\\[3pt]
+    Context: 839 tokens\\
+    Latency: 974 ms\\[4pt]
+    SLM Output: \texttt{Denny Hamlin}\\
+    \textbf{\textcolor{orange!65!black}{EM = 0.0\% (Fragmented)}}
+};
+
+\node[colbox, fill=blue!5, draw=blue!65!black, line width=0.9pt] (m_care) at (5.05, 0) {
+    \textbf{\textcolor{blue!65!black}{CARE-RAG (Ours)}}\\[3pt]
+    Context: \textbf{340 tokens}\\
+    Latency: \textbf{829 ms}\\[4pt]
+    SLM Output: \texttt{Mario Andretti}\\
+    \textbf{\textcolor{teal!65!black}{EM = 100.0\% (Exact Match)}}
+};
+\end{tikzpicture}

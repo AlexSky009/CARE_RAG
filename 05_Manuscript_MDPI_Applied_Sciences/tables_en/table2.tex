@@ -1,0 +1,21 @@
+\begin{table}[H]
+\caption{Module-by-module ablation study across all four benchmarks on \texttt{Qwen2.5-3B-Instruct-4bit} (Token F1, \%).\label{tab:ablation}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\begin{tabularx}{\fulllength}{lCCCCCCC}
+\toprule
+\textbf{Ablation Variant} & \textbf{HotpotQA} & \textbf{2Wiki} & \textbf{MuSiQue} & \textbf{TriviaQA} & \textbf{Macro F1} & \textbf{$\Delta$ F1} & \textbf{Avg.\ Tokens} \\
+\midrule
+\textbf{Full CARE-RAG (Complete)} & \textbf{64.63} & \textbf{44.51} & \textbf{32.37} & \textbf{69.48} & \textbf{52.74} & \textbf{---} & \textbf{360.4} \\
+\midrule
+w/o Bipartite Bridge Prop.\ ($\eta_{\mathrm{bridge}}=0$) & 61.14 & 41.53 & 26.37 & 68.13 & 49.29 & $-3.45$ & 357.0 \\
+w/o Rank-Quantile Calibration (Raw Sum) & 63.45 & 39.88 & 22.02 & 66.62 & 47.99 & $-4.75$ & 364.5 \\
+w/o Lexical BM25 Signal ($\omega_3=0$) & 61.61 & 47.94 & 33.40 & 68.33 & 52.82 & $+0.07$ & 346.9 \\
+w/o Submodular Coverage \& Penalty & 63.29 & 44.60 & 31.72 & 69.38 & 52.25 & $-0.50$ & 362.1 \\
+w/o Shannon-Entropy Dynamic Budget & 62.35 & 44.72 & 30.74 & 68.46 & 51.57 & $-1.18$ & 344.9 \\
+w/o Coherent U-Scheduling (Score Desc.) & 60.88 & 44.59 & 31.09 & 70.84 & 51.85 & $-0.89$ & 360.4 \\
+w/o Title \& Coreference Anchoring & 60.07 & 45.88 & 34.01 & 69.07 & 52.26 & $-0.49$ & 355.1 \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}

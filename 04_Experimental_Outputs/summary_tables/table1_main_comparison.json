@@ -1,0 +1,644 @@
+{
+  "B1_NoRAG": {
+    "datasets": {
+      "hotpotqa": {
+        "method": "B1_NoRAG",
+        "dataset": "hotpotqa",
+        "n": 400,
+        "em": 10.75,
+        "f1": 13.252597402597402,
+        "sub_em": 11.25,
+        "avg_context_tokens": 0.0,
+        "avg_prompt_tokens": 119.16,
+        "avg_full_tokens": 1382.52,
+        "avg_latency_ms": 342.8100075
+      },
+      "2wikimultihopqa": {
+        "method": "B1_NoRAG",
+        "dataset": "2wikimultihopqa",
+        "n": 400,
+        "em": 11.0,
+        "f1": 11.81904761904762,
+        "sub_em": 11.0,
+        "avg_context_tokens": 0.0,
+        "avg_prompt_tokens": 114.715,
+        "avg_full_tokens": 1031.3325,
+        "avg_latency_ms": 321.15153749999996
+      },
+      "musique": {
+        "method": "B1_NoRAG",
+        "dataset": "musique",
+        "n": 400,
+        "em": 1.25,
+        "f1": 3.226190476190476,
+        "sub_em": 1.25,
+        "avg_context_tokens": 0.0,
+        "avg_prompt_tokens": 119.64,
+        "avg_full_tokens": 1516.0875,
+        "avg_latency_ms": 320.852305
+      },
+      "triviaqa": {
+        "method": "B1_NoRAG",
+        "dataset": "triviaqa",
+        "n": 400,
+        "em": 29.0,
+        "f1": 33.5906162464986,
+        "sub_em": 31.25,
+        "avg_context_tokens": 0.0,
+        "avg_prompt_tokens": 117.17,
+        "avg_full_tokens": 1939.3775,
+        "avg_latency_ms": 355.7464125
+      }
+    },
+    "macro_em": 13.0,
+    "macro_f1": 15.472112936083523,
+    "macro_sub_em": 13.6875,
+    "macro_context_tokens": 0.0,
+    "macro_prompt_tokens": 117.67125,
+    "macro_latency_ms": 335.140065625,
+    "bootstrap_vs_care_f1": {
+      "mean_diff": 37.27213322829132,
+      "ci95_low": 34.831518437393896,
+      "ci95_high": 39.753765686672395,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0
+    },
+    "bootstrap_vs_care_em": {
+      "mean_diff": 31.0,
+      "ci95_low": 28.5,
+      "ci95_high": 33.5625,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0
+    }
+  },
+  "B2_FullTopK": {
+    "datasets": {
+      "hotpotqa": {
+        "method": "B2_FullTopK",
+        "dataset": "hotpotqa",
+        "n": 400,
+        "em": 45.0,
+        "f1": 56.1489207064865,
+        "sub_em": 48.5,
+        "avg_context_tokens": 1382.52,
+        "avg_prompt_tokens": 1477.685,
+        "avg_full_tokens": 1382.52,
+        "avg_latency_ms": 1372.2042975000002
+      },
+      "2wikimultihopqa": {
+        "method": "B2_FullTopK",
+        "dataset": "2wikimultihopqa",
+        "n": 400,
+        "em": 32.75,
+        "f1": 39.372834028716376,
+        "sub_em": 36.75,
+        "avg_context_tokens": 1031.3325,
+        "avg_prompt_tokens": 1122.06,
+        "avg_full_tokens": 1031.3325,
+        "avg_latency_ms": 1137.984565
+      },
+      "musique": {
+        "method": "B2_FullTopK",
+        "dataset": "musique",
+        "n": 400,
+        "em": 18.5,
+        "f1": 26.989201076701075,
+        "sub_em": 20.25,
+        "avg_context_tokens": 1516.0875,
+        "avg_prompt_tokens": 1611.7525,
+        "avg_full_tokens": 1516.0875,
+        "avg_latency_ms": 1470.59145
+      },
+      "triviaqa": {
+        "method": "B2_FullTopK",
+        "dataset": "triviaqa",
+        "n": 400,
+        "em": 64.0,
+        "f1": 70.83690476190476,
+        "sub_em": 70.0,
+        "avg_context_tokens": 1939.3775,
+        "avg_prompt_tokens": 2033.42,
+        "avg_full_tokens": 1939.3775,
+        "avg_latency_ms": 1755.8540175000003
+      }
+    },
+    "macro_em": 40.0625,
+    "macro_f1": 48.336965143452176,
+    "macro_sub_em": 43.875,
+    "macro_context_tokens": 1467.329375,
+    "macro_prompt_tokens": 1561.229375,
+    "macro_latency_ms": 1434.1585825000002,
+    "bootstrap_vs_care_f1": {
+      "mean_diff": 4.407281020922662,
+      "ci95_low": 2.3270039449365347,
+      "ci95_high": 6.548530994517716,
+      "p_two_sided": 0.0001,
+      "p_one_sided": 0.0001
+    },
+    "bootstrap_vs_care_em": {
+      "mean_diff": 3.9375,
+      "ci95_low": 1.7484375000000014,
+      "ci95_high": 6.125,
+      "p_two_sided": 0.0002,
+      "p_one_sided": 0.0001
+    }
+  },
+  "B3_BM25_Chunk4": {
+    "datasets": {
+      "hotpotqa": {
+        "method": "B3_BM25_Chunk4",
+        "dataset": "hotpotqa",
+        "n": 400,
+        "em": 39.5,
+        "f1": 50.449486624486624,
+        "sub_em": 43.0,
+        "avg_context_tokens": 548.315,
+        "avg_prompt_tokens": 643.485,
+        "avg_full_tokens": 1382.52,
+        "avg_latency_ms": 663.5400549999999
+      },
+      "2wikimultihopqa": {
+        "method": "B3_BM25_Chunk4",
+        "dataset": "2wikimultihopqa",
+        "n": 400,
+        "em": 30.75,
+        "f1": 35.26844891219891,
+        "sub_em": 32.5,
+        "avg_context_tokens": 533.7175,
+        "avg_prompt_tokens": 624.4525,
+        "avg_full_tokens": 1031.3325,
+        "avg_latency_ms": 665.3949150000001
+      },
+      "musique": {
+        "method": "B3_BM25_Chunk4",
+        "dataset": "musique",
+        "n": 400,
+        "em": 14.5,
+        "f1": 20.821626984126983,
+        "sub_em": 15.0,
+        "avg_context_tokens": 540.485,
+        "avg_prompt_tokens": 636.145,
+        "avg_full_tokens": 1516.0875,
+        "avg_latency_ms": 634.513915
+      },
+      "triviaqa": {
+        "method": "B3_BM25_Chunk4",
+        "dataset": "triviaqa",
+        "n": 400,
+        "em": 63.75,
+        "f1": 70.10555555555555,
+        "sub_em": 69.0,
+        "avg_context_tokens": 775.8025,
+        "avg_prompt_tokens": 869.82,
+        "avg_full_tokens": 1939.3775,
+        "avg_latency_ms": 796.4972675
+      }
+    },
+    "macro_em": 37.125,
+    "macro_f1": 44.16127951909202,
+    "macro_sub_em": 39.875,
+    "macro_context_tokens": 599.5799999999999,
+    "macro_prompt_tokens": 693.475625,
+    "macro_latency_ms": 689.986538125,
+    "bootstrap_vs_care_f1": {
+      "mean_diff": 8.582966645282822,
+      "ci95_low": 6.274224695851534,
+      "ci95_high": 10.778526924464423,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0
+    },
+    "bootstrap_vs_care_em": {
+      "mean_diff": 6.875,
+      "ci95_low": 4.5625,
+      "ci95_high": 9.1875,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0
+    }
+  },
+  "B4_Dense_Chunk4": {
+    "datasets": {
+      "hotpotqa": {
+        "method": "B4_Dense_Chunk4",
+        "dataset": "hotpotqa",
+        "n": 400,
+        "em": 46.75,
+        "f1": 57.75357559107559,
+        "sub_em": 50.75,
+        "avg_context_tokens": 481.59,
+        "avg_prompt_tokens": 576.7625,
+        "avg_full_tokens": 1382.52,
+        "avg_latency_ms": 668.544165
+      },
+      "2wikimultihopqa": {
+        "method": "B4_Dense_Chunk4",
+        "dataset": "2wikimultihopqa",
+        "n": 400,
+        "em": 36.0,
+        "f1": 42.5873106060606,
+        "sub_em": 39.0,
+        "avg_context_tokens": 491.8425,
+        "avg_prompt_tokens": 582.5675,
+        "avg_full_tokens": 1031.3325,
+        "avg_latency_ms": 687.4925
+      },
+      "musique": {
+        "method": "B4_Dense_Chunk4",
+        "dataset": "musique",
+        "n": 400,
+        "em": 17.5,
+        "f1": 25.172709235209233,
+        "sub_em": 18.75,
+        "avg_context_tokens": 526.94,
+        "avg_prompt_tokens": 622.605,
+        "avg_full_tokens": 1516.0875,
+        "avg_latency_ms": 688.2686275
+      },
+      "triviaqa": {
+        "method": "B4_Dense_Chunk4",
+        "dataset": "triviaqa",
+        "n": 400,
+        "em": 63.75,
+        "f1": 71.84664502164502,
+        "sub_em": 70.5,
+        "avg_context_tokens": 789.3825,
+        "avg_prompt_tokens": 883.42,
+        "avg_full_tokens": 1939.3775,
+        "avg_latency_ms": 860.669815
+      }
+    },
+    "macro_em": 41.0,
+    "macro_f1": 49.340060113497614,
+    "macro_sub_em": 44.75,
+    "macro_context_tokens": 572.43875,
+    "macro_prompt_tokens": 666.33875,
+    "macro_latency_ms": 726.2437768750001,
+    "bootstrap_vs_care_f1": {
+      "mean_diff": 3.404186050877227,
+      "ci95_low": 1.3125327266687563,
+      "ci95_high": 5.539813505020306,
+      "p_two_sided": 0.001,
+      "p_one_sided": 0.0007
+    },
+    "bootstrap_vs_care_em": {
+      "mean_diff": 3.0,
+      "ci95_low": 0.875,
+      "ci95_high": 5.25,
+      "p_two_sided": 0.0076,
+      "p_one_sided": 0.004
+    }
+  },
+  "B5_Cross_Chunk4": {
+    "datasets": {
+      "hotpotqa": {
+        "method": "B5_Cross_Chunk4",
+        "dataset": "hotpotqa",
+        "n": 400,
+        "em": 51.0,
+        "f1": 62.79107559107559,
+        "sub_em": 54.5,
+        "avg_context_tokens": 499.72,
+        "avg_prompt_tokens": 594.89,
+        "avg_full_tokens": 1382.52,
+        "avg_latency_ms": 743.4264825
+      },
+      "2wikimultihopqa": {
+        "method": "B5_Cross_Chunk4",
+        "dataset": "2wikimultihopqa",
+        "n": 400,
+        "em": 36.5,
+        "f1": 43.434767316017314,
+        "sub_em": 41.0,
+        "avg_context_tokens": 531.4025,
+        "avg_prompt_tokens": 622.1275,
+        "avg_full_tokens": 1031.3325,
+        "avg_latency_ms": 782.813255
+      },
+      "musique": {
+        "method": "B5_Cross_Chunk4",
+        "dataset": "musique",
+        "n": 400,
+        "em": 21.5,
+        "f1": 29.03538961038961,
+        "sub_em": 23.0,
+        "avg_context_tokens": 552.59,
+        "avg_prompt_tokens": 648.26,
+        "avg_full_tokens": 1516.0875,
+        "avg_latency_ms": 775.24727
+      },
+      "triviaqa": {
+        "method": "B5_Cross_Chunk4",
+        "dataset": "triviaqa",
+        "n": 400,
+        "em": 64.5,
+        "f1": 72.20714285714286,
+        "sub_em": 71.5,
+        "avg_context_tokens": 782.96,
+        "avg_prompt_tokens": 876.995,
+        "avg_full_tokens": 1939.3775,
+        "avg_latency_ms": 916.346915
+      }
+    },
+    "macro_em": 43.375,
+    "macro_f1": 51.86709384365634,
+    "macro_sub_em": 47.5,
+    "macro_context_tokens": 591.668125,
+    "macro_prompt_tokens": 685.568125,
+    "macro_latency_ms": 804.458480625,
+    "bootstrap_vs_care_f1": {
+      "mean_diff": 0.8771523207184968,
+      "ci95_low": -1.2062371482683985,
+      "ci95_high": 2.955958078379952,
+      "p_two_sided": 0.4043,
+      "p_one_sided": 0.2011
+    },
+    "bootstrap_vs_care_em": {
+      "mean_diff": 0.625,
+      "ci95_low": -1.5,
+      "ci95_high": 2.75,
+      "p_two_sided": 0.5884,
+      "p_one_sided": 0.2931
+    }
+  },
+  "B6_FixedSent": {
+    "datasets": {
+      "hotpotqa": {
+        "method": "B6_FixedSent",
+        "dataset": "hotpotqa",
+        "n": 400,
+        "em": 46.5,
+        "f1": 56.51381902411315,
+        "sub_em": 49.0,
+        "avg_context_tokens": 330.41,
+        "avg_prompt_tokens": 425.5825,
+        "avg_full_tokens": 1382.52,
+        "avg_latency_ms": 666.739785
+      },
+      "2wikimultihopqa": {
+        "method": "B6_FixedSent",
+        "dataset": "2wikimultihopqa",
+        "n": 400,
+        "em": 36.25,
+        "f1": 44.13092532467532,
+        "sub_em": 41.5,
+        "avg_context_tokens": 253.22,
+        "avg_prompt_tokens": 344.02,
+        "avg_full_tokens": 1031.3325,
+        "avg_latency_ms": 636.2456375
+      },
+      "musique": {
+        "method": "B6_FixedSent",
+        "dataset": "musique",
+        "n": 400,
+        "em": 24.25,
+        "f1": 31.13335137085137,
+        "sub_em": 25.5,
+        "avg_context_tokens": 354.075,
+        "avg_prompt_tokens": 449.7275,
+        "avg_full_tokens": 1516.0875,
+        "avg_latency_ms": 686.224095
+      },
+      "triviaqa": {
+        "method": "B6_FixedSent",
+        "dataset": "triviaqa",
+        "n": 400,
+        "em": 62.25,
+        "f1": 68.59305555555555,
+        "sub_em": 66.75,
+        "avg_context_tokens": 420.1925,
+        "avg_prompt_tokens": 513.58,
+        "avg_full_tokens": 1939.3775,
+        "avg_latency_ms": 705.33349
+      }
+    },
+    "macro_em": 42.3125,
+    "macro_f1": 50.09278781879884,
+    "macro_sub_em": 45.6875,
+    "macro_context_tokens": 339.474375,
+    "macro_prompt_tokens": 433.22749999999996,
+    "macro_latency_ms": 673.635751875,
+    "bootstrap_vs_care_f1": {
+      "mean_diff": 2.6514583455759926,
+      "ci95_low": 0.597710236556744,
+      "ci95_high": 4.701006393014662,
+      "p_two_sided": 0.0105,
+      "p_one_sided": 0.0055
+    },
+    "bootstrap_vs_care_em": {
+      "mean_diff": 1.6875,
+      "ci95_low": -0.5625,
+      "ci95_high": 3.875,
+      "p_two_sided": 0.142,
+      "p_one_sided": 0.0725
+    }
+  },
+  "B7_LLMLingua2": {
+    "datasets": {
+      "hotpotqa": {
+        "method": "B7_LLMLingua2",
+        "dataset": "hotpotqa",
+        "n": 400,
+        "em": 34.75,
+        "f1": 47.73690753690753,
+        "sub_em": 37.75,
+        "avg_context_tokens": 612.2825,
+        "avg_prompt_tokens": 707.63,
+        "avg_full_tokens": 1382.52,
+        "avg_latency_ms": 808.4239224999999
+      },
+      "2wikimultihopqa": {
+        "method": "B7_LLMLingua2",
+        "dataset": "2wikimultihopqa",
+        "n": 400,
+        "em": 32.0,
+        "f1": 37.44832251082251,
+        "sub_em": 34.5,
+        "avg_context_tokens": 455.095,
+        "avg_prompt_tokens": 545.9475,
+        "avg_full_tokens": 1031.3325,
+        "avg_latency_ms": 713.2101499999999
+      },
+      "musique": {
+        "method": "B7_LLMLingua2",
+        "dataset": "musique",
+        "n": 400,
+        "em": 13.75,
+        "f1": 23.2497890997891,
+        "sub_em": 15.75,
+        "avg_context_tokens": 669.26,
+        "avg_prompt_tokens": 765.1175,
+        "avg_full_tokens": 1516.0875,
+        "avg_latency_ms": 853.4173074999999
+      },
+      "triviaqa": {
+        "method": "B7_LLMLingua2",
+        "dataset": "triviaqa",
+        "n": 400,
+        "em": 62.25,
+        "f1": 70.35,
+        "sub_em": 68.75,
+        "avg_context_tokens": 847.87,
+        "avg_prompt_tokens": 941.7425,
+        "avg_full_tokens": 1939.3775,
+        "avg_latency_ms": 945.546255
+      }
+    },
+    "macro_em": 35.6875,
+    "macro_f1": 44.696254786879784,
+    "macro_sub_em": 39.1875,
+    "macro_context_tokens": 646.126875,
+    "macro_prompt_tokens": 740.1093749999999,
+    "macro_latency_ms": 830.14940875,
+    "bootstrap_vs_care_f1": {
+      "mean_diff": 8.047991377495054,
+      "ci95_low": 5.582234906382424,
+      "ci95_high": 10.440568285115619,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0
+    },
+    "bootstrap_vs_care_em": {
+      "mean_diff": 8.3125,
+      "ci95_low": 5.8125,
+      "ci95_high": 10.875,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0
+    }
+  },
+  "B8_ClassicMMR": {
+    "datasets": {
+      "hotpotqa": {
+        "method": "B8_ClassicMMR",
+        "dataset": "hotpotqa",
+        "n": 400,
+        "em": 41.75,
+        "f1": 52.08837551337551,
+        "sub_em": 45.0,
+        "avg_context_tokens": 333.9225,
+        "avg_prompt_tokens": 429.1025,
+        "avg_full_tokens": 1382.52,
+        "avg_latency_ms": 597.546205
+      },
+      "2wikimultihopqa": {
+        "method": "B8_ClassicMMR",
+        "dataset": "2wikimultihopqa",
+        "n": 400,
+        "em": 31.5,
+        "f1": 38.71582792207792,
+        "sub_em": 35.25,
+        "avg_context_tokens": 334.13,
+        "avg_prompt_tokens": 424.8925,
+        "avg_full_tokens": 1031.3325,
+        "avg_latency_ms": 616.1756025
+      },
+      "musique": {
+        "method": "B8_ClassicMMR",
+        "dataset": "musique",
+        "n": 400,
+        "em": 16.75,
+        "f1": 23.838311688311688,
+        "sub_em": 18.25,
+        "avg_context_tokens": 334.5,
+        "avg_prompt_tokens": 430.1575,
+        "avg_full_tokens": 1516.0875,
+        "avg_latency_ms": 594.9362150000001
+      },
+      "triviaqa": {
+        "method": "B8_ClassicMMR",
+        "dataset": "triviaqa",
+        "n": 400,
+        "em": 58.75,
+        "f1": 65.81269841269841,
+        "sub_em": 64.5,
+        "avg_context_tokens": 337.61,
+        "avg_prompt_tokens": 431.005,
+        "avg_full_tokens": 1939.3775,
+        "avg_latency_ms": 586.9972650000001
+      }
+    },
+    "macro_em": 37.1875,
+    "macro_f1": 45.11380338411588,
+    "macro_sub_em": 40.75,
+    "macro_context_tokens": 335.040625,
+    "macro_prompt_tokens": 428.78937500000006,
+    "macro_latency_ms": 598.913821875,
+    "bootstrap_vs_care_f1": {
+      "mean_diff": 7.6304427802589565,
+      "ci95_low": 5.515778544372294,
+      "ci95_high": 9.806967094384373,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0
+    },
+    "bootstrap_vs_care_em": {
+      "mean_diff": 6.8125,
+      "ci95_low": 4.6875,
+      "ci95_high": 8.9375,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0
+    }
+  },
+  "CARE_RAG": {
+    "datasets": {
+      "hotpotqa": {
+        "method": "CARE_RAG",
+        "dataset": "hotpotqa",
+        "n": 400,
+        "em": 53.25,
+        "f1": 64.62555916305917,
+        "sub_em": 56.0,
+        "avg_context_tokens": 352.3375,
+        "avg_prompt_tokens": 447.51,
+        "avg_full_tokens": 1382.52,
+        "avg_latency_ms": 809.7536224999999
+      },
+      "2wikimultihopqa": {
+        "method": "CARE_RAG",
+        "dataset": "2wikimultihopqa",
+        "n": 400,
+        "em": 37.0,
+        "f1": 44.50565476190475,
+        "sub_em": 41.0,
+        "avg_context_tokens": 354.665,
+        "avg_prompt_tokens": 445.3925,
+        "avg_full_tokens": 1031.3325,
+        "avg_latency_ms": 833.3841274999999
+      },
+      "musique": {
+        "method": "CARE_RAG",
+        "dataset": "musique",
+        "n": 400,
+        "em": 23.75,
+        "f1": 32.37057231983703,
+        "sub_em": 25.75,
+        "avg_context_tokens": 364.405,
+        "avg_prompt_tokens": 460.0675,
+        "avg_full_tokens": 1516.0875,
+        "avg_latency_ms": 816.467225
+      },
+      "triviaqa": {
+        "method": "CARE_RAG",
+        "dataset": "triviaqa",
+        "n": 400,
+        "em": 62.0,
+        "f1": 69.4751984126984,
+        "sub_em": 68.5,
+        "avg_context_tokens": 370.1075,
+        "avg_prompt_tokens": 463.5925,
+        "avg_full_tokens": 1939.3775,
+        "avg_latency_ms": 799.3809625
+      }
+    },
+    "macro_em": 44.0,
+    "macro_f1": 52.744246164374836,
+    "macro_sub_em": 47.8125,
+    "macro_context_tokens": 360.37875,
+    "macro_prompt_tokens": 454.14062499999994,
+    "macro_latency_ms": 814.7464843749999,
+    "bootstrap_vs_care_f1": {
+      "mean_diff": 0.0,
+      "p_two_sided": 1.0
+    },
+    "bootstrap_vs_care_em": {
+      "mean_diff": 0.0,
+      "p_two_sided": 1.0
+    }
+  }
+}

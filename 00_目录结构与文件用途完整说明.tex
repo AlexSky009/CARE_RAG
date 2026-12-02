@@ -1,0 +1,156 @@
+\documentclass[10.5pt,a4paper]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+\setlength{\parskip}{3pt}
+\linespread{1.2}
+\title{\textbf{Second\_RAG\_Project 项目文件夹结构与各文件具体用途完整说明}}
+\author{蓝昀天（Yuntian Lan） $\cdot$ 西交利物浦大学}
+\date{2026年12月}
+\begin{document}
+\maketitle
+\tableofcontents
+\vspace{8pt}\hrule\vspace{8pt}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{项目名称}：面向端侧小语言模型（SLM）检索增强生成（RAG）的校准话语感知子模上下文压缩与信息熵预算方法（\textbf{CARE-RAG}）
+  \item \textbf{目标投稿期刊}：MDPI *Applied Sciences*（ISSN: 2076-3417）
+  \item \textbf{作者与单位}：蓝昀天（Yuntian Lan），西交利物浦大学（Xi'an Jiaotong-Liverpool University），\texttt{Yuntian.Lan26@student.xjtlu.edu.cn}
+  \item \textbf{本地工程根目录}：\texttt{/Users/alexsky/Documents/Second\_RAG\_Project/}
+  \item \textbf{双语论文最终交付目录}：\texttt{/Users/alexsky/Documents/article/second/}
+  \item \textbf{GitHub 开源复现仓库}：https://github.com/AlexSky009/Second\_RAG\_project.git
+\end{itemize}
+
+\vspace{4pt}\hrule\vspace{6pt}
+
+\section{一、 为什么创建这些文件夹？（整体设计原则）}
+
+为了保证整套科研工作具备 \textbf{100\% 学术可追溯性、零数据泄漏、零手工抄表误差与任意第三方一键复现能力}，本项目在 \texttt{/Users/alexsky/Documents/Second\_RAG\_Project/} 下按照“文献调研 $\rightarrow$ 数据集重组 $\rightarrow$ 核心源码 $\rightarrow$ 原始实验日志 $\rightarrow$ 双语论文编译”五个科研阶段进行了严格物理分层，并将最终生成的中英双版投稿级 PDF 单独汇总到您指定的 \texttt{/Users/alexsky/Documents/article/second/} 文件夹中。
+
+\vspace{4pt}\hrule\vspace{6pt}
+
+\section{二、 各级目录与核心文件存放位置及具体用途详解}
+
+\subsection{1. 工程根目录（\texttt{/Users/alexsky/Documents/Second\_RAG\_Project/}）}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{文件/文件夹名}：具体存放内容 — 具体作用与使用方式
+  \item \textbf{\texttt{00\_目录结构与文件用途完整说明.md} / \texttt{.pdf}}：本说明文档（Markdown 源码与排版 PDF） — 详细说明整个工程新建的每一个文件夹、脚本、数据文件与论文源码存放位置及具体用途。
+  \item \textbf{\texttt{README.md}}：GitHub 仓库英文主页说明 — 供审稿人或开源社区克隆 GitHub 仓库后查阅环境配置、项目架构、数据集校验及一键复现命令。
+  \item \textbf{\texttt{requirements.txt}}：Python 依赖包精确锁定清单 — 记录 CPython 3.12 下 \texttt{torch}、\texttt{mlx}、\texttt{mlx-lm}、\texttt{sentence-transformers}、\texttt{datasets}、\texttt{rank-bm25}、\texttt{matplotlib}、\texttt{pytest} 等精确版本号，保障跨机环境一致。
+  \item \textbf{\texttt{reproduce\_pipeline.sh}}：端到端一键复现 Shell 脚本 — 执行 \texttt{bash reproduce\_pipeline.sh} 即可从数据集 SHA-256 校验、特征提取、超参数标定、全套对比与消融实验直至生成矢量图表和运行 \texttt{pytest} 全自动跑通。
+  \item \textbf{\texttt{.gitignore}}：Git 版本控制忽略规则 — 过滤本地 \texttt{.venv} 虚拟环境与 LaTeX 临时编译中间文件（\texttt{.aux/.log/.out}），保持 GitHub 仓库整洁。
+\end{itemize}
+
+\vspace{4pt}\hrule\vspace{6pt}
+
+\subsection{2. \texttt{01\_50\_Papers\_Analysis/} —— 题目一 50 篇候选文献逐篇深度分析与真文献审计中心}
+存放对 \texttt{/Users/alexsky/Documents/面向小语言模型（SLM）检索增强生成（RAG）的查询感知自适应上下文压缩与冗余过滤方法/} 内全部 \textbf{50 篇原始 PDF 论文}的独立逐篇研读报告与 DOI 核验记录：
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item **\texttt{50\_Papers\_Complete\_Analysis\_CN.md} \& \texttt{50\_Papers\_Complete\_Analysis\_CN.pdf}**：
+  \item \textbf{用途}：50 篇论文完整深度分析中文总报告（逾 8.7 万中文字，PDF 版带完整书签目录）。逐篇详细拆解编号 \texttt{[01]} 至 \texttt{[50]} 的\textbf{文章主题、核心内容与架构、实验过程与定量数据、理论基础与数学公式、结论与端侧局限性}，并给出\textbf{是否符合本论文需求的双维度判定}。
+  \item **\texttt{50\_Papers\_Suitability\_and\_DOI\_Audit.csv}**：
+  \item \textbf{用途}：50 篇文献结构化审计总表（Excel 可直接打开）。清晰列出每篇文献与 CARE-RAG 四大模块的映射关系，并严格执行\textbf{“正文参考文献仅限 2025–2026 年”}标准：标记出符合正式征引的 26 篇 2025–2026 文献，以及仅作背景脉络参考、不列入正文 \texttt{References} 的 24 篇 2023–2024 文献。
+  \item **\texttt{volumes/Part\_01\_to\_10.md} 至 \texttt{Part\_41\_to\_50.md}（及对应 \texttt{summary\_*.json}）**：
+  \item \textbf{用途}：按每 10 篇一卷组织的模块化深度研读分册，方便按编号区间快速查阅。
+  \item **\texttt{extracted/}**：
+  \item \textbf{用途}：存放从 50 篇原始 PDF 提取的结构化章节文本缓存（\texttt{batch\_*.json}）以及通过 CrossRef 官方 API 在线校验得到的真实出版年份与 DOI 原始记录（\texttt{crossref\_50\_verified.json}、\texttt{crossref\_mdpi\_and\_2025\_2026\_verified.json}）。
+  \item **\texttt{scripts/}**：
+  \item \texttt{analyze\_50\_pdfs.py}：独立解析 50 篇原始 PDF 文本与元数据的 Python 脚本；
+  \item \texttt{crossref\_verify\_and\_discover.py}：调用 CrossRef 官方接口核验 50 篇文献真实出版信息并检索 2025–2026 年 MDPI *Applied Sciences* 同方向真文献的脚本；
+  \item \texttt{compile\_50\_papers\_master\_report.py} \& \texttt{render\_50\_papers\_pdf.py}：将五卷分析合成为总报告并通过 \texttt{XeLaTeX} 编译生成 PDF 的排版脚本。
+\end{itemize}
+
+\vspace{4pt}\hrule\vspace{6pt}
+
+\subsection{3. \texttt{02\_Recombined\_Datasets/} —— 四大公开基准数据集下载重组与防泄漏清单}
+存放使用固定独立随机种子 \texttt{seed=20261202} 从 HuggingFace 下载并重新组合的四个通用问答数据集：
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item **\texttt{dataset\_split\_manifest.json}**：
+  \item \textbf{用途}：记录 \texttt{HotpotQA}、\texttt{2WikiMultiHopQA}、\texttt{MuSiQue-Ans}（2–4 跳抗捷径多跳集）与 \texttt{TriviaQA-RC} 四个数据集的抽样数量、跳数分布、验证集与测试集零交集证明（\texttt{dev\_test\_id\_overlap: 0}）以及全部数据文件的 \textbf{SHA-256 哈希校验值}。
+  \item **\texttt{dev\_400\_calibration.jsonl}**：
+  \item \textbf{用途}：独立划分的 \texttt{400} 条验证集样本（每个数据集各 \texttt{100} 条），\textbf{仅用于} \texttt{step3} 标定 CARE-RAG 的融合权重与子模惩罚系数，严禁参与最终测试评测。
+  \item **\texttt{test\_1600\_benchmark.jsonl}**：
+  \item \textbf{用途}：独立划分的 \texttt{1,600} 条主评测集样本（每个数据集各 \texttt{400} 条），用于产出论文主对比表（Table 1）、消融实验表（Table 2）与跨模型泛化表（Table 3）。
+  \item **\texttt{noise\_stress\_subset.jsonl}**：
+  \item \textbf{用途}：包含完整 20 篇候选段落的 \texttt{200} 条 2–4 跳 \texttt{MuSiQue} 压力测试样本，用于评测候选池从 $K=6$ 扩容至 $K=20$（干扰比递增）时的抗噪退化斜率（Table 4 与 Figure 4a）。
+\end{itemize}
+
+\vspace{4pt}\hrule\vspace{6pt}
+
+\subsection{4. \texttt{03\_CARE\_RAG\_Source\_Code/} —— 原创算法核心包与全流程实验源码}
+存放 100\% 从零原创编写的 Python 模块化代码与自动化测试套件：
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item **\texttt{care\_rag/}（核心算法 Python 包）**：
+  \item \texttt{discourse\_graph.py}：\textbf{模块一（CEBP）}——缩写保护的细粒度句子切分、消除句首代词指代断裂的主谓提要锚定，以及面向 2–4 跳推理的“话语单元—桥接实体”二分图两步阻尼传播实现；
+  \item \texttt{calibrated\_scorer.py}：\textbf{模块二（QCTS）}——融合交叉编码器、稠密双塔与稀有词精确覆盖 BM25 的经验秩分位数 + 四分位距（IQR）对数几率尺度校准算法；
+  \item \texttt{submodular\_selector.py}：\textbf{模块三（SFLS）}——词元成本缩放的正则化子模设施选址覆盖与单位尺度软阈值平方冗余惩罚贪心选择算法；
+  \item \texttt{entropy\_scheduler.py}：\textbf{模块四（EBUS）}——基于候选相关性分布归一化香农熵与多跳结构复杂度的动态词元预算分配，以及保持文档内句子原有时序的首尾双峰 U 型调度器；
+  \item \texttt{baselines.py}：统一实现 \texttt{B1}–\texttt{B8} 八种对比基线（No-RAG、全量 Top-K、BM25 Top-4、稠密双塔 Top-4、交叉编码 Top-4、无锚定静态句抽取、LLMLingua-2 词元压缩、经典 MMR）；
+  \item \texttt{slm\_engine.py}：基于 Apple Silicon 原生 \texttt{mlx-lm} 的 4-bit 量化小语言模型确定性贪心解码引擎、动态词元分批加速与在线单题延迟/峰值统一内存探针；
+  \item \texttt{evaluation.py}：标准归一化精确匹配（EM）、词元级 F1、子串匹配（SubEM）及 $10{,}000$ 次重采样配对自助法（Paired Bootstrap）显著性检验。
+  \item **\texttt{experiments/}（分步实验与制图脚本）**：
+  \item \texttt{step1\_prepare\_datasets.py}：下载并重组四大公开数据集，输出 SHA-256 防泄漏清单；
+  \item \texttt{step2\_extract\_mps\_features.py}：调用 Apple M6 PyTorch MPS 半精度批量提取双塔向量、交叉编码概率与 LLMLingua-2 压缩文本并分片缓存；
+  \item \texttt{step3\_calibrate\_dev\_params.py}：在 \texttt{Dev-400} 上独立标定超参数；
+  \item \texttt{step4\_run\_main\_and\_ablations.py}：在 \texttt{Test-1600} 上运行主实验、7 组模块消融、帕累托预算曲线、二维超参数敏感性网格与多跳噪声压力测试；
+  \item \texttt{step5\_run\_cross\_slm\_and\_prof.py}：横跨 \texttt{Qwen2.5-1.5B}、\texttt{Qwen2.5-3B}、\texttt{Llama-3.2-3B}、\texttt{Qwen2.5-7B} 四个本地端侧模型验证泛化性并采集硬件剖析指标；
+  \item \texttt{step6\_plot\_publication\_figures.py}：使用 Python \texttt{matplotlib} 直接读取实验 JSON 导出中英文高清矢量 PDF 实验配图（禁止任何大模型生图）；
+  \item \texttt{step7\_render\_latex\_tables\_and\_case\_study.py}：直接从实验 JSON/JSONL 自动渲染中英文 MDPI 三线表与真实测试样本案例 TikZ 图。
+  \item **\texttt{tests/}（自动化核验单元测试）**：
+  \item \texttt{test\_care\_rag\_core.py}：验证四大核心算法模块的数学性质与边界条件；
+  \item \texttt{test\_results\_integrity.py}：从逐题原始预测 JSONL 重新计算全部指标并与汇总表逐格比对（误差 \texttt{< 1e-4}），同时硬性校验参考文献 100\% 属于 \texttt{2025–2026} 年且具备有效 DOI。
+\end{itemize}
+
+\vspace{4pt}\hrule\vspace{6pt}
+
+\subsection{5. \texttt{04\_Experimental\_Outputs/} —— 真实实验特征缓存、逐题原始预测日志与汇总表}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item **\texttt{feature\_shards/}**：按数据集切分的压缩特征分片（\texttt{.npz} 与 \texttt{\_meta.jsonl}，单文件 2.3 MB–20 MB，已随仓库完整上传 GitHub，支持秒级复现消融实验）。
+  \item **\texttt{raw\_predictions/}\textbf{：存放所有主实验、消融变体、跨模型实验、帕累托扫描与压力测试的}逐题原始预测 JSONL 文件**（每行记录题目 ID、标准答案、模型真实输出字符串、EM/F1、上下文词元数与端到端毫秒耗时）。
+  \item **\texttt{summary\_tables/}**：脚本自动聚合生成的结构化实验结果表（\texttt{table1\_main\_comparison.json} 至 \texttt{table5\_apple\_m6\_hardware\_profiling.json}、\texttt{figure3\_pareto\_curves.json}、\texttt{figure5\_sensitivity\_grid.json}、\texttt{hop\_depth\_breakdown.json}）。
+  \item **\texttt{logs/}**：存放原生 MPS 算子耗时遥测记录（\texttt{mps\_stage\_latency\_telemetry.json}）与 \texttt{Dev-400} 超参数标定完整网格记录（\texttt{dev\_400\_calibrated\_config.json}）。
+\end{itemize}
+
+\vspace{4pt}\hrule\vspace{6pt}
+
+\subsection{6. \texttt{05\_Manuscript\_MDPI\_Applied\_Sciences/} —— 严格遵循 MDPI 模板的中英双语 LaTeX 论文工程}
+严格按照 \texttt{/Users/alexsky/Documents/MDPI\_template\_ACS/template.tex}（\texttt{applsci} 期刊选项 + ACS 参考文献规范）构建：
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item **\texttt{Definitions/}**：原版引入自官方模板的 \texttt{mdpi.cls}、\texttt{mdpi.bst}、期刊宏定义与徽标资源。
+  \item **\texttt{references\_2025\_2026.bib} \& \texttt{audit\_bibliography\_dois.py}**：
+  \item 包含 \textbf{42 篇 100\% 发表于 2025–2026 年}且全部经由 CrossRef / DataCite 官方接口在线验证真实可解析 DOI 的参考文献库（含 26 篇来自候选文献库的合规文献 + 16 篇发表于 MDPI *Applied Sciences*、*Information*、*Electronics* 的近两年同方向真文献）。
+  \item **\texttt{figures/}**：
+  \item \texttt{fig1\_paradigm.tex} / \texttt{\_cn.tex}：原生 TikZ 绘制的三范式对比图；
+  \item \texttt{fig2\_architecture.tex} / \texttt{\_cn.tex}：原生 TikZ 绘制的 CARE-RAG 四模块协同架构图；
+  \item \texttt{fig3\_pareto\_frontier.pdf} / \texttt{\_cn.pdf}：Python \texttt{matplotlib} 绘制的四基准准确率—词元帕累托前沿矢量图；
+  \item \texttt{fig4\_noise\_and\_hops.pdf} / \texttt{\_cn.pdf}：Python \texttt{matplotlib} 绘制的干扰扩容抗噪曲线与 1–4 跳分层准确率矢量图；
+  \item \texttt{fig5\_sensitivity\_and\_slm.pdf} / \texttt{\_cn.pdf}：Python \texttt{matplotlib} 绘制的超参数二维热力图与跨四模型泛化对比矢量图；
+  \item \texttt{fig6\_case\_study.tex} / \texttt{\_cn.tex}：基于真实测试样本自动生成的 TikZ 多跳问答案例对比图。
+  \item **\texttt{sections\_en/} \& \texttt{tables\_en/}**：英文版论文各章节源码与自动渲染的五张主实验/消融/泛化/硬件三线表。
+  \item **\texttt{sections\_cn/} \& \texttt{tables\_cn/}**：中文版论文完整学术译本各章节源码与对应中文三线表。
+  \item \textbf{四份顶层主控手稿文件}：
+  \item \texttt{manuscript\_en\_submit.tex}（英文标准投稿版，\texttt{submit} 模式带审稿行号）
+  \item \texttt{manuscript\_en\_accept.tex}（英文正式排版阅读版，\texttt{accept} 模式无行号）
+  \item \texttt{manuscript\_cn\_submit.tex}（中文标准投稿对照版，\texttt{XeLaTeX + ctex} 编译带行号）
+  \item \texttt{manuscript\_cn\_accept.tex}（中文正式排版阅读版，\texttt{XeLaTeX + ctex} 编译无行号）
+\end{itemize}
+
+\vspace{4pt}\hrule\vspace{6pt}
+
+\subsection{7. \texttt{/Users/alexsky/Documents/article/second/} —— 最终交付物汇总目录}
+按照您的指令，论文编译完成后最终生成的中英双版 PDF 及关键配套报告全部汇总存放在 \texttt{/Users/alexsky/Documents/article/second/} 下，方便您直接审阅或提交导师/系统：
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \texttt{CARE\_RAG\_Applied\_Sciences\_English\_Submit.pdf} —— \textbf{英文正式投稿版论文}（严格遵循 \texttt{template.tex} 默认 \texttt{submit} 行号规范）
+  \item \texttt{CARE\_RAG\_Applied\_Sciences\_English\_Clean.pdf} —— \textbf{英文清晰排版阅读版论文}（\texttt{accept} 版式）
+  \item \texttt{CARE\_RAG\_Applied\_Sciences\_Chinese\_Submit.pdf} —— \textbf{中文带行号对照版论文}
+  \item \texttt{CARE\_RAG\_Applied\_Sciences\_Chinese\_Clean.pdf} —— \textbf{中文清晰排版阅读版论文}
+  \item \texttt{50\_Papers\_Complete\_Analysis\_CN.pdf} —— \textbf{题目一 50 篇候选文献逐篇深度剖析与合规评估总报告}
+  \item \texttt{00\_目录结构与文件用途完整说明.pdf} —— \textbf{本工程目录结构与文件用途说明 PDF 版}
+\end{itemize}
+\end{document}

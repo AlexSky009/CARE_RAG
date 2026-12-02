@@ -1,0 +1,16 @@
+\begin{table}[H]
+\caption{Controlled distractor-scaling robustness on 2--4 hop \textit{MuSiQue} ($N=200$), reporting Token F1 (\%) and average context tokens in parentheses as candidate pool size $K$ increases from $6$ to $20$.\label{tab:noise_stress}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\footnotesize
+\begin{tabularx}{\fulllength}{lCCCC}
+\toprule
+\textbf{Pool Size} & \textbf{Uncompressed Full Pool} & \textbf{BGE-Rerank Chunk-4} & \textbf{CARE-RAG (Ours)} & \textbf{Gain vs.\ Full} \\
+\midrule
+$K = 6$ & 37.30 (805) & 38.00 (557) & \textbf{39.55} (\textbf{350}) & $+2.25$ \\
+$K = 10$ & 34.77 (1300) & 33.49 (554) & \textbf{34.56} (\textbf{361}) & $-0.21$ \\
+$K = 15$ & 23.89 (1927) & 26.43 (568) & \textbf{30.76} (\textbf{367}) & $+6.87$ \\
+$K = 20$ & 21.76 (2551) & 23.70 (564) & \textbf{27.66} (\textbf{373}) & $+5.90$ \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}

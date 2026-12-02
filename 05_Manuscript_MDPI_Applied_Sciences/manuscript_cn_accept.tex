@@ -1,0 +1,65 @@
+%=================================================================
+\documentclass[applsci,article,accept,oneauthor]{Definitions/mdpi}
+
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+%=================================================================
+% Chinese typesetting support via XeLaTeX + ctex preserving MDPI layout
+\usepackage[UTF8,heading=false]{ctex}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\microtypesetup{protrusion=false,expansion=false}
+\makeatletter
+\def\Ginclude@eps#1{\Ginclude@pdf{\Gin@base.pdf}}
+\makeatother
+
+%=================================================================
+\Title{面向端侧小语言模型的校准话语感知子模上下文压缩与信息熵预算检索增强生成方法}
+
+\Author{蓝昀天（Yuntian Lan）}
+
+\AuthorNames{Yuntian Lan}
+
+\address[1]{%
+西交利物浦大学（Xi'an Jiaotong-Liverpool University），苏州 215123，中国；Yuntian.Lan26@student.xjtlu.edu.cn}
+
+\corres{通讯作者：Yuntian.Lan26@student.xjtlu.edu.cn}
+
+\featuredapplication{本文提出的免训练 CARE-RAG 上下文精炼框架可直接集成于政企离线私密文档问答终端、本地学术文献综述工作站及 32~GB 统一内存消费级边缘计算设备（如 Apple Silicon 笔记本电脑），在显著降低端侧小语言模型预填充推理延迟与内存占用的同时，大幅提升跨文档多跳事实推理的准确性与可信度。}
+
+\abstract{\input{sections_cn/abstract_text_cn}}
+
+\keyword{检索增强生成；小语言模型；上下文压缩；子模集合选择；相关性分数校准；二分图实体桥传播；香农熵动态预算；端侧推理优化}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\input{sections_cn/sec1_intro_cn}
+\input{sections_cn/sec2_related_cn}
+\input{sections_cn/sec3_method_cn}
+\input{sections_cn/sec4_results_cn}
+\input{sections_cn/sec5_discussion_conclusions_cn}
+\input{sections_cn/backmatter_cn}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\externalbibliography{yes}
+\bibliography{references_2025_2026}
+
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}

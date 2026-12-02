@@ -1,0 +1,40 @@
+{
+  "project": "Second_RAG_Project (CARE-RAG)",
+  "master_seed": 20261202,
+  "datasets": {
+    "hotpotqa": {
+      "source": "hotpotqa/hotpot_qa (distractor validation)",
+      "dev": 100,
+      "test": 400
+    },
+    "2wikimultihopqa": {
+      "source": "framolfese/2WikiMultihopQA (validation)",
+      "dev": 100,
+      "test": 400
+    },
+    "musique": {
+      "source": "dgslibisey/MuSiQue (musique_ans_v1.0_dev)",
+      "dev": 100,
+      "test": 400,
+      "test_hop_distribution": {
+        "2": 211,
+        "3": 125,
+        "4": 64
+      }
+    },
+    "triviaqa": {
+      "source": "mandarjoshi/trivia_qa (rc validation)",
+      "dev": 100,
+      "test": 400
+    }
+  },
+  "total_dev_queries": 400,
+  "total_test_queries": 1600,
+  "stress_subset_queries": 200,
+  "dev_test_id_overlap": 0,
+  "sha256_checksums": {
+    "dev_400_calibration.jsonl": "d271edf35b1e35d85d8743b85868fb1ec56337093827aa453dd06f82b6197026",
+    "test_1600_benchmark.jsonl": "60145a5f646913b8a898bccc671a08363ac3e21b34bf39d511b4345eeab06293",
+    "noise_stress_subset.jsonl": "08c9cba8a02aebce34a1dca35f9393b3a2c067aa391422edc01723ca8f05b740"
+  }
+}

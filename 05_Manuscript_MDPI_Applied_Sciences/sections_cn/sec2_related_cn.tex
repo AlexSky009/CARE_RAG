@@ -1,0 +1,39 @@
+\section{相关工作}
+\label{sec:related_cn}
+
+\subsection{面向检索增强生成的提示词与上下文压缩}
+检索后上下文压缩旨在削减自注意力预填充阶段 $\mathcal{O}(L^2 d)$ 的计算复杂度并剔除无关干扰信息 \cite{bai2026beyond,huang2026ragsurvey}。现有研究主要分为词元级剪枝、生成式摘要压缩与抽取式句子筛选三类。词元级方法利用词元困惑度、注意力权重或强化学习马尔可夫决策过程剔除低信息量词元 \cite{hu2026dcp,tang2025perception,shen2025compression}。例如，Hu 等 \cite{hu2026dcp} 将动态提示压缩建模为序列强化学习策略优化问题，Perception Compressor \cite{tang2025perception} 与基于特征距离的压缩方法 \cite{shen2025compression} 则采用免训练启发式指标裁剪词元。然而，词元级删减极易破坏专有命名实体、年份数字与介词语义修饰关系，导致参数量受限的 1.5B--3B 端侧小模型出现严重的实体错配与幻觉。
+
+抽取式句级方法以完整句子为单位保留原始语法结构 \cite{mao2025fitrag,hwang2025exit,chirkova2025provence,luo2025attncomp,liskavets2025cpc}。FIT-RAG \cite{mao2025fitrag} 在三句滑动窗口上联合事实信息与黑盒模型偏好打分；Provence \cite{chirkova2025provence} 训练轻量级 DeBERTa 序列标注器统一段落剪枝与重排；EXIT \cite{hwang2025exit} 在保留全文上下文依赖的条件下并行分类候选句；AttnComp \cite{luo2025attncomp} 提取 8B 模型浅层交叉注意力实现自适应筛选；CPC \cite{liskavets2025cpc} 则微调 7B 双向编码器捕获跨句语义。尽管如此，上述方案或依赖高昂的 GPU 监督训练与十亿级压缩模型前向开销 \cite{hwang2025exit,luo2025attncomp,liskavets2025cpc}，或仅在单篇段落内部独立剪枝而忽略跨文档语义重复 \cite{chirkova2025provence}。
+
+\subsection{混合重排、集合级证据选择与多跳图传播}
+传统 RAG 系统多采用逐点独立打分（Point-wise Reranking）选取 Top-$k$ 段落 \cite{zhu2025llmir,song2026lcr}。近期发表于 \textit{Applied Sciences} 及自然语言处理顶会的多项研究证实，逐点排序在多跳与多约束查询下并非最优 \cite{lee2025setr,shi2026dro,wang2026parm,horvat2026contextsel}。Lee 等 \cite{lee2025setr} 提出 SetR 框架，证明从个体排序转向集合级互补选择可在削减 $42\%$--$47\%$ 段落数的同时显著提升多跳准确率；直接检索增强优化（DRO）\cite{shi2026dro} 联合建模文档子集选择与排列次序；Wang 等 \cite{wang2026parm}、Yoo 等 \cite{yoo2026torlite} 与 Lei 等 \cite{lei2026dmar} 则分别通过段落锚定关系建模、轻量级语义查询分解与多锚点动态重构提升多跳证据召回率。
+
+图结构增强 RAG 方法（如 TeaRAG \cite{zhang2026tearag}、MiniRAG \cite{fan2026minirag}、DualGraphRAG \cite{li2026dualgraphrag}、HiSem-RAG \cite{yang2026hisemrag} 与 STAR-RAG \cite{zhong2026starrag}）显式构建跨段落实体拓扑连接。其中，MiniRAG \cite{fan2026minirag} 发现复杂知识图谱抽取在小语言模型上易失效，进而提倡轻量级“文本块—实体”二分结构；DRAG \cite{chen2025drag} 在 8 款小语言模型上证实生成阶段输入自然语言证据句显著优于线性化三元组。然而，全语料库离线建图仍需高昂的预处理耗时 \cite{zhang2026tearag,fan2026minirag}。相比之下，CARE-RAG 仅针对在线检索出的候选集即时构建局部话语—实体二分图，无需任何离线索引构建或模型微调。
+
+\subsection{端侧小语言模型的干扰噪声鲁棒性、位置偏置与自适应预算}
+最新评测基准定量揭示了不完美检索对语言模型推理的干扰机理 \cite{gao2026uniah,yang2025distracted,ni2025trustworthyrag,gudeta2026faithfulness}。Gao 等 \cite{gao2026uniah} 在零污染基准 U-NIAH 上证明，当干扰噪声比例越过临界阈值时幻觉率急剧攀升，且将低相关段落置于提示词首部会导致显著准确率退化；Yang 等 \cite{yang2025distracted} 证明多步推理错误率随无关上下文规模呈幂律增长，在 3B 以下小模型尤为突出。同时，Byerly 与 Khashabi \cite{byerly2026positional} 及 Sun 等 \cite{sun2026highlight} 证实在 \texttt{Qwen2.5} 与 \texttt{Llama-3.2} 等模型上，长文本位置偏置甚至无法通过多次采样自洽投票消除。
+
+在动态上下文预算方面，Meng 等 \cite{meng2025qpp} 与 AlRababah 等 \cite{alrababah2026scorebudget} 利用检索得分分布特征预测查询难度并自适应分配证据规模；Speculative RAG \cite{wang2025speculativerag} 与 OpenScholar \cite{asai2026openscholar} 同样验证了高质量重排精炼对可信生成的决定性作用。表~\ref{tab:related_comparison_cn} 对比了 CARE-RAG 与 2025--2026 年代表性方法的核心特性。
+
+\begin{table}[H]
+\caption{CARE-RAG 与 2025--2026 年代表性 RAG 上下文压缩及选择框架的技术特性对比。\label{tab:related_comparison_cn}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\footnotesize
+\begin{tabularx}{\fulllength}{lcccccc}
+\toprule
+\textbf{代表方法（年份）} & \textbf{完全免训练} & \textbf{精炼粒度} & \textbf{指代与多跳桥接} & \textbf{跨文档去重} & \textbf{动态词元预算} & \textbf{适配端侧 SLM} \\
+\midrule
+LLM-DCP \cite{hu2026dcp} (2026) & 否（强化学习） & 词元级 & 无 & 隐式 & 压缩率约束 & 否（云端大模型） \\
+Perception Comp.\ \cite{tang2025perception} (2025) & 是 & 混合词元级 & 局部 & 无 & 固定比例 & 否（7B--70B） \\
+Provence \cite{chirkova2025provence} (2025) & 否（蒸馏训练） & 句子级 & 段内上下文 & 无 & 静态阈值 & 部分支持 \\
+EXIT \cite{hwang2025exit} (2025) & 否（Gemma-2B） & 句子级 & 仅单文档内 & 无 & 分类器阈值 & 开销重（35 TFLOPs） \\
+AttnComp \cite{luo2025attncomp} (2025) & 部分（8B浅层） & 语义片段 & 注意力驱动 & 无 & Top-$P$ 概率和 & 显存占用较高 \\
+SetR \cite{lee2025setr} (2025) & 是（思维链提示） & 段落块级 & 大模型推理 & 集合覆盖 & 模型自主选择 & 小模型延迟较高 \\
+MiniRAG \cite{fan2026minirag} (2026) & 是（需离线建图） & 段落+图节点 & 离线二分图 & 拓扑启发式 & 固定 Top-$k$ & 是（1.5B--7B） \\
+\midrule
+\textbf{CARE-RAG（本文）} & \textbf{是（零训练）} & \textbf{话语锚定句} & \textbf{在线两步 CEBP} & \textbf{子模 SFLS} & \textbf{归一化香农熵} & \textbf{是（32 GB 端侧）} \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
