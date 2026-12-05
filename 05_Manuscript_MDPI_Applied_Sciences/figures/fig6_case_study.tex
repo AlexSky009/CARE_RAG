@@ -12,7 +12,7 @@
 \node[colbox, fill=red!5, draw=red!60!black] (m_b2) at (-5.05, 0) {
     \textbf{\textcolor{red!60!black}{B2: Full Top-K Concatenation}}\\[3pt]
     Context: 1669 tokens\\
-    Latency: 1586 ms\\[4pt]
+    Latency: 780 ms\\[4pt]
     SLM Output: \texttt{Denny Hamlin}\\
     \textbf{\textcolor{red!65!black}{EM = 0.0\% (Distracted)}}
 };
@@ -20,7 +20,7 @@
 \node[colbox, fill=orange!6, draw=orange!65!black] (m_b7) at (0, 0) {
     \textbf{\textcolor{orange!60!black}{B7: LLMLingua-2 Token Pruning}}\\[3pt]
     Context: 839 tokens\\
-    Latency: 974 ms\\[4pt]
+    Latency: 529 ms\\[4pt]
     SLM Output: \texttt{Denny Hamlin}\\
     \textbf{\textcolor{orange!65!black}{EM = 0.0\% (Fragmented)}}
 };
@@ -28,7 +28,7 @@
 \node[colbox, fill=blue!5, draw=blue!65!black, line width=0.9pt] (m_care) at (5.05, 0) {
     \textbf{\textcolor{blue!65!black}{CARE-RAG (Ours)}}\\[3pt]
     Context: \textbf{340 tokens}\\
-    Latency: \textbf{829 ms}\\[4pt]
+    Latency: \textbf{483 ms}\\[4pt]
     SLM Output: \texttt{Mario Andretti}\\
     \textbf{\textcolor{teal!65!black}{EM = 100.0\% (Exact Match)}}
 };

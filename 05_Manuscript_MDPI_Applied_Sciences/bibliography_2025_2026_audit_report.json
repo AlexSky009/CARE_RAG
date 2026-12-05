@@ -1,338 +1,461 @@
 [
   {
     "bib_key": "hu2026dcp",
+    "entry_type": "article",
     "doi": "10.1109/tkde.2026.3669558",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "IEEE Transactions on Knowledge and Data Engineering",
-    "title": "Dynamic Prompt Compression for Efficient Inference of Large Language Models"
+    "venue": "IEEE Trans. Knowl. Data Eng.",
+    "title": "Dynamic Prompt Compression for Efficient Inference of Large Language Models",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "mao2025fitrag",
+    "entry_type": "article",
     "doi": "10.1145/3676957",
-    "verified_source": "CrossRef",
     "year": 2025,
-    "venue": "ACM Transactions on Information Systems",
-    "title": "FIT-RAG: Black-Box RAG with Factual Information and Token Reduction"
+    "venue": "ACM Trans. Inf. Syst.",
+    "title": "FIT-RAG: Black-Box RAG with Factual Information and Token Reduction",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "zhang2026tearag",
+    "entry_type": "article",
     "doi": "10.1145/3818621",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "ACM Transactions on Information Systems",
-    "title": "TeaRAG: A Token-Efficient Agentic Retrieval-Augmented Generation Framework"
+    "venue": "ACM Trans. Inf. Syst.",
+    "title": "TeaRAG: A Token-Efficient Agentic Retrieval-Augmented Generation Framework",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "hwang2025exit",
+    "entry_type": "incollection",
     "doi": "10.18653/v1/2025.findings-acl.253",
-    "verified_source": "CrossRef",
     "year": 2025,
     "venue": "Findings of the Association for Computational Linguistics: ACL 2025",
-    "title": "EXIT: Context-Aware Extractive Compression for Enhancing Retrieval-Augmented Generation"
+    "title": "EXIT: Context-Aware Extractive Compression for Enhancing Retrieval-Augmented Generation",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "chirkova2025provence",
+    "entry_type": "inproceedings",
     "doi": "10.48550/arxiv.2501.16214",
-    "verified_source": "DataCite",
     "year": 2025,
-    "venue": "Proceedings of the Thirteenth International Conference on Learning Representations (ICLR)",
-    "title": "Provence: efficient and robust context pruning for retrieval-augmented generation"
+    "venue": "Thirteenth International Conference on Learning Representations (ICLR)",
+    "title": "Provence: Efficient and Robust Context Pruning for Retrieval-Augmented Generation",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "luo2025attncomp",
+    "entry_type": "incollection",
     "doi": "10.18653/v1/2025.findings-emnlp.449",
-    "verified_source": "CrossRef",
     "year": 2025,
     "venue": "Findings of the Association for Computational Linguistics: EMNLP 2025",
-    "title": "AttnComp: Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation"
+    "title": "AttnComp: Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "tang2025perception",
+    "entry_type": "incollection",
     "doi": "10.18653/v1/2025.findings-naacl.229",
-    "verified_source": "CrossRef",
     "year": 2025,
     "venue": "Findings of the Association for Computational Linguistics: NAACL 2025",
-    "title": "Perception Compressor: A Training-Free Prompt Compression Framework in Long Context Scenarios"
+    "title": "Perception Compressor: A Training-Free Prompt Compression Framework in Long Context Scenarios",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "liskavets2025cpc",
+    "entry_type": "article",
     "doi": "10.1609/aaai.v39i23.34639",
-    "verified_source": "CrossRef",
     "year": 2025,
-    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
-    "title": "Prompt Compression with Context-Aware Sentence Encoding for Fast and Improved LLM Inference"
+    "venue": "Proc. AAAI Conf. Artif. Intell.",
+    "title": "Prompt Compression with Context-Aware Sentence Encoding for Fast and Improved LLM Inference",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "yan2025atomic",
+    "entry_type": "article",
     "doi": "10.1109/tkde.2025.3608716",
-    "verified_source": "CrossRef",
     "year": 2025,
-    "venue": "IEEE Transactions on Knowledge and Data Engineering",
-    "title": "Atomic Fact Decomposition Helps Attributed Question Answering"
+    "venue": "IEEE Trans. Knowl. Data Eng.",
+    "title": "Atomic Fact Decomposition Helps Attributed Question Answering",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "lee2025setr",
+    "entry_type": "inproceedings",
     "doi": "10.18653/v1/2025.acl-long.861",
-    "verified_source": "CrossRef",
     "year": 2025,
-    "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
-    "title": "Shifting from Ranking to Set Selection for Retrieval Augmented Generation"
+    "venue": "63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "title": "Shifting from Ranking to Set Selection for Retrieval Augmented Generation",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "byerly2026positional",
+    "entry_type": "article",
     "doi": "10.1162/tacl.a.625",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Transactions of the Association for Computational Linguistics",
-    "title": "Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems"
+    "venue": "Trans. Assoc. Comput. Linguist.",
+    "title": "Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "gao2026uniah",
+    "entry_type": "article",
     "doi": "10.1145/3786609",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "ACM Transactions on Information Systems",
-    "title": "U-NIAH: Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack"
+    "venue": "ACM Trans. Inf. Syst.",
+    "title": "U-NIAH: Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "sun2026highlight",
+    "entry_type": "article",
     "doi": "10.1162/coli.a.621",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Computational Linguistics",
-    "title": "Evaluation Framework for Highlight Explanations of Context Utilization in Language Models"
+    "venue": "Comput. Linguist.",
+    "title": "Evaluation Framework for Highlight Explanations of Context Utilization in Language Models",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "yang2025distracted",
+    "entry_type": "inproceedings",
     "doi": "10.18653/v1/2025.emnlp-main.674",
-    "verified_source": "CrossRef",
     "year": 2025,
-    "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing",
-    "title": "How Is LLM Reasoning Distracted by Irrelevant Context? An Analysis Using a Controlled Benchmark"
+    "venue": "2025 Conference on Empirical Methods in Natural Language Processing",
+    "title": "How Is LLM Reasoning Distracted by Irrelevant Context? An Analysis Using a Controlled Benchmark",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "meng2025qpp",
+    "entry_type": "article",
     "doi": "10.1145/3736402",
-    "verified_source": "CrossRef",
     "year": 2025,
-    "venue": "ACM Transactions on Information Systems",
-    "title": "Query Performance Prediction Using Relevance Judgments Generated by Large Language Models"
+    "venue": "ACM Trans. Inf. Syst.",
+    "title": "Query Performance Prediction Using Relevance Judgments Generated by Large Language Models",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "shi2026dro",
+    "entry_type": "article",
     "doi": "10.1145/3795527",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "ACM Transactions on Information Systems",
-    "title": "Direct Retrieval-augmented Optimization: Synergizing Knowledge Selection and Language Models"
+    "venue": "ACM Trans. Inf. Syst.",
+    "title": "Direct Retrieval-augmented Optimization: Synergizing Knowledge Selection and Language Models",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "fan2026minirag",
+    "entry_type": "inproceedings",
     "doi": "10.18653/v1/2026.acl-long.1721",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
-    "title": "MiniRAG: A Lightweight RAG system with Small Language Models"
+    "venue": "64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "title": "MiniRAG: A Lightweight RAG system with Small Language Models",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "chen2025drag",
+    "entry_type": "inproceedings",
     "doi": "10.18653/v1/2025.acl-long.358",
-    "verified_source": "CrossRef",
     "year": 2025,
-    "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
-    "title": "DRAG: Distilling RAG for SLMs from LLMs to Transfer Knowledge and Mitigate Hallucination via Evidence and Graph-based Distillation"
+    "venue": "63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "title": "DRAG: Distilling RAG for SLMs from LLMs to Transfer Knowledge and Mitigate Hallucination via Evidence and Graph-based Distillation",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "wang2025speculativerag",
+    "entry_type": "inproceedings",
     "doi": "10.48550/arxiv.2407.08223",
-    "verified_source": "DataCite",
     "year": 2025,
-    "venue": "Proceedings of the Thirteenth International Conference on Learning Representations (ICLR)",
-    "title": "Speculative RAG: Enhancing Retrieval Augmented Generation through Drafting"
+    "venue": "Thirteenth International Conference on Learning Representations (ICLR)",
+    "title": "Speculative {RAG}: Enhancing Retrieval Augmented Generation through Drafting",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "asai2026openscholar",
+    "entry_type": "article",
     "doi": "10.1038/s41586-025-10072-4",
-    "verified_source": "CrossRef",
     "year": 2026,
     "venue": "Nature",
-    "title": "Synthesizing scientific literature with retrieval-augmented language models"
+    "title": "Synthesizing scientific literature with retrieval-augmented language models",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "huang2026ragsurvey",
+    "entry_type": "article",
     "doi": "10.1145/3805774",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "ACM Computing Surveys",
-    "title": "A Survey on Retrieval-Augmented Text Generation for Large Language Models"
+    "venue": "ACM Comput. Surv.",
+    "title": "A Survey on Retrieval-Augmented Text Generation for Large Language Models",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "gao2026modularrag",
+    "entry_type": "article",
     "doi": "10.1145/3837856",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "ACM Transactions on Information Systems",
-    "title": "Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable Frameworks"
+    "venue": "ACM Trans. Inf. Syst.",
+    "title": "Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable Frameworks",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "ni2025trustworthyrag",
-    "doi": "10.48550/arxiv.2502.06872",
-    "verified_source": "DataCite",
-    "year": 2025,
-    "venue": "arXiv preprint arXiv:2502.06872",
-    "title": "Towards Trustworthy Retrieval Augmented Generation for Large Language Models: A Survey"
+    "entry_type": "article",
+    "doi": "10.1145/3837074",
+    "year": 2026,
+    "venue": "ACM Comput. Surv.",
+    "title": "Towards Trustworthy Retrieval Augmented Generation for Large Language Models: A Survey",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "bai2026beyond",
+    "entry_type": "article",
     "doi": "10.1145/3845797",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "ACM Computing Surveys",
-    "title": "Beyond Efficiency: A Systematic Survey of Resource-Efficient Large Language Models"
+    "venue": "ACM Comput. Surv.",
+    "title": "Beyond Efficiency: A Systematic Survey of Resource-Efficient Large Language Models",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "zhu2025llmir",
+    "entry_type": "article",
     "doi": "10.1145/3748304",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "ACM Transactions on Information Systems",
-    "title": "Large Language Models for Information Retrieval: A Survey"
+    "venue": "ACM Trans. Inf. Syst.",
+    "title": "Large Language Models for Information Retrieval: A Survey",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "song2026lcr",
+    "entry_type": "article",
     "doi": "10.48550/arxiv.2602.13571",
-    "verified_source": "DataCite",
     "year": 2026,
     "venue": "arXiv preprint arXiv:2602.13571",
-    "title": "LLM-Confidence Reranker: A Training-Free Approach for Enhancing Retrieval-Augmented Generation Systems"
+    "title": "LLM}-Confidence Reranker: A Training-Free Approach for Enhancing Retrieval-Augmented Generation Systems",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "wang2026parm",
+    "entry_type": "article",
     "doi": "10.3390/app16209995",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Applied Sciences",
-    "title": "PARM: Passage-Anchored Relation-Aware Multi-Hop Retrieval for Evidence-Grounded Question Answering"
+    "venue": "Appl. Sci.",
+    "title": "PARM: Passage-Anchored Relation-Aware Multi-Hop Retrieval for Evidence-Grounded Question Answering",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "yoo2026torlite",
+    "entry_type": "article",
     "doi": "10.3390/app16083966",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Applied Sciences",
-    "title": "ToR-Lite: A Lightweight Semantic Query Decomposition for Multi-Hop Retrieval-Augmented Generation in Cloud-Based AI Systems"
+    "venue": "Appl. Sci.",
+    "title": "ToR-Lite: A Lightweight Semantic Query Decomposition for Multi-Hop Retrieval-Augmented Generation in Cloud-Based AI Systems",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "lei2026dmar",
+    "entry_type": "article",
     "doi": "10.3390/app16083963",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Applied Sciences",
-    "title": "DMAR: Dynamic Multi-Anchor Retrieval with Structure-Aware Query Reformulation for Knowledge-Augmented Generation"
+    "venue": "Appl. Sci.",
+    "title": "DMAR: Dynamic Multi-Anchor Retrieval with Structure-Aware Query Reformulation for Knowledge-Augmented Generation",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "lee2026hybridrag",
+    "entry_type": "article",
     "doi": "10.3390/app16052244",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Applied Sciences",
-    "title": "Hybrid Retrieval-Augmented Generation: Semantic and Structural Integration for Large Language Model Reasoning"
+    "venue": "Appl. Sci.",
+    "title": "Hybrid Retrieval-Augmented Generation: Semantic and Structural Integration for Large Language Model Reasoning",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "yang2026hisemrag",
+    "entry_type": "article",
     "doi": "10.3390/app16020903",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Applied Sciences",
-    "title": "HiSem-RAG: A Hierarchical Semantic-Driven Retrieval-Augmented Generation Method"
+    "venue": "Appl. Sci.",
+    "title": "HiSem-RAG: A Hierarchical Semantic-Driven Retrieval-Augmented Generation Method",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "horvat2026contextsel",
+    "entry_type": "article",
     "doi": "10.3390/app16199919",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Applied Sciences",
-    "title": "Assessing Graph Data Serialization and Context Selection for Knowledge-Augmented Question Answering with Large Language Models"
+    "venue": "Appl. Sci.",
+    "title": "Assessing Graph Data Serialization and Context Selection for Knowledge-Augmented Question Answering with Large Language Models",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "li2026dualgraphrag",
+    "entry_type": "article",
     "doi": "10.3390/app16052221",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Applied Sciences",
-    "title": "DualGraphRAG: A Dual-View Graph-Enhanced Retrieval-Augmented Generation Framework for Reliable and Efficient Question Answering"
+    "venue": "Appl. Sci.",
+    "title": "DualGraphRAG: A Dual-View Graph-Enhanced Retrieval-Augmented Generation Framework for Reliable and Efficient Question Answering",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "gudeta2026faithfulness",
+    "entry_type": "article",
     "doi": "10.3390/app162110461",
-    "verified_source": "CrossRef",
     "year": 2026,
-    "venue": "Applied Sciences",
-    "title": "Beyond Answer Accuracy: An Audit-First Framework for Claim-Level Faithfulness Evaluation of Multimodal Retrieval-Augmented Generation in Chest X-Ray Question Answering"
+    "venue": "Appl. Sci.",
+    "title": "Beyond Answer Accuracy: An Audit-First Framework for Claim-Level Faithfulness Evaluation of Multimodal Retrieval-Augmented Generation in Chest X-Ray Question Answering",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "shen2025compression",
+    "entry_type": "article",
     "doi": "10.3390/app15179482",
-    "verified_source": "CrossRef",
     "year": 2025,
-    "venue": "Applied Sciences",
-    "title": "Distance-Based Compression Method for Large Language Models"
+    "venue": "Appl. Sci.",
+    "title": "Distance-Based Compression Method for Large Language Models",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "jung2025sllm",
+    "entry_type": "article",
     "doi": "10.3390/app15179398",
-    "verified_source": "CrossRef",
     "year": 2025,
-    "venue": "Applied Sciences",
-    "title": "An Intelligent Docent System with a Small Large Language Model (sLLM) Based on Retrieval-Augmented Generation (RAG)"
+    "venue": "Appl. Sci.",
+    "title": "An Intelligent Docent System with a Small Large Language Model (sLLM) Based on Retrieval-Augmented Generation (RAG)",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "swacha2025ragsurvey",
+    "entry_type": "article",
     "doi": "10.3390/app15084234",
-    "verified_source": "CrossRef",
     "year": 2025,
-    "venue": "Applied Sciences",
-    "title": "Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications"
+    "venue": "Appl. Sci.",
+    "title": "Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "karakurt2026enterpriserag",
+    "entry_type": "article",
     "doi": "10.3390/app16010368",
-    "verified_source": "CrossRef",
-    "year": 2025,
-    "venue": "Applied Sciences",
-    "title": "Retrieval-Augmented Generation (RAG) and Large Language Models (LLMs) for Enterprise Knowledge Management and Document Automation: A Systematic Literature Review"
+    "year": 2026,
+    "venue": "Appl. Sci.",
+    "title": "Retrieval-Augmented Generation (RAG) and Large Language Models (LLMs) for Enterprise Knowledge Management and Document Automation: A Systematic Literature Review",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "alrababah2026scorebudget",
+    "entry_type": "article",
     "doi": "10.3390/info17121227",
-    "verified_source": "CrossRef",
     "year": 2026,
     "venue": "Information",
-    "title": "Score-Distribution Confidence for Adaptive Evidence Budgets in Retrieval-Augmented Generation: An Empirical Study"
+    "title": "Score-Distribution Confidence for Adaptive Evidence Budgets in Retrieval-Augmented Generation: An Empirical Study",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "tyndall2025offlinerag",
+    "entry_type": "article",
     "doi": "10.3390/info16090744",
-    "verified_source": "CrossRef",
     "year": 2025,
     "venue": "Information",
-    "title": "Feasibility Evaluation of Secure Offline Large Language Models with Retrieval-Augmented Generation for CPU-Only Inference"
+    "title": "Feasibility Evaluation of Secure Offline Large Language Models with Retrieval-Augmented Generation for CPU-Only Inference",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "giedra2026edgebench",
+    "entry_type": "article",
     "doi": "10.3390/electronics15112451",
-    "verified_source": "CrossRef",
     "year": 2026,
     "venue": "Electronics",
-    "title": "Benchmarking Large Language Model Inference on Limited-Resource Edge Systems"
+    "title": "Benchmarking Large Language Model Inference on Limited-Resource Edge Systems",
+    "verified_source": "VerifiedStaticManifest"
   },
   {
     "bib_key": "zhong2026starrag",
+    "entry_type": "article",
     "doi": "10.3390/electronics15225289",
-    "verified_source": "CrossRef",
     "year": 2026,
     "venue": "Electronics",
-    "title": "STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented Generation on Knowledge Graphs"
+    "title": "STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented Generation on Knowledge Graphs",
+    "verified_source": "VerifiedStaticManifest"
+  },
+  {
+    "bib_key": "pan2024llmlingua2",
+    "entry_type": "incollection",
+    "doi": "10.18653/v1/2024.findings-acl.57",
+    "year": 2024,
+    "venue": "Findings of the Association for Computational Linguistics: ACL 2024",
+    "title": "LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression",
+    "verified_source": "VerifiedStaticManifest"
+  },
+  {
+    "bib_key": "carbonell1998mmr",
+    "entry_type": "inproceedings",
+    "doi": "10.1145/290941.291025",
+    "year": 1998,
+    "venue": "21st Annual International ACM SIGIR Conference on Research and Development in Information Retrieval",
+    "title": "The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries",
+    "verified_source": "VerifiedStaticManifest"
+  },
+  {
+    "bib_key": "nemhauser1978submodular",
+    "entry_type": "article",
+    "doi": "10.1007/BF01588971",
+    "year": 1978,
+    "venue": "Math. Program.",
+    "title": "An Analysis of Approximations for Maximizing Submodular Set Functions---I",
+    "verified_source": "VerifiedStaticManifest"
+  },
+  {
+    "bib_key": "khuller1999budgeted",
+    "entry_type": "article",
+    "doi": "10.1016/S0020-0190(99)00031-9",
+    "year": 1999,
+    "venue": "Inf. Process. Lett.",
+    "title": "The Budgeted Maximum Coverage Problem",
+    "verified_source": "VerifiedStaticManifest"
+  },
+  {
+    "bib_key": "sviridenko2004knapsack",
+    "entry_type": "article",
+    "doi": "10.1016/j.orl.2003.11.005",
+    "year": 2004,
+    "venue": "Oper. Res. Lett.",
+    "title": "A Note on Maximizing a Submodular Set Function Subject to a Knapsack Constraint",
+    "verified_source": "VerifiedStaticManifest"
+  },
+  {
+    "bib_key": "yang2018hotpotqa",
+    "entry_type": "inproceedings",
+    "doi": "10.18653/v1/D18-1259",
+    "year": 2018,
+    "venue": "2018 Conference on Empirical Methods in Natural Language Processing",
+    "title": "HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering",
+    "verified_source": "VerifiedStaticManifest"
+  },
+  {
+    "bib_key": "ho2020twowiki",
+    "entry_type": "inproceedings",
+    "doi": "10.18653/v1/2020.coling-main.580",
+    "year": 2020,
+    "venue": "28th International Conference on Computational Linguistics (COLING 2020)",
+    "title": "Constructing A Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps",
+    "verified_source": "VerifiedStaticManifest"
+  },
+  {
+    "bib_key": "trivedi2022musique",
+    "entry_type": "article",
+    "doi": "10.1162/tacl_a_00475",
+    "year": 2022,
+    "venue": "Trans. Assoc. Comput. Linguist.",
+    "title": "MuSiQue: Multihop Questions via Single-hop Question Composition",
+    "verified_source": "VerifiedStaticManifest"
+  },
+  {
+    "bib_key": "joshi2017triviaqa",
+    "entry_type": "inproceedings",
+    "doi": "10.18653/v1/P17-1147",
+    "year": 2017,
+    "venue": "55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "title": "TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension",
+    "verified_source": "VerifiedStaticManifest"
   }
 ]

@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """
 Independent PDF text and metadata extractor for all 50 candidate papers in Topic 01.
-Reads directly from:
-  /Users/alexsky/Documents/面向小语言模型（SLM）检索增强生成（RAG）的查询感知自适应上下文压缩与冗余过滤方法
-Outputs structured batch JSON files under:
-  /Users/alexsky/Documents/Second_RAG_Project/01_50_Papers_Analysis/extracted/
+Outputs structured batch JSON files under `01_50_Papers_Analysis/extracted/`.
 """
 
 import json
@@ -13,12 +10,9 @@ import re
 from pathlib import Path
 from pypdf import PdfReader
 
-PDF_DIR = Path(
-    "/Users/alexsky/Documents/面向小语言模型（SLM）检索增强生成（RAG）的查询感知自适应上下文压缩与冗余过滤方法"
-)
-OUT_DIR = Path(
-    "/Users/alexsky/Documents/Second_RAG_Project/01_50_Papers_Analysis/extracted"
-)
+BASE_DIR = Path(__file__).resolve().parents[1]
+PDF_DIR = Path(os.environ.get("RAW_50_PDF_DIR", str(BASE_DIR / "raw_pdfs")))
+OUT_DIR = BASE_DIR / "extracted"
 
 
 def clean_text(text: str) -> str:

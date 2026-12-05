@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 import numpy as np
 
-PROJECT_ROOT = Path("/Users/alexsky/Documents/Second_RAG_Project")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = PROJECT_ROOT / "03_CARE_RAG_Source_Code"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))

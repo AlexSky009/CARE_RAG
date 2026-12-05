@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 from typing import Dict, List
 
-PROJECT_ROOT = Path("/Users/alexsky/Documents/Second_RAG_Project")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TABLE_DIR = PROJECT_ROOT / "04_Experimental_Outputs" / "summary_tables"
 PRED_DIR = PROJECT_ROOT / "04_Experimental_Outputs" / "raw_predictions"
 SHARD_DIR = PROJECT_ROOT / "04_Experimental_Outputs" / "feature_shards"
@@ -161,8 +161,8 @@ def render_table2(t1: Dict, t2: Dict, lang: str = "en") -> str:
         ),
         (
             "A5_wo_EntropyDynamicBudget",
-            r"w/o Shannon-Entropy Dynamic Budget",
-            r"去除香农熵动态预算（改为固定 330 词元）",
+            r"w/o Shannon-Entropy Dynamic Budget (Fixed 350)",
+            r"去除香农熵动态预算（改为固定 350 词元）",
         ),
         (
             "A6_wo_CoherentUSchedule",

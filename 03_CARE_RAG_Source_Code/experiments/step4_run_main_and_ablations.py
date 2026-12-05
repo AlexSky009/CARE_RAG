@@ -23,7 +23,7 @@ from typing import Callable, Dict, List, Tuple
 import numpy as np
 from tqdm import tqdm
 
-PROJECT_ROOT = Path("/Users/alexsky/Documents/Second_RAG_Project")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = PROJECT_ROOT / "03_CARE_RAG_Source_Code"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
@@ -148,6 +148,7 @@ def run_single_method_on_dataset(
     ctx_builder: Callable[[Dict], Tuple[str, float]],
     stage_overhead_ms: float = 0.0,
     tag_prefix: str = "main",
+    force_recompute: bool = False,
 ) -> Dict:
     """
     Runs or resumes per-query SLM generation for `(method_id, ds_name)` and writes
@@ -157,7 +158,7 @@ def run_single_method_on_dataset(
     pred_file = PRED_DIR / f"{tag_prefix}_{method_id}_{ds_name}.jsonl"
 
     # Support clean checkpoint resume if pred_file already has complete len(bundle) lines
-    if pred_file.exists():
+    if not force_recompute and pred_file.exists():
         existing = [json.loads(ln) for ln in open(pred_file, "r", encoding="utf-8") if ln.strip()]
         if len(existing) == len(bundle):
             return summarize_predictions(method_id, ds_name, existing)
@@ -225,12 +226,41 @@ def summarize_predictions(method_id: str, ds_name: str, rows: List[Dict]) -> Dic
     }
 
 
+class _LazySLMEngine:
+    """Defers MLX weight loading until an uncached SLM generation call is actually invoked."""
+
+    def __init__(self, model_id: str):
+        self.model_id = model_id
+        self._engine = None
+
+    def _get(self) -> MLXLocalSLMEngine:
+        if self._engine is None:
+            self._engine = MLXLocalSLMEngine(self.model_id)
+        return self._engine
+
+    def answer_batch(self, *args, **kwargs):
+        return self._get().answer_batch(*args, **kwargs)
+
+    def answer_query(self, *args, **kwargs):
+        return self._get().answer_query(*args, **kwargs)
+
+    def unload(self) -> None:
+        if self._engine is not None:
+            self._engine.unload()
+            self._engine = None
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--stages",
         nargs="+",
         default=["main", "ablation", "pareto", "sensitivity", "stress"],
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Force live SLM re-evaluation even if raw_predictions/*.jsonl checkpoints exist.",
     )
     args = parser.parse_args()
 
@@ -248,7 +278,7 @@ def main():
     print("Loading Test-1600 shards into memory...")
     test_bundles = {ds: load_dataset_shard("test", ds) for ds in DATASETS}
 
-    engine = MLXLocalSLMEngine(PRIMARY_SLM)
+    engine = _LazySLMEngine(PRIMARY_SLM)
 
     # =========================================================================
     # 1. TABLE 1: MAIN COMPARISON ACROSS 8 BASELINES + CARE-RAG
@@ -335,7 +365,7 @@ def main():
             table1_results[m_name] = {}
             for ds in DATASETS:
                 res = run_single_method_on_dataset(
-                    m_name, ds, test_bundles[ds], engine, fn, overhead, tag_prefix="main"
+                    m_name, ds, test_bundles[ds], engine, fn, overhead, tag_prefix="main", force_recompute=args.force
                 )
                 table1_results[m_name][ds] = res
                 print(
@@ -562,7 +592,7 @@ def main():
             ablation_out[a_name] = {"datasets": {}}
             for ds in DATASETS:
                 res = run_single_method_on_dataset(
-                    a_name, ds, test_bundles[ds], engine, fn, overhead_care, tag_prefix="ablation"
+                    a_name, ds, test_bundles[ds], engine, fn, overhead_care, tag_prefix="ablation", force_recompute=args.force
                 )
                 ablation_out[a_name]["datasets"][ds] = {
                     k: v for k, v in res.items() if k not in ("per_query_f1", "per_query_em")
@@ -589,7 +619,7 @@ def main():
     # =========================================================================
     if "pareto" in args.stages:
         print("\n=== Running Stage 4C: Token-Accuracy Pareto Frontier Sweep ===")
-        # Evaluate on stratified 150-query per dataset subset (600 queries per budget point)
+        # Evaluate on stratified 100-query per dataset subset (400 queries per budget point)
         pareto_budgets = [130, 220, 340, 480, 680]
         pareto_results = {"CARE_RAG": {}, "FixedSent_TopK": {}, "Classic_MMR": {}}
         for b_cap in pareto_budgets:
@@ -623,6 +653,7 @@ def main():
                         0.0,
                     ),
                     tag_prefix="pareto",
+                    force_recompute=args.force,
                 )
                 pareto_results["CARE_RAG"][str(b_cap)][ds] = {
                     "f1": r_care["f1"],
@@ -643,6 +674,7 @@ def main():
                         0.0,
                     ),
                     tag_prefix="pareto",
+                    force_recompute=args.force,
                 )
                 pareto_results["Classic_MMR"][str(b_cap)][ds] = {
                     "f1": r_mmr["f1"],
@@ -668,6 +700,7 @@ def main():
                         0.0,
                     ),
                     tag_prefix="pareto",
+                    force_recompute=args.force,
                 )
                 pareto_results["FixedSent_TopK"][str(b_cap)][ds] = {
                     "f1": r_sent["f1"],
@@ -721,6 +754,7 @@ def main():
                         0.0,
                     ),
                     tag_prefix="sens",
+                    force_recompute=args.force,
                 )
                 row_vals.append({"w_cross": wc, "lambda_red": lam, "f1": res_g["f1"], "em": res_g["em"]})
             sens_out["grid"].append(row_vals)
@@ -793,6 +827,7 @@ def main():
                     engine,
                     lambda it, kp=k_pool, fn=m_fn: fn(_slice_item(it, kp)),
                     tag_prefix="stress",
+                    force_recompute=args.force,
                 )
                 stress_results[str(k_pool)][m_label] = {
                     "em": res_s["em"],

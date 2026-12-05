@@ -20,9 +20,9 @@ Deploying quantized Small Language Models (SLMs, 1.5B–7B parameters) locally o
 4. **EBUS (`care_rag/entropy_scheduler.py`)**: *Normalized Shannon-Entropy Dynamic Budgeting & Coherent U-Scheduling* — adapts token budgets $B(q) \in [210, 530]$ according to candidate relevance entropy and multi-hop structural dispersion, scheduling document clusters at primacy and recency boundaries while preserving intra-document sentence chronology.
 
 ### Key Empirical Highlights (`N = 1,600` Held-Out Test Queries on 32 GB Apple M6)
-- **State-of-the-Art Accuracy & Compression (`Qwen2.5-3B-Instruct-4bit`)**: Achieves **44.00% Macro EM**, **52.74% Macro F1**, and **47.81% Macro SubEM** at **360.4 average context tokens** (**75.4% token reduction** vs. Full Top-$K$ RAG's `1,467.3` tokens), outperforming Full Top-$K$ by `+4.41 F1` ($p = 0.0001$), `LLMLingua-2` by `+8.05 F1` ($p < 0.0001$), and Classic MMR by `+7.63 F1` ($p < 0.0001$) at a **1.76× end-to-end speedup** (`1,434.2 ms -> 814.7 ms`).
-- **Zero-Shot Cross-SLM Generalization**: Consistent gains across `Qwen2.5-1.5B` (`51.65%` F1, surpassing uncompressed 3B at `<50%` latency), `Llama-3.2-3B` (`58.84%` F1, `+5.99` F1, `1.51×` speedup), and `Qwen2.5-7B` (**60.64% Macro F1**, **2.13× speedup**, `1.36–4.45 GB` peak unified memory).
-- **High-Noise Multi-Hop Resilience**: Under 20-passage `MuSiQue` distractor scaling (`2,550.8` tokens), CARE-RAG retains `27.66%` F1 vs. `21.76%` for Full Pool (`+5.90` F1, `+8.00` EM) with **85.4% token compression** and **3.54× inference speedup**.
+- **State-of-the-Art Accuracy & Compression (`Qwen2.5-3B-Instruct-4bit`)**: Achieves **44.00% Macro EM**, **52.74% Macro F1**, and **47.81% Macro SubEM** at **360.4 average context tokens** (**75.4% token reduction** vs. Full Top-$K$ RAG's `1,467.3` tokens), outperforming Full Top-$K$ by `+4.41 F1` ($p = 0.0001$), `LLMLingua-2` by `+8.05 F1` ($p < 0.0001$), and Classic MMR by `+7.63 F1` ($p < 0.0001$) at a **1.46× end-to-end speedup** (`694.7 ms -> 477.2 ms` under unified 3-trial median NNLS `batch_size = 1` hardware calibration).
+- **Zero-Shot Cross-SLM Generalization**: Consistent gains across `Qwen2.5-1.5B` (`51.65%` F1, surpassing uncompressed 3B at `52%` of its latency: `363.8 ms` vs. `699.3 ms`), `Llama-3.2-3B` (`58.84%` F1, `+5.99` F1, `1.51×` speedup), and `Qwen2.5-7B` (**60.64% Macro F1**, **2.13× speedup**, `1.36–4.45 GB` peak unified memory).
+- **High-Noise Multi-Hop Resilience**: Under 20-passage `MuSiQue` distractor scaling (`2,550.8` tokens), CARE-RAG retains `27.66%` F1 vs. `21.76%` for Full Pool (`+5.90` F1, `+8.00` EM) with **85.4% token compression** (`372.5` tokens) and **2.17× inference speedup** (`1,211.1 ms -> 557.6 ms`).
 
 ---
 
@@ -58,8 +58,8 @@ Second_RAG_Project/
 └── 05_Manuscript_MDPI_Applied_Sciences/      # Bilingual MDPI Applied Sciences LaTeX sources & vector figures
     ├── Definitions/                          # Official MDPI LaTeX class (v6.5e) & ACS BibTeX style
     ├── figures/                              # Pure TikZ diagrams & Python matplotlib vector PDF plots
-    ├── references_2025_2026.bib              # 42 live-verified 2025-2026 references with resolving DOIs
-    ├── audit_bibliography_dois.py            # Live CrossRef/DataCite DOI & 2025-2026 recency verifier
+    ├── references_2025_2026.bib              # 51 live-verified references (82.4% in 2025-2026 + 9 foundational citations, 100% resolving DOIs)
+    ├── audit_bibliography_dois.py            # Live CrossRef/DataCite DOI & recency verifier
     ├── manuscript_en_submit.tex              # English submission manuscript (line-numbered `submit` mode)
     ├── manuscript_en_accept.tex              # English clean reading layout (`accept` mode)
     ├── manuscript_cn_submit.tex              # Chinese submission counterpart (`XeLaTeX + ctex`)
@@ -70,16 +70,19 @@ Second_RAG_Project/
 
 ## 3. Quick Start & Full Reproducibility
 
-### One-Command Reproduction (from Pre-Extracted Feature Shards or Full Recompute)
+### One-Command Reproduction (from Checkpoints, Live MLX Re-Decoding, or Full MPS Recompute)
 ```bash
 git clone https://github.com/AlexSky009/Second_RAG_project.git
 cd Second_RAG_project
 
-# Verify dataset SHA-256 checksums, run CARE-RAG + baselines + ablations + cross-SLM on Apple MLX,
-# regenerate vector figures, and run the full pytest audit suite:
+# Fast verification mode: verify dataset SHA-256 checksums, aggregate pre-computed checkpoints,
+# regenerate vector figures & LaTeX tables, and run the full pytest audit suite:
 bash reproduce_pipeline.sh
 
-# Optional: recompute all MPS encoder shards from raw text (~12 min on Apple Silicon MPS):
+# Live SLM re-evaluation mode: bypass .jsonl checkpoints and re-decode all SLM generations on Apple MLX:
+bash reproduce_pipeline.sh --rerun-slm
+
+# Full end-to-end recompute mode: recompute all MPS encoder shards from raw text + re-run MLX SLMs:
 bash reproduce_pipeline.sh --full-recompute
 ```
 
@@ -90,7 +93,7 @@ export PYTHONPATH="$(pwd)/03_CARE_RAG_Source_Code"
 # 1. Verify zero Dev/Test leakage, core mathematical properties, and exact JSONL-to-Table agreement:
 .venv/bin/pytest -v 03_CARE_RAG_Source_Code/tests/
 
-# 2. Live-audit all 42 BibTeX references against CrossRef & DataCite APIs (100% 2025-2026 + valid DOIs):
+# 2. Live-audit all 51 BibTeX references against CrossRef & DataCite APIs (100% valid DOIs, >=80% 2025-2026):
 .venv/bin/python 05_Manuscript_MDPI_Applied_Sciences/audit_bibliography_dois.py
 ```
 

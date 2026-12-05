@@ -17,6 +17,7 @@ import mlx.core as mx
 import numpy as np
 from mlx_lm import batch_generate, generate, load
 from mlx_lm.sample_utils import make_sampler
+from scipy.optimize import nnls
 
 SYSTEM_QA_PROMPT = (
     "You are a precise factual question-answering assistant. "
@@ -67,8 +68,9 @@ class MLXLocalSLMEngine:
 
     def _calibrate_online_latency_curve(self) -> np.ndarray:
         """
-        Measures real `batch_size=1` online execution latency on Apple M6 across 7 context
-        lengths (0 to ~2,100 tokens) to fit an exact hardware timing profile
+        Measures real `batch_size=1` online execution latency on Apple Silicon across 7
+        context lengths (0 to ~2,100 tokens), taking the median over 3 synchronized runs
+        and fitting a non-negative quadratic profile via NNLS:
         ms(L_prompt, L_gen) = c0 + c1 * L_prompt + c2 * L_prompt^2 + c3 * L_gen.
         """
         base_sent = "Christopher Nolan directed the science fiction film Inception in 2010. "
@@ -79,24 +81,32 @@ class MLXLocalSLMEngine:
             ctx = (base_sent * rep).strip()
             p_str = self.build_chat_prompt(ctx, "Who directed Inception in 2010?")
             p_len = len(self.tokenizer.encode(p_str, add_special_tokens=False))
-            t0 = time.perf_counter()
-            out = generate(
-                self.model,
-                self.tokenizer,
-                prompt=p_str,
-                max_tokens=12,
-                sampler=self.sampler,
-                verbose=False,
-            )
-            t1 = time.perf_counter()
-            g_len = max(1, self.count_tokens(out))
+            trial_ms = []
+            g_len = 1
+            for _ in range(3):
+                mx.eval(mx.zeros((1,)))
+                t0 = time.perf_counter()
+                out = generate(
+                    self.model,
+                    self.tokenizer,
+                    prompt=p_str,
+                    max_tokens=12,
+                    sampler=self.sampler,
+                    verbose=False,
+                )
+                mx.eval(mx.zeros((1,)))
+                t1 = time.perf_counter()
+                g_len = max(1, self.count_tokens(out))
+                trial_ms.append((t1 - t0) * 1000.0)
             rows_x.append([1.0, float(p_len), float(p_len ** 2), float(g_len)])
-            rows_y.append((t1 - t0) * 1000.0)
+            rows_y.append(float(np.median(trial_ms)))
 
         x_mat = np.asarray(rows_x, dtype=np.float64)
         y_vec = np.asarray(rows_y, dtype=np.float64)
-        coef, _, _, _ = np.linalg.lstsq(x_mat, y_vec, rcond=None)
-        return coef
+        # Rescale columns before NNLS for numerical conditioning, then unscale
+        scales = np.maximum(np.max(x_mat, axis=0), 1.0)
+        coef_scaled, _ = nnls(x_mat / scales, y_vec)
+        return coef_scaled / scales
 
     def estimate_online_ms(self, prompt_tokens: int, completion_tokens: int) -> float:
         c0, c1, c2, c3 = self.lat_coef

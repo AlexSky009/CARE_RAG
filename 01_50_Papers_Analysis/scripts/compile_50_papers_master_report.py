@@ -12,13 +12,14 @@ from __future__ import annotations
 import csv
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
-BASE = Path("/Users/alexsky/Documents/Second_RAG_Project/01_50_Papers_Analysis")
+BASE = Path(__file__).resolve().parents[1]
 VOL_DIR = BASE / "volumes"
 EXT_DIR = BASE / "extracted"
-XELATEX = "/Users/alexsky/Documents/Applied_Sciences_QACF_RAG_Project/tools/TinyTeX/bin/universal-darwin/xelatex"
+XELATEX = shutil.which("xelatex") or "xelatex"
 
 # Exact curated DOI overrides for the few ICLR/Nature/TOIS papers where CrossRef title search needed disambiguation
 VERIFIED_DOI_OVERRIDES = {

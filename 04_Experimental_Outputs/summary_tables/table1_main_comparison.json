@@ -11,7 +11,7 @@
         "avg_context_tokens": 0.0,
         "avg_prompt_tokens": 119.16,
         "avg_full_tokens": 1382.52,
-        "avg_latency_ms": 342.8100075
+        "avg_latency_ms": 100.82402
       },
       "2wikimultihopqa": {
         "method": "B1_NoRAG",
@@ -23,7 +23,7 @@
         "avg_context_tokens": 0.0,
         "avg_prompt_tokens": 114.715,
         "avg_full_tokens": 1031.3325,
-        "avg_latency_ms": 321.15153749999996
+        "avg_latency_ms": 92.98380500000002
       },
       "musique": {
         "method": "B1_NoRAG",
@@ -35,7 +35,7 @@
         "avg_context_tokens": 0.0,
         "avg_prompt_tokens": 119.64,
         "avg_full_tokens": 1516.0875,
-        "avg_latency_ms": 320.852305
+        "avg_latency_ms": 93.4671525
       },
       "triviaqa": {
         "method": "B1_NoRAG",
@@ -47,7 +47,7 @@
         "avg_context_tokens": 0.0,
         "avg_prompt_tokens": 117.17,
         "avg_full_tokens": 1939.3775,
-        "avg_latency_ms": 355.7464125
+        "avg_latency_ms": 104.95686999999998
       }
     },
     "macro_em": 13.0,
@@ -55,7 +55,7 @@
     "macro_sub_em": 13.6875,
     "macro_context_tokens": 0.0,
     "macro_prompt_tokens": 117.67125,
-    "macro_latency_ms": 335.140065625,
+    "macro_latency_ms": 98.057961875,
     "bootstrap_vs_care_f1": {
       "mean_diff": 37.27213322829132,
       "ci95_low": 34.831518437393896,
@@ -83,7 +83,7 @@
         "avg_context_tokens": 1382.52,
         "avg_prompt_tokens": 1477.685,
         "avg_full_tokens": 1382.52,
-        "avg_latency_ms": 1372.2042975000002
+        "avg_latency_ms": 655.9111899999999
       },
       "2wikimultihopqa": {
         "method": "B2_FullTopK",
@@ -95,7 +95,7 @@
         "avg_context_tokens": 1031.3325,
         "avg_prompt_tokens": 1122.06,
         "avg_full_tokens": 1031.3325,
-        "avg_latency_ms": 1137.984565
+        "avg_latency_ms": 516.6469599999999
       },
       "musique": {
         "method": "B2_FullTopK",
@@ -107,7 +107,7 @@
         "avg_context_tokens": 1516.0875,
         "avg_prompt_tokens": 1611.7525,
         "avg_full_tokens": 1516.0875,
-        "avg_latency_ms": 1470.59145
+        "avg_latency_ms": 714.59485
       },
       "triviaqa": {
         "method": "B2_FullTopK",
@@ -119,7 +119,7 @@
         "avg_context_tokens": 1939.3775,
         "avg_prompt_tokens": 2033.42,
         "avg_full_tokens": 1939.3775,
-        "avg_latency_ms": 1755.8540175000003
+        "avg_latency_ms": 891.636515
       }
     },
     "macro_em": 40.0625,
@@ -127,7 +127,7 @@
     "macro_sub_em": 43.875,
     "macro_context_tokens": 1467.329375,
     "macro_prompt_tokens": 1561.229375,
-    "macro_latency_ms": 1434.1585825000002,
+    "macro_latency_ms": 694.69737875,
     "bootstrap_vs_care_f1": {
       "mean_diff": 4.407281020922662,
       "ci95_low": 2.3270039449365347,
@@ -155,7 +155,7 @@
         "avg_context_tokens": 548.315,
         "avg_prompt_tokens": 643.485,
         "avg_full_tokens": 1382.52,
-        "avg_latency_ms": 663.5400549999999
+        "avg_latency_ms": 312.02500249999997
       },
       "2wikimultihopqa": {
         "method": "B3_BM25_Chunk4",
@@ -167,7 +167,7 @@
         "avg_context_tokens": 533.7175,
         "avg_prompt_tokens": 624.4525,
         "avg_full_tokens": 1031.3325,
-        "avg_latency_ms": 665.3949150000001
+        "avg_latency_ms": 312.56909999999993
       },
       "musique": {
         "method": "B3_BM25_Chunk4",
@@ -179,7 +179,7 @@
         "avg_context_tokens": 540.485,
         "avg_prompt_tokens": 636.145,
         "avg_full_tokens": 1516.0875,
-        "avg_latency_ms": 634.513915
+        "avg_latency_ms": 299.00896500000005
       },
       "triviaqa": {
         "method": "B3_BM25_Chunk4",
@@ -191,7 +191,7 @@
         "avg_context_tokens": 775.8025,
         "avg_prompt_tokens": 869.82,
         "avg_full_tokens": 1939.3775,
-        "avg_latency_ms": 796.4972675
+        "avg_latency_ms": 389.61177250000003
       }
     },
     "macro_em": 37.125,
@@ -199,7 +199,7 @@
     "macro_sub_em": 39.875,
     "macro_context_tokens": 599.5799999999999,
     "macro_prompt_tokens": 693.475625,
-    "macro_latency_ms": 689.986538125,
+    "macro_latency_ms": 328.30371,
     "bootstrap_vs_care_f1": {
       "mean_diff": 8.582966645282822,
       "ci95_low": 6.274224695851534,
@@ -227,7 +227,7 @@
         "avg_context_tokens": 481.59,
         "avg_prompt_tokens": 576.7625,
         "avg_full_tokens": 1382.52,
-        "avg_latency_ms": 668.544165
+        "avg_latency_ms": 337.6289525
       },
       "2wikimultihopqa": {
         "method": "B4_Dense_Chunk4",
@@ -239,7 +239,7 @@
         "avg_context_tokens": 491.8425,
         "avg_prompt_tokens": 582.5675,
         "avg_full_tokens": 1031.3325,
-        "avg_latency_ms": 687.4925
+        "avg_latency_ms": 347.4534925
       },
       "musique": {
         "method": "B4_Dense_Chunk4",
@@ -251,7 +251,7 @@
         "avg_context_tokens": 526.94,
         "avg_prompt_tokens": 622.605,
         "avg_full_tokens": 1516.0875,
-        "avg_latency_ms": 688.2686275
+        "avg_latency_ms": 350.3837775
       },
       "triviaqa": {
         "method": "B4_Dense_Chunk4",
@@ -263,7 +263,7 @@
         "avg_context_tokens": 789.3825,
         "avg_prompt_tokens": 883.42,
         "avg_full_tokens": 1939.3775,
-        "avg_latency_ms": 860.669815
+        "avg_latency_ms": 447.744825
       }
     },
     "macro_em": 41.0,
@@ -271,7 +271,7 @@
     "macro_sub_em": 44.75,
     "macro_context_tokens": 572.43875,
     "macro_prompt_tokens": 666.33875,
-    "macro_latency_ms": 726.2437768750001,
+    "macro_latency_ms": 370.802761875,
     "bootstrap_vs_care_f1": {
       "mean_diff": 3.404186050877227,
       "ci95_low": 1.3125327266687563,
@@ -299,7 +299,7 @@
         "avg_context_tokens": 499.72,
         "avg_prompt_tokens": 594.89,
         "avg_full_tokens": 1382.52,
-        "avg_latency_ms": 743.4264825
+        "avg_latency_ms": 405.7953925
       },
       "2wikimultihopqa": {
         "method": "B5_Cross_Chunk4",
@@ -311,7 +311,7 @@
         "avg_context_tokens": 531.4025,
         "avg_prompt_tokens": 622.1275,
         "avg_full_tokens": 1031.3325,
-        "avg_latency_ms": 782.813255
+        "avg_latency_ms": 426.12813750000004
       },
       "musique": {
         "method": "B5_Cross_Chunk4",
@@ -323,7 +323,7 @@
         "avg_context_tokens": 552.59,
         "avg_prompt_tokens": 648.26,
         "avg_full_tokens": 1516.0875,
-        "avg_latency_ms": 775.24727
+        "avg_latency_ms": 424.4932799999999
       },
       "triviaqa": {
         "method": "B5_Cross_Chunk4",
@@ -335,7 +335,7 @@
         "avg_context_tokens": 782.96,
         "avg_prompt_tokens": 876.995,
         "avg_full_tokens": 1939.3775,
-        "avg_latency_ms": 916.346915
+        "avg_latency_ms": 505.5185075
       }
     },
     "macro_em": 43.375,
@@ -343,7 +343,7 @@
     "macro_sub_em": 47.5,
     "macro_context_tokens": 591.668125,
     "macro_prompt_tokens": 685.568125,
-    "macro_latency_ms": 804.458480625,
+    "macro_latency_ms": 440.48382937499997,
     "bootstrap_vs_care_f1": {
       "mean_diff": 0.8771523207184968,
       "ci95_low": -1.2062371482683985,
@@ -371,7 +371,7 @@
         "avg_context_tokens": 330.41,
         "avg_prompt_tokens": 425.5825,
         "avg_full_tokens": 1382.52,
-        "avg_latency_ms": 666.739785
+        "avg_latency_ms": 380.10671
       },
       "2wikimultihopqa": {
         "method": "B6_FixedSent",
@@ -383,7 +383,7 @@
         "avg_context_tokens": 253.22,
         "avg_prompt_tokens": 344.02,
         "avg_full_tokens": 1031.3325,
-        "avg_latency_ms": 636.2456375
+        "avg_latency_ms": 361.0022975
       },
       "musique": {
         "method": "B6_FixedSent",
@@ -395,7 +395,7 @@
         "avg_context_tokens": 354.075,
         "avg_prompt_tokens": 449.7275,
         "avg_full_tokens": 1516.0875,
-        "avg_latency_ms": 686.224095
+        "avg_latency_ms": 390.35002999999995
       },
       "triviaqa": {
         "method": "B6_FixedSent",
@@ -407,7 +407,7 @@
         "avg_context_tokens": 420.1925,
         "avg_prompt_tokens": 513.58,
         "avg_full_tokens": 1939.3775,
-        "avg_latency_ms": 705.33349
+        "avg_latency_ms": 403.51793999999995
       }
     },
     "macro_em": 42.3125,
@@ -415,7 +415,7 @@
     "macro_sub_em": 45.6875,
     "macro_context_tokens": 339.474375,
     "macro_prompt_tokens": 433.22749999999996,
-    "macro_latency_ms": 673.635751875,
+    "macro_latency_ms": 383.74424437499994,
     "bootstrap_vs_care_f1": {
       "mean_diff": 2.6514583455759926,
       "ci95_low": 0.597710236556744,
@@ -443,7 +443,7 @@
         "avg_context_tokens": 612.2825,
         "avg_prompt_tokens": 707.63,
         "avg_full_tokens": 1382.52,
-        "avg_latency_ms": 808.4239224999999
+        "avg_latency_ms": 436.3256525
       },
       "2wikimultihopqa": {
         "method": "B7_LLMLingua2",
@@ -455,7 +455,7 @@
         "avg_context_tokens": 455.095,
         "avg_prompt_tokens": 545.9475,
         "avg_full_tokens": 1031.3325,
-        "avg_latency_ms": 713.2101499999999
+        "avg_latency_ms": 381.836405
       },
       "musique": {
         "method": "B7_LLMLingua2",
@@ -467,7 +467,7 @@
         "avg_context_tokens": 669.26,
         "avg_prompt_tokens": 765.1175,
         "avg_full_tokens": 1516.0875,
-        "avg_latency_ms": 853.4173074999999
+        "avg_latency_ms": 460.98665250000005
       },
       "triviaqa": {
         "method": "B7_LLMLingua2",
@@ -479,7 +479,7 @@
         "avg_context_tokens": 847.87,
         "avg_prompt_tokens": 941.7425,
         "avg_full_tokens": 1939.3775,
-        "avg_latency_ms": 945.546255
+        "avg_latency_ms": 517.1064174999999
       }
     },
     "macro_em": 35.6875,
@@ -487,7 +487,7 @@
     "macro_sub_em": 39.1875,
     "macro_context_tokens": 646.126875,
     "macro_prompt_tokens": 740.1093749999999,
-    "macro_latency_ms": 830.14940875,
+    "macro_latency_ms": 449.06378187499996,
     "bootstrap_vs_care_f1": {
       "mean_diff": 8.047991377495054,
       "ci95_low": 5.582234906382424,
@@ -515,7 +515,7 @@
         "avg_context_tokens": 333.9225,
         "avg_prompt_tokens": 429.1025,
         "avg_full_tokens": 1382.52,
-        "avg_latency_ms": 597.546205
+        "avg_latency_ms": 312.15590749999996
       },
       "2wikimultihopqa": {
         "method": "B8_ClassicMMR",
@@ -527,7 +527,7 @@
         "avg_context_tokens": 334.13,
         "avg_prompt_tokens": 424.8925,
         "avg_full_tokens": 1031.3325,
-        "avg_latency_ms": 616.1756025
+        "avg_latency_ms": 319.827625
       },
       "musique": {
         "method": "B8_ClassicMMR",
@@ -539,7 +539,7 @@
         "avg_context_tokens": 334.5,
         "avg_prompt_tokens": 430.1575,
         "avg_full_tokens": 1516.0875,
-        "avg_latency_ms": 594.9362150000001
+        "avg_latency_ms": 311.1866575
       },
       "triviaqa": {
         "method": "B8_ClassicMMR",
@@ -551,7 +551,7 @@
         "avg_context_tokens": 337.61,
         "avg_prompt_tokens": 431.005,
         "avg_full_tokens": 1939.3775,
-        "avg_latency_ms": 586.9972650000001
+        "avg_latency_ms": 308.10142249999996
       }
     },
     "macro_em": 37.1875,
@@ -559,7 +559,7 @@
     "macro_sub_em": 40.75,
     "macro_context_tokens": 335.040625,
     "macro_prompt_tokens": 428.78937500000006,
-    "macro_latency_ms": 598.913821875,
+    "macro_latency_ms": 312.817903125,
     "bootstrap_vs_care_f1": {
       "mean_diff": 7.6304427802589565,
       "ci95_low": 5.515778544372294,
@@ -587,7 +587,7 @@
         "avg_context_tokens": 352.3375,
         "avg_prompt_tokens": 447.51,
         "avg_full_tokens": 1382.52,
-        "avg_latency_ms": 809.7536224999999
+        "avg_latency_ms": 474.5538925
       },
       "2wikimultihopqa": {
         "method": "CARE_RAG",
@@ -599,7 +599,7 @@
         "avg_context_tokens": 354.665,
         "avg_prompt_tokens": 445.3925,
         "avg_full_tokens": 1031.3325,
-        "avg_latency_ms": 833.3841274999999
+        "avg_latency_ms": 480.33868499999994
       },
       "musique": {
         "method": "CARE_RAG",
@@ -611,7 +611,7 @@
         "avg_context_tokens": 364.405,
         "avg_prompt_tokens": 460.0675,
         "avg_full_tokens": 1516.0875,
-        "avg_latency_ms": 816.467225
+        "avg_latency_ms": 478.3945875
       },
       "triviaqa": {
         "method": "CARE_RAG",
@@ -623,7 +623,7 @@
         "avg_context_tokens": 370.1075,
         "avg_prompt_tokens": 463.5925,
         "avg_full_tokens": 1939.3775,
-        "avg_latency_ms": 799.3809625
+        "avg_latency_ms": 475.71062
       }
     },
     "macro_em": 44.0,
@@ -631,7 +631,7 @@
     "macro_sub_em": 47.8125,
     "macro_context_tokens": 360.37875,
     "macro_prompt_tokens": 454.14062499999994,
-    "macro_latency_ms": 814.7464843749999,
+    "macro_latency_ms": 477.24944625,
     "bootstrap_vs_care_f1": {
       "mean_diff": 0.0,
       "p_two_sided": 1.0

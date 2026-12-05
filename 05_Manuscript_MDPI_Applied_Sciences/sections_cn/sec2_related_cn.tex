@@ -2,7 +2,7 @@
 \label{sec:related_cn}
 
 \subsection{面向检索增强生成的提示词与上下文压缩}
-检索后上下文压缩旨在削减自注意力预填充阶段 $\mathcal{O}(L^2 d)$ 的计算复杂度并剔除无关干扰信息 \cite{bai2026beyond,huang2026ragsurvey}。现有研究主要分为词元级剪枝、生成式摘要压缩与抽取式句子筛选三类。词元级方法利用词元困惑度、注意力权重或强化学习马尔可夫决策过程剔除低信息量词元 \cite{hu2026dcp,tang2025perception,shen2025compression}。例如，Hu 等 \cite{hu2026dcp} 将动态提示压缩建模为序列强化学习策略优化问题，Perception Compressor \cite{tang2025perception} 与基于特征距离的压缩方法 \cite{shen2025compression} 则采用免训练启发式指标裁剪词元。然而，词元级删减极易破坏专有命名实体、年份数字与介词语义修饰关系，导致参数量受限的 1.5B--3B 端侧小模型出现严重的实体错配与幻觉。
+检索后上下文压缩旨在削减自注意力预填充阶段 $\mathcal{O}(L^2 d)$ 的计算复杂度并剔除无关干扰信息 \cite{bai2026beyond,huang2026ragsurvey}。现有研究主要分为词元级剪枝、KV 缓存压缩与抽取式句子筛选三类。词元级方法利用蒸馏分类概率、注意力传播权重或强化学习马尔可夫决策过程剔除低信息量词元 \cite{pan2024llmlingua2,hu2026dcp,tang2025perception}。例如，LLMLingua-2 \cite{pan2024llmlingua2} 训练双向词元保留分类器，Hu 等 \cite{hu2026dcp} 将动态提示压缩建模为序列强化学习策略优化问题，Perception Compressor \cite{tang2025perception} 采用免训练注意力回滚指标裁剪词元，而 Shen 与 Hu \cite{shen2025compression} 则基于词元距离引入轻量级可训练合并网络压缩长序列 KV 缓存。然而，亚句级词元删减极易破坏专有命名实体、年份数字与介词语义修饰关系，导致参数量受限的 1.5B--3B 端侧小模型出现严重的实体错配与幻觉。
 
 抽取式句级方法以完整句子为单位保留原始语法结构 \cite{mao2025fitrag,hwang2025exit,chirkova2025provence,luo2025attncomp,liskavets2025cpc}。FIT-RAG \cite{mao2025fitrag} 在三句滑动窗口上联合事实信息与黑盒模型偏好打分；Provence \cite{chirkova2025provence} 训练轻量级 DeBERTa 序列标注器统一段落剪枝与重排；EXIT \cite{hwang2025exit} 在保留全文上下文依赖的条件下并行分类候选句；AttnComp \cite{luo2025attncomp} 提取 8B 模型浅层交叉注意力实现自适应筛选；CPC \cite{liskavets2025cpc} 则微调 7B 双向编码器捕获跨句语义。尽管如此，上述方案或依赖高昂的 GPU 监督训练与十亿级压缩模型前向开销 \cite{hwang2025exit,luo2025attncomp,liskavets2025cpc}，或仅在单篇段落内部独立剪枝而忽略跨文档语义重复 \cite{chirkova2025provence}。
 
@@ -17,13 +17,14 @@
 在动态上下文预算方面，Meng 等 \cite{meng2025qpp} 与 AlRababah 等 \cite{alrababah2026scorebudget} 利用检索得分分布特征预测查询难度并自适应分配证据规模；Speculative RAG \cite{wang2025speculativerag} 与 OpenScholar \cite{asai2026openscholar} 同样验证了高质量重排精炼对可信生成的决定性作用。表~\ref{tab:related_comparison_cn} 对比了 CARE-RAG 与 2025--2026 年代表性方法的核心特性。
 
 \begin{table}[H]
-\caption{CARE-RAG 与 2025--2026 年代表性 RAG 上下文压缩及选择框架的技术特性对比。\label{tab:related_comparison_cn}}
+\caption{CARE-RAG 与代表性 RAG 上下文压缩及选择框架的技术特性对比。\label{tab:related_comparison_cn}}
 \begin{adjustwidth}{-\extralength}{0cm}
-\footnotesize
-\begin{tabularx}{\fulllength}{lcccccc}
+\scriptsize
+\begin{tabularx}{\fulllength}{lCCCCCC}
 \toprule
 \textbf{代表方法（年份）} & \textbf{完全免训练} & \textbf{精炼粒度} & \textbf{指代与多跳桥接} & \textbf{跨文档去重} & \textbf{动态词元预算} & \textbf{适配端侧 SLM} \\
 \midrule
+LLMLingua-2 \cite{pan2024llmlingua2} (2024) & 否（蒸馏训练） & 词元级 & 无 & 无 & 固定比例 & 易损句法 \\
 LLM-DCP \cite{hu2026dcp} (2026) & 否（强化学习） & 词元级 & 无 & 隐式 & 压缩率约束 & 否（云端大模型） \\
 Perception Comp.\ \cite{tang2025perception} (2025) & 是 & 混合词元级 & 局部 & 无 & 固定比例 & 否（7B--70B） \\
 Provence \cite{chirkova2025provence} (2025) & 否（蒸馏训练） & 句子级 & 段内上下文 & 无 & 静态阈值 & 部分支持 \\

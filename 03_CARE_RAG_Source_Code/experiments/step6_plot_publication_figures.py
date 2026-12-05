@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-PROJECT_ROOT = Path("/Users/alexsky/Documents/Second_RAG_Project")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TABLE_DIR = PROJECT_ROOT / "04_Experimental_Outputs" / "summary_tables"
 FIG_DIR = PROJECT_ROOT / "05_Manuscript_MDPI_Applied_Sciences" / "figures"
 

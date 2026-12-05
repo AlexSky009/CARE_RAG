@@ -182,7 +182,7 @@
           "avg_context_tokens": 1394.29,
           "avg_prompt_tokens": 1489.23,
           "avg_full_tokens": 1394.29,
-          "avg_latency_ms": 734.126795
+          "avg_latency_ms": 660.6772349999999
         },
         "2wikimultihopqa": {
           "method": "Qwen2.5-3B-Instruct-4bit_Full_TopK",
@@ -194,7 +194,7 @@
           "avg_context_tokens": 1029.17,
           "avg_prompt_tokens": 1119.965,
           "avg_full_tokens": 1029.17,
-          "avg_latency_ms": 580.627375
+          "avg_latency_ms": 515.78355
         },
         "musique": {
           "method": "Qwen2.5-3B-Instruct-4bit_Full_TopK",
@@ -206,7 +206,7 @@
           "avg_context_tokens": 1550.37,
           "avg_prompt_tokens": 1646.185,
           "avg_full_tokens": 1550.37,
-          "avg_latency_ms": 797.836215
+          "avg_latency_ms": 727.77322
         },
         "triviaqa": {
           "method": "Qwen2.5-3B-Instruct-4bit_Full_TopK",
@@ -218,13 +218,13 @@
           "avg_context_tokens": 1941.2,
           "avg_prompt_tokens": 2034.83,
           "avg_full_tokens": 1941.2,
-          "avg_latency_ms": 958.12097
+          "avg_latency_ms": 892.9814050000001
         }
       },
       "macro_em": 40.25,
       "macro_f1": 49.20196955821956,
       "macro_context_tokens": 1478.7575,
-      "macro_latency_ms": 767.6778387500001
+      "macro_latency_ms": 699.3038525
     },
     "Cross_Chunk_Top4": {
       "datasets": {
@@ -238,7 +238,7 @@
           "avg_context_tokens": 505.32,
           "avg_prompt_tokens": 600.265,
           "avg_full_tokens": 1394.29,
-          "avg_latency_ms": 444.48925
+          "avg_latency_ms": 408.81409
         },
         "2wikimultihopqa": {
           "method": "Qwen2.5-3B-Instruct-4bit_Cross_Chunk_Top4",
@@ -250,7 +250,7 @@
           "avg_context_tokens": 531.755,
           "avg_prompt_tokens": 622.545,
           "avg_full_tokens": 1029.17,
-          "avg_latency_ms": 467.99135500000006
+          "avg_latency_ms": 427.58530499999995
         },
         "musique": {
           "method": "Qwen2.5-3B-Instruct-4bit_Cross_Chunk_Top4",
@@ -262,7 +262,7 @@
           "avg_context_tokens": 561.49,
           "avg_prompt_tokens": 657.31,
           "avg_full_tokens": 1550.37,
-          "avg_latency_ms": 466.94721000000004
+          "avg_latency_ms": 428.72281000000004
         },
         "triviaqa": {
           "method": "Qwen2.5-3B-Instruct-4bit_Cross_Chunk_Top4",
@@ -274,13 +274,13 @@
           "avg_context_tokens": 786.54,
           "avg_prompt_tokens": 880.155,
           "avg_full_tokens": 1941.2,
-          "avg_latency_ms": 558.731945
+          "avg_latency_ms": 506.90688500000005
         }
       },
       "macro_em": 42.125,
       "macro_f1": 50.91934974747475,
       "macro_context_tokens": 596.27625,
-      "macro_latency_ms": 484.53994
+      "macro_latency_ms": 443.0072725
     },
     "CARE_RAG": {
       "datasets": {
@@ -294,7 +294,7 @@
           "avg_context_tokens": 351.85,
           "avg_prompt_tokens": 446.795,
           "avg_full_tokens": 1394.29,
-          "avg_latency_ms": 496.9349100000001
+          "avg_latency_ms": 474.23028999999997
         },
         "2wikimultihopqa": {
           "method": "Qwen2.5-3B-Instruct-4bit_CARE_RAG",
@@ -306,7 +306,7 @@
           "avg_context_tokens": 354.76,
           "avg_prompt_tokens": 445.545,
           "avg_full_tokens": 1029.17,
-          "avg_latency_ms": 506.38712499999997
+          "avg_latency_ms": 480.62213999999994
         },
         "musique": {
           "method": "Qwen2.5-3B-Instruct-4bit_CARE_RAG",
@@ -318,7 +318,7 @@
           "avg_context_tokens": 362.5,
           "avg_prompt_tokens": 458.305,
           "avg_full_tokens": 1550.37,
-          "avg_latency_ms": 504.590355
+          "avg_latency_ms": 480.185565
         },
         "triviaqa": {
           "method": "Qwen2.5-3B-Instruct-4bit_CARE_RAG",
@@ -330,13 +330,13 @@
           "avg_context_tokens": 370.15,
           "avg_prompt_tokens": 463.255,
           "avg_full_tokens": 1941.2,
-          "avg_latency_ms": 497.4610799999999
+          "avg_latency_ms": 476.242665
         }
       },
       "macro_em": 45.125,
       "macro_f1": 54.16776244588745,
       "macro_context_tokens": 359.81500000000005,
-      "macro_latency_ms": 501.3433675
+      "macro_latency_ms": 477.820165
     }
   },
   "Qwen2.5-7B-Instruct-4bit": {

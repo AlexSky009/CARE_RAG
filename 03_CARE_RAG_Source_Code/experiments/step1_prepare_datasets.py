@@ -25,7 +25,7 @@ import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 from rank_bm25 import BM25Okapi
 
-PROJECT_ROOT = Path("/Users/alexsky/Documents/Second_RAG_Project")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = PROJECT_ROOT / "02_Recombined_Datasets"
 MASTER_SEED = 20261202
 

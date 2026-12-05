@@ -16,15 +16,10 @@ import time
 from pathlib import Path
 import requests
 
-EXTRACTED_SUMMARY = Path(
-    "/Users/alexsky/Documents/Second_RAG_Project/01_50_Papers_Analysis/extracted/metadata_summary_50.json"
-)
-OUT_AUDIT_JSON = Path(
-    "/Users/alexsky/Documents/Second_RAG_Project/01_50_Papers_Analysis/extracted/crossref_50_verified.json"
-)
-OUT_EXTRA_JSON = Path(
-    "/Users/alexsky/Documents/Second_RAG_Project/01_50_Papers_Analysis/extracted/crossref_mdpi_and_2025_2026_verified.json"
-)
+BASE_DIR = Path(__file__).resolve().parents[1]
+EXTRACTED_SUMMARY = BASE_DIR / "extracted" / "metadata_summary_50.json"
+OUT_AUDIT_JSON = BASE_DIR / "extracted" / "crossref_50_verified.json"
+OUT_EXTRA_JSON = BASE_DIR / "extracted" / "crossref_mdpi_and_2025_2026_verified.json"
 
 HEADERS = {
     "User-Agent": "SecondRAGProjectVerifier/1.0 (mailto:Yuntian.Lan26@student.xjtlu.edu.cn)"

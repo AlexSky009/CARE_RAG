@@ -7,11 +7,12 @@ document and compiles `50_Papers_Complete_Analysis_CN.pdf` via TinyTeX.
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
-BASE = Path("/Users/alexsky/Documents/Second_RAG_Project/01_50_Papers_Analysis")
-XELATEX = "/Users/alexsky/Documents/Applied_Sciences_QACF_RAG_Project/tools/TinyTeX/bin/universal-darwin/xelatex"
+BASE = Path(__file__).resolve().parents[1]
+XELATEX = shutil.which("xelatex") or "xelatex"
 
 
 def escape_tex_outside_math(line: str) -> str:

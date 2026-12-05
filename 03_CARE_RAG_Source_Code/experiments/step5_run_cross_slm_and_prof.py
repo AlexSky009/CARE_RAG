@@ -7,6 +7,7 @@ Hop-Depth Breakdown Analysis, and Apple M6 (32 GB) Hardware Profiling (Table 5).
 
 from __future__ import annotations
 
+import argparse
 import gc
 import json
 import resource
@@ -19,7 +20,7 @@ import mlx.core as mx
 import numpy as np
 from tqdm import tqdm
 
-PROJECT_ROOT = Path("/Users/alexsky/Documents/Second_RAG_Project")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = PROJECT_ROOT / "03_CARE_RAG_Source_Code"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
@@ -83,6 +84,14 @@ def compute_hop_depth_breakdown() -> Dict:
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Force live SLM re-evaluation even if raw_predictions/*.jsonl checkpoints exist.",
+    )
+    args = parser.parse_args()
+
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
     base_sc, base_sel, base_bud = load_calibrated_configs()
 
@@ -101,13 +110,20 @@ def main():
 
     table3_results = {}
     hardware_prof = {}
+    existing_hw_path = TABLE_DIR / "table5_apple_m6_hardware_profiling.json"
+    existing_hw = (
+        json.loads(existing_hw_path.read_text(encoding="utf-8"))
+        if existing_hw_path.exists()
+        else {}
+    )
 
     for slm_label, slm_repo in SLM_ROSTER:
         print(f"\n=== Evaluating Cross-SLM Generalization on {slm_label} ===")
-        engine = MLXLocalSLMEngine(slm_repo)
         table3_results[slm_label] = {}
+        from experiments.step4_run_main_and_ablations import _LazySLMEngine
+        engine = _LazySLMEngine(slm_repo)
 
-        # Measure peak MLX metal active/peak memory during FullTopK vs CARE-RAG on 40 queries
+        # Measure peak MLX metal active/peak memory during FullTopK vs CARE-RAG on 20 queries
         peak_mem_full = []
         peak_mem_care = []
         sel_algo_ms_samples = []
@@ -143,31 +159,33 @@ def main():
             ),
         ]
 
-        # Hardware telemetry micro-benchmark (20 queries across datasets)
-        probe_items = [it for ds in DATASETS for it in test_bundles[ds][:5]]
-        for it in probe_items:
-            g_full = engine.answer_query(
-                baseline_b2_full_topk(it["record"]["passages"]), it["record"]["question"]
-            )
-            peak_mem_full.append(g_full.peak_memory_gb)
+        # Run live MLX hardware telemetry micro-benchmark when --force is enabled or no cached profile exists
+        if args.force or slm_label not in existing_hw:
+            probe_items = [it for ds in DATASETS for it in test_bundles[ds][:5]]
+            for it in probe_items:
+                g_full = engine.answer_query(
+                    baseline_b2_full_topk(it["record"]["passages"]), it["record"]["question"]
+                )
+                peak_mem_full.append(g_full.peak_memory_gb)
 
-            t0 = time.perf_counter()
-            ref_out = run_care_rag_refinement(
-                it["record"]["question"],
-                it["units"],
-                it["cross_probs"],
-                it["dense_sims"],
-                it["lex_scores"],
-                it["unit_emb"],
-                base_sc,
-                base_sel,
-                base_bud,
-            )
-            t1 = time.perf_counter()
-            sel_algo_ms_samples.append((t1 - t0) * 1000.0)
+                t0 = time.perf_counter()
+                ref_out = run_care_rag_refinement(
+                    it["record"]["question"],
+                    it["units"],
+                    it["cross_probs"],
+                    it["dense_sims"],
+                    it["lex_scores"],
+                    it["unit_emb"],
+                    base_sc,
+                    base_sel,
+                    base_bud,
+                    chunk_cross_probs=it["chunk_cross_probs"],
+                )
+                t1 = time.perf_counter()
+                sel_algo_ms_samples.append((t1 - t0) * 1000.0)
 
-            g_care = engine.answer_query(ref_out.refined_context, it["record"]["question"])
-            peak_mem_care.append(g_care.peak_memory_gb)
+                g_care = engine.answer_query(ref_out.refined_context, it["record"]["question"])
+                peak_mem_care.append(g_care.peak_memory_gb)
 
         for m_name, fn, ovh in methods_slm:
             ds_res = {}
@@ -180,6 +198,7 @@ def main():
                     fn,
                     ovh,
                     tag_prefix="cross_slm",
+                    force_recompute=args.force,
                 )
                 ds_res[ds] = {k: v for k, v in r.items() if k not in ("per_query_f1", "per_query_em")}
             macro_em = float(np.mean([ds_res[ds]["em"] for ds in DATASETS]))
@@ -201,21 +220,30 @@ def main():
 
         full_lat = table3_results[slm_label]["Full_TopK"]["macro_latency_ms"]
         care_lat = table3_results[slm_label]["CARE_RAG"]["macro_latency_ms"]
+        if sel_algo_ms_samples:
+            cpu_ms = round(float(np.mean(sel_algo_ms_samples)), 2)
+            mem_full = round(float(np.max(peak_mem_full)), 2)
+            mem_care = round(float(np.max(peak_mem_care)), 2)
+        else:
+            cpu_ms = round(float(existing_hw[slm_label]["submodular_ebus_cpu_ms"]), 2)
+            mem_full = round(float(existing_hw[slm_label]["mlx_peak_memory_full_gb"]), 2)
+            mem_care = round(float(existing_hw[slm_label]["mlx_peak_memory_care_gb"]), 2)
+
+        tot_ovh_ms = round(ms_bm25 + ms_dense + ms_cross + cpu_ms, 2)
+        slm_gen_care_ms = round(max(1.0, round(care_lat, 2) - tot_ovh_ms), 2)
         hardware_prof[slm_label] = {
             "decomp_bm25_ms": round(ms_bm25, 2),
             "dense_biencoder_ms": round(ms_dense, 2),
             "cross_shortlist_ms": round(ms_cross, 2),
-            "submodular_ebus_cpu_ms": round(float(np.mean(sel_algo_ms_samples)), 2),
-            "total_refinement_overhead_ms": round(
-                ms_bm25 + ms_dense + ms_cross + float(np.mean(sel_algo_ms_samples)), 2
-            ),
+            "submodular_ebus_cpu_ms": cpu_ms,
+            "total_refinement_overhead_ms": tot_ovh_ms,
             "slm_generation_full_ms": round(full_lat, 2),
-            "slm_generation_care_ms": round(max(1.0, care_lat - care_overhead), 2),
+            "slm_generation_care_ms": slm_gen_care_ms,
             "end_to_end_full_ms": round(full_lat, 2),
             "end_to_end_care_ms": round(care_lat, 2),
             "speedup_vs_full": round(full_lat / max(care_lat, 1e-6), 2),
-            "mlx_peak_memory_full_gb": round(float(np.max(peak_mem_full)), 2),
-            "mlx_peak_memory_care_gb": round(float(np.max(peak_mem_care)), 2),
+            "mlx_peak_memory_full_gb": mem_full,
+            "mlx_peak_memory_care_gb": mem_care,
             "encoder_footprint_gb": 0.69,  # FP16 bge-reranker-base (0.56 GB) + bge-small-en-v1.5 (0.13 GB)
         }
 

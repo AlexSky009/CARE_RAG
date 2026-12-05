@@ -1,255 +1,409 @@
 \begin{thebibliography}{999}
 
-\bibitem[Asai et~al.(2026)Asai, He, Shao, Shi, Singh, Chang, Lo, Soldaini, Feldman, D'Arcy, Wadden, Latzke, Sparks, Hwang, Kishore, Tian, Ji, Liu, Tong, Wu, Xiong, Zettlemoyer, Neubig, Weld, Downey, Yih, Koh, and Hajishirzi]{asai2026openscholar}
-Asai, A.; He, J.; Shao, R.; Shi, W.; Singh, A.; Chang, J.C.; Lo, K.; Soldaini, L.; Feldman, S.; D'Arcy, M.;  et~al.
-\newblock {Synthesizing scientific literature with retrieval-augmented language models}.
+\bibitem[Asai et~al.(2026)Asai, He, Shao, Shi, Singh, Chang, Lo, Soldaini,
+  Feldman, D'Arcy, Wadden, Latzke, Sparks, Hwang, Kishore, Tian, Ji, Liu, Tong,
+  Wu, Xiong, Zettlemoyer, Neubig, Weld, Downey, Yih, Koh, and
+  Hajishirzi]{asai2026openscholar}
+Asai, A.; He, J.; Shao, R.; Shi, W.; Singh, A.; Chang, J.C.; Lo, K.; Soldaini,
+  L.; Feldman, S.; D'Arcy, M.;  et~al.
+\newblock {Synthesizing scientific literature with retrieval-augmented language
+  models}.
 \newblock {\em Nature} {\bf 2026}, {\em 650},~857--863.
 \newblock {\url{https://doi.org/10.1038/s41586-025-10072-4}}.
 
 \bibitem[Huang and Huang(2026)]{huang2026ragsurvey}
 Huang, Y.; Huang, J.X.
-\newblock {A Survey on Retrieval-Augmented Text Generation for Large Language Models}.
-\newblock {\em ACM Computing Surveys} {\bf 2026}, {\em 58},~1--38.
+\newblock {A Survey on Retrieval-Augmented Text Generation for Large Language
+  Models}.
+\newblock {\em ACM Comput. Surv.} {\bf 2026}, {\em 58},~1--38.
 \newblock {\url{https://doi.org/10.1145/3805774}}.
 
 \bibitem[Gao et~al.(2026)Gao, Xiong, Wang, and Wang]{gao2026modularrag}
 Gao, Y.; Xiong, Y.; Wang, M.; Wang, H.
-\newblock {Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable Frameworks}.
-\newblock {\em ACM Transactions on Information Systems} {\bf 2026}, {\em 44},~1--53.
+\newblock {Modular RAG: Transforming RAG Systems into LEGO-like Reconfigurable
+  Frameworks}.
+\newblock {\em ACM Trans. Inf. Syst.} {\bf 2026}, {\em 44},~1--53.
 \newblock {\url{https://doi.org/10.1145/3837856}}.
 
 \bibitem[Jung and Joe(2025)]{jung2025sllm}
 Jung, T.; Joe, I.
-\newblock {An Intelligent Docent System with a Small Large Language Model (sLLM) Based on Retrieval-Augmented Generation (RAG)}.
-\newblock {\em Applied Sciences} {\bf 2025}, {\em 15},~9398.
+\newblock {An Intelligent Docent System with a Small Large Language Model
+  (sLLM) Based on Retrieval-Augmented Generation (RAG)}.
+\newblock {\em Appl. Sci.} {\bf 2025}, {\em 15},~9398.
 \newblock {\url{https://doi.org/10.3390/app15179398}}.
 
-\bibitem[Tyndall et~al.(2025)Tyndall, Wagner, Gayheart, Some, and Langhals]{tyndall2025offlinerag}
+\bibitem[Tyndall et~al.(2025)Tyndall, Wagner, Gayheart, Some, and
+  Langhals]{tyndall2025offlinerag}
 Tyndall, E.; Wagner, T.; Gayheart, C.; Some, A.; Langhals, B.
-\newblock {Feasibility Evaluation of Secure Offline Large Language Models with Retrieval-Augmented Generation for CPU-Only Inference}.
+\newblock {Feasibility Evaluation of Secure Offline Large Language Models with
+  Retrieval-Augmented Generation for CPU-Only Inference}.
 \newblock {\em Information} {\bf 2025}, {\em 16},~744.
 \newblock {\url{https://doi.org/10.3390/info16090744}}.
 
-\bibitem[Giedra et~al.(2026)Giedra, Matuzevi{\v{c}}ius, Sledevi{\v{c}}, Shubitidze, and Serackis]{giedra2026edgebench}
-Giedra, H.; Matuzevi{\v{c}}ius, D.; Sledevi{\v{c}}, T.; Shubitidze, G.; Serackis, A.
-\newblock {Benchmarking Large Language Model Inference on Limited-Resource Edge Systems}.
+\bibitem[Giedra et~al.(2026)Giedra, Matuzevi{\v{c}}ius, Sledevi{\v{c}},
+  Shubitidze, and Serackis]{giedra2026edgebench}
+Giedra, H.; Matuzevi{\v{c}}ius, D.; Sledevi{\v{c}}, T.; Shubitidze, G.;
+  Serackis, A.
+\newblock {Benchmarking Large Language Model Inference on Limited-Resource Edge
+  Systems}.
 \newblock {\em Electronics} {\bf 2026}, {\em 15},~2451.
 \newblock {\url{https://doi.org/10.3390/electronics15112451}}.
 
-\bibitem[Bai et~al.(2026)Bai, Chai, Ling, Wang, Lu, Zhang, Shi, Yu, Zhu, Zhang, Song, Yang, Cheng, and Zhao]{bai2026beyond}
-Bai, G.; Chai, Z.; Ling, C.; Wang, S.; Lu, J.; Zhang, N.; Shi, T.; Yu, Z.; Zhu, M.; Zhang, Y.;  et~al.
-\newblock {Beyond Efficiency: A Systematic Survey of Resource-Efficient Large Language Models}.
-\newblock {\em ACM Computing Surveys} {\bf 2026}, {\em 58},~1--45.
+\bibitem[Bai et~al.(2026)Bai, Chai, Ling, Wang, Lu, Zhang, Shi, Yu, Zhu, Zhang,
+  Song, Yang, Cheng, and Zhao]{bai2026beyond}
+Bai, G.; Chai, Z.; Ling, C.; Wang, S.; Lu, J.; Zhang, N.; Shi, T.; Yu, Z.; Zhu,
+  M.; Zhang, Y.;  et~al.
+\newblock {Beyond Efficiency: A Systematic Survey of Resource-Efficient Large
+  Language Models}.
+\newblock {\em ACM Comput. Surv.} {\bf 2026}, {\em 58},~1--45.
 \newblock {\url{https://doi.org/10.1145/3845797}}.
 
 \bibitem[Fan et~al.(2026)Fan, Wang, Ren, and Huang]{fan2026minirag}
 Fan, T.; Wang, J.; Ren, X.; Huang, C.
 \newblock {MiniRAG: A Lightweight RAG system with Small Language Models}.
-\newblock In Proceedings of the Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers),  2026, pp. 37121--37144.
+\newblock In Proceedings of the 64th Annual Meeting of the Association for
+  Computational Linguistics (Volume 1: Long Papers),  2026, pp. 37121--37144.
 \newblock {\url{https://doi.org/10.18653/v1/2026.acl-long.1721}}.
 
-\bibitem[Chen et~al.(2025)Chen, Myrzakhan, Luo, Khan, Bsharat, and Shen]{chen2025drag}
+\bibitem[Chen et~al.(2025)Chen, Myrzakhan, Luo, Khan, Bsharat, and
+  Shen]{chen2025drag}
 Chen, J.; Myrzakhan, A.; Luo, Y.; Khan, H.M.; Bsharat, S.M.; Shen, Z.
-\newblock {DRAG: Distilling RAG for SLMs from LLMs to Transfer Knowledge and Mitigate Hallucination via Evidence and Graph-based Distillation}.
-\newblock In Proceedings of the Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers),  2025, pp. 7240--7260.
+\newblock {DRAG: Distilling RAG for SLMs from LLMs to Transfer Knowledge and
+  Mitigate Hallucination via Evidence and Graph-based Distillation}.
+\newblock In Proceedings of the 63rd Annual Meeting of the Association for
+  Computational Linguistics (Volume 1: Long Papers),  2025, pp. 7240--7260.
 \newblock {\url{https://doi.org/10.18653/v1/2025.acl-long.358}}.
 
 \bibitem[Swacha and Gracel(2025)]{swacha2025ragsurvey}
 Swacha, J.; Gracel, M.
-\newblock {Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications}.
-\newblock {\em Applied Sciences} {\bf 2025}, {\em 15},~4234.
+\newblock {Retrieval-Augmented Generation (RAG) Chatbots for Education: A
+  Survey of Applications}.
+\newblock {\em Appl. Sci.} {\bf 2025}, {\em 15},~4234.
 \newblock {\url{https://doi.org/10.3390/app15084234}}.
 
-\bibitem[Karakurt and Akbulut(2025)]{karakurt2026enterpriserag}
+\bibitem[Karakurt and Akbulut(2026)]{karakurt2026enterpriserag}
 Karakurt, E.; Akbulut, A.
-\newblock {Retrieval-Augmented Generation (RAG) and Large Language Models (LLMs) for Enterprise Knowledge Management and Document Automation: A Systematic Literature Review}.
-\newblock {\em Applied Sciences} {\bf 2025}, {\em 16},~368.
+\newblock {Retrieval-Augmented Generation (RAG) and Large Language Models
+  (LLMs) for Enterprise Knowledge Management and Document Automation: A
+  Systematic Literature Review}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~368.
 \newblock {\url{https://doi.org/10.3390/app16010368}}.
 
-\bibitem[Zhu et~al.(2026)Zhu, Yuan, Wang, Liu, Liu, Deng, Chen, Liu, Dou, and Wen]{zhu2025llmir}
-Zhu, Y.; Yuan, H.; Wang, S.; Liu, J.; Liu, W.; Deng, C.; Chen, H.; Liu, Z.; Dou, Z.; Wen, J.R.
+\bibitem[Zhu et~al.(2026)Zhu, Yuan, Wang, Liu, Liu, Deng, Chen, Liu, Dou, and
+  Wen]{zhu2025llmir}
+Zhu, Y.; Yuan, H.; Wang, S.; Liu, J.; Liu, W.; Deng, C.; Chen, H.; Liu, Z.;
+  Dou, Z.; Wen, J.R.
 \newblock {Large Language Models for Information Retrieval: A Survey}.
-\newblock {\em ACM Transactions on Information Systems} {\bf 2026}, {\em 44},~1--54.
+\newblock {\em ACM Trans. Inf. Syst.} {\bf 2026}, {\em 44},~1--54.
 \newblock {\url{https://doi.org/10.1145/3748304}}.
 
 \bibitem[Lee and Lim(2026)]{lee2026hybridrag}
 Lee, H.; Lim, S.
-\newblock {Hybrid Retrieval-Augmented Generation: Semantic and Structural Integration for Large Language Model Reasoning}.
-\newblock {\em Applied Sciences} {\bf 2026}, {\em 16},~2244.
+\newblock {Hybrid Retrieval-Augmented Generation: Semantic and Structural
+  Integration for Large Language Model Reasoning}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~2244.
 \newblock {\url{https://doi.org/10.3390/app16052244}}.
 
 \bibitem[Gao et~al.(2026)Gao, Xiong, Wu, Li, Zhong, and Wang]{gao2026uniah}
 Gao, Y.; Xiong, Y.; Wu, W.; Li, B.; Zhong, Y.; Wang, H.
-\newblock {U-NIAH: Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack}.
-\newblock {\em ACM Transactions on Information Systems} {\bf 2026}, {\em 44},~1--30.
+\newblock {U-NIAH: Unified RAG and LLM Evaluation for Long Context
+  Needle-in-a-Haystack}.
+\newblock {\em ACM Trans. Inf. Syst.} {\bf 2026}, {\em 44},~1--30.
 \newblock {\url{https://doi.org/10.1145/3786609}}.
 
-\bibitem[Yang et~al.(2025)Yang, Huang, Zhang, Surdeanu, Wang, and Pan]{yang2025distracted}
+\bibitem[Yang et~al.(2025)Yang, Huang, Zhang, Surdeanu, Wang, and
+  Pan]{yang2025distracted}
 Yang, M.; Huang, E.; Zhang, L.; Surdeanu, M.; Wang, W.Y.; Pan, L.
-\newblock {How Is LLM Reasoning Distracted by Irrelevant Context? An Analysis Using a Controlled Benchmark}.
-\newblock In Proceedings of the Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing,  2025, pp. 13340--13358.
+\newblock {How Is LLM Reasoning Distracted by Irrelevant Context? An Analysis
+  Using a Controlled Benchmark}.
+\newblock In Proceedings of the 2025 Conference on Empirical Methods in Natural
+  Language Processing,  2025, pp. 13340--13358.
 \newblock {\url{https://doi.org/10.18653/v1/2025.emnlp-main.674}}.
 
-\bibitem[Ni et~al.(2025)Ni, Liu, Wang, Lei, Zhao, Cheng, Zeng, Dong, Xia, Kenthapadi, Rossi, Dernoncourt, Tanjim, Ahmed, Liu, Fan, Blasch, Wang, Jiang, and Derr]{ni2025trustworthyrag}
-Ni, B.; Liu, Z.; Wang, L.; Lei, Y.; Zhao, Y.; Cheng, X.; Zeng, Q.; Dong, L.; Xia, Y.; Kenthapadi, K.;  et~al.
-\newblock Towards Trustworthy Retrieval Augmented Generation for Large Language Models: A Survey.
-\newblock {\em arXiv preprint arXiv:2502.06872} {\bf 2025}.
-\newblock {\url{https://doi.org/10.48550/arxiv.2502.06872}}.
+\bibitem[Ni et~al.(2026)Ni, Liu, Wang, Lei, Zhao, Cheng, Zeng, Dong, Xia,
+  Kenthapadi, Rossi, Dernoncourt, Tanjim, Ahmed, Liu, Fan, Blasch, Wang, Jiang,
+  and Derr]{ni2025trustworthyrag}
+Ni, B.; Liu, Z.; Wang, L.; Lei, Y.; Zhao, Y.; Cheng, X.; Zeng, Q.; Dong, L.;
+  Xia, Y.; Kenthapadi, K.;  et~al.
+\newblock {Towards Trustworthy Retrieval Augmented Generation for Large
+  Language Models: A Survey}.
+\newblock {\em ACM Comput. Surv.} {\bf 2026}, {\em 58},~1--36.
+\newblock {\url{https://doi.org/10.1145/3837074}}.
 
-\bibitem[Hwang et~al.(2025)Hwang, Cho, Jeong, Song, Han, and Park]{hwang2025exit}
+\bibitem[Hwang et~al.(2025)Hwang, Cho, Jeong, Song, Han, and
+  Park]{hwang2025exit}
 Hwang, T.; Cho, S.; Jeong, S.; Song, H.; Han, S.; Park, J.C.
-\newblock {EXIT: Context-Aware Extractive Compression for Enhancing Retrieval-Augmented Generation}.
-\newblock In Proceedings of the Findings of the Association for Computational Linguistics: ACL 2025,  2025, pp. 4895--4924.
+\newblock {EXIT: Context-Aware Extractive Compression for Enhancing
+  Retrieval-Augmented Generation}. In {\em Findings of the Association for
+  Computational Linguistics: ACL 2025}; Association for Computational
+  Linguistics,  2025; pp. 4895--4924.
 \newblock {\url{https://doi.org/10.18653/v1/2025.findings-acl.253}}.
 
-\bibitem[Liskavets et~al.(2025)Liskavets, Ushakov, Roy, Klibanov, Etemad, and Luke]{liskavets2025cpc}
+\bibitem[Liskavets et~al.(2025)Liskavets, Ushakov, Roy, Klibanov, Etemad, and
+  Luke]{liskavets2025cpc}
 Liskavets, B.; Ushakov, M.; Roy, S.; Klibanov, M.; Etemad, A.; Luke, S.K.
-\newblock {Prompt Compression with Context-Aware Sentence Encoding for Fast and Improved LLM Inference}.
-\newblock {\em Proceedings of the AAAI Conference on Artificial Intelligence} {\bf 2025}, {\em 39},~24595--24604.
+\newblock {Prompt Compression with Context-Aware Sentence Encoding for Fast and
+  Improved LLM Inference}.
+\newblock {\em Proc. AAAI Conf. Artif. Intell.} {\bf 2025}, {\em
+  39},~24595--24604.
 \newblock {\url{https://doi.org/10.1609/aaai.v39i23.34639}}.
 
-\bibitem[Yan et~al.(2025)Yan, Wang, Chen, Li, Liang, Li, and Pan]{yan2025atomic}
+\bibitem[Yan et~al.(2025)Yan, Wang, Chen, Li, Liang, Li, and
+  Pan]{yan2025atomic}
 Yan, Z.; Wang, J.; Chen, J.; Li, X.; Liang, J.; Li, R.; Pan, J.Z.
 \newblock {Atomic Fact Decomposition Helps Attributed Question Answering}.
-\newblock {\em IEEE Transactions on Knowledge and Data Engineering} {\bf 2025}, {\em 37},~6959--6972.
+\newblock {\em IEEE Trans. Knowl. Data Eng.} {\bf 2025}, {\em 37},~6959--6972.
 \newblock {\url{https://doi.org/10.1109/tkde.2025.3608716}}.
 
-\bibitem[Wang et~al.(2026)Wang, Wu, Jia, Han, Shi, Zhu, Qi, and Xu]{wang2026parm}
+\bibitem[Wang et~al.(2026)Wang, Wu, Jia, Han, Shi, Zhu, Qi, and
+  Xu]{wang2026parm}
 Wang, M.; Wu, F.; Jia, G.; Han, L.; Shi, R.; Zhu, H.; Qi, Z.; Xu, F.
-\newblock {PARM: Passage-Anchored Relation-Aware Multi-Hop Retrieval for Evidence-Grounded Question Answering}.
-\newblock {\em Applied Sciences} {\bf 2026}, {\em 16},~9995.
+\newblock {PARM: Passage-Anchored Relation-Aware Multi-Hop Retrieval for
+  Evidence-Grounded Question Answering}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~9995.
 \newblock {\url{https://doi.org/10.3390/app16209995}}.
 
 \bibitem[Yoo et~al.(2026)Yoo, Kim, and Moon]{yoo2026torlite}
 Yoo, H.K.; Kim, W.; Moon, N.
-\newblock {ToR-Lite: A Lightweight Semantic Query Decomposition for Multi-Hop Retrieval-Augmented Generation in Cloud-Based AI Systems}.
-\newblock {\em Applied Sciences} {\bf 2026}, {\em 16},~3966.
+\newblock {ToR-Lite: A Lightweight Semantic Query Decomposition for Multi-Hop
+  Retrieval-Augmented Generation in Cloud-Based AI Systems}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~3966.
 \newblock {\url{https://doi.org/10.3390/app16083966}}.
 
 \bibitem[Lei et~al.(2026)Lei, Xu, and Chen]{lei2026dmar}
 Lei, Z.; Xu, Y.; Chen, S.
-\newblock {DMAR: Dynamic Multi-Anchor Retrieval with Structure-Aware Query Reformulation for Knowledge-Augmented Generation}.
-\newblock {\em Applied Sciences} {\bf 2026}, {\em 16},~3963.
+\newblock {DMAR: Dynamic Multi-Anchor Retrieval with Structure-Aware Query
+  Reformulation for Knowledge-Augmented Generation}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~3963.
 \newblock {\url{https://doi.org/10.3390/app16083963}}.
 
-\bibitem[Song et~al.(2026)Song, Kong, Bao, Zhou, Jiao, Liu, Zhou, and Qi]{song2026lcr}
+\bibitem[Song et~al.(2026)Song, Kong, Bao, Zhou, Jiao, Liu, Zhou, and
+  Qi]{song2026lcr}
 Song, Z.; Kong, X.; Bao, X.; Zhou, Y.; Jiao, J.; Liu, S.; Zhou, Y.; Qi, H.
-\newblock {LLM}-Confidence Reranker: A Training-Free Approach for Enhancing Retrieval-Augmented Generation Systems.
+\newblock {LLM}-Confidence Reranker: A Training-Free Approach for Enhancing
+  Retrieval-Augmented Generation Systems.
 \newblock {\em arXiv preprint arXiv:2602.13571} {\bf 2026}.
 \newblock {\url{https://doi.org/10.48550/arxiv.2602.13571}}.
 
 \bibitem[Yang and Wang(2026)]{yang2026hisemrag}
 Yang, D.; Wang, J.
-\newblock {HiSem-RAG: A Hierarchical Semantic-Driven Retrieval-Augmented Generation Method}.
-\newblock {\em Applied Sciences} {\bf 2026}, {\em 16},~903.
+\newblock {HiSem-RAG: A Hierarchical Semantic-Driven Retrieval-Augmented
+  Generation Method}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~903.
 \newblock {\url{https://doi.org/10.3390/app16020903}}.
+
+\bibitem[Pan et~al.(2024)Pan, Wu, Jiang, Xia, Luo, Zhang, Lin, R{\"u}hle, Yang,
+  Lin, Zhao, Qiu, and Zhang]{pan2024llmlingua2}
+Pan, Z.; Wu, Q.; Jiang, H.; Xia, M.; Luo, X.; Zhang, J.; Lin, Q.; R{\"u}hle,
+  V.; Yang, Y.; Lin, C.Y.;  et~al.
+\newblock {LLMLingua-2: Data Distillation for Efficient and Faithful
+  Task-Agnostic Prompt Compression}. In {\em Findings of the Association for
+  Computational Linguistics: ACL 2024}; Association for Computational
+  Linguistics,  2024; pp. 963--981.
+\newblock {\url{https://doi.org/10.18653/v1/2024.findings-acl.57}}.
 
 \bibitem[Hu et~al.(2026)Hu, Zhang, Wang, Hu, Xiao, Tan, and Du]{hu2026dcp}
 Hu, J.; Zhang, W.; Wang, Y.; Hu, Y.; Xiao, B.; Tan, M.; Du, Q.
-\newblock {Dynamic Prompt Compression for Efficient Inference of Large Language Models}.
-\newblock {\em IEEE Transactions on Knowledge and Data Engineering} {\bf 2026}, {\em 38},~2731--2744.
+\newblock {Dynamic Prompt Compression for Efficient Inference of Large Language
+  Models}.
+\newblock {\em IEEE Trans. Knowl. Data Eng.} {\bf 2026}, {\em 38},~2731--2744.
 \newblock {\url{https://doi.org/10.1109/tkde.2026.3669558}}.
 
-\bibitem[Tang et~al.(2025)Tang, Xu, Lu, Zhang, Zhao, Lin, and Zheng]{tang2025perception}
+\bibitem[Tang et~al.(2025)Tang, Xu, Lu, Zhang, Zhao, Lin, and
+  Zheng]{tang2025perception}
 Tang, J.; Xu, J.; Lu, T.; Zhang, Z.; Zhao, Y.; Lin, H.; Zheng, H.T.
-\newblock {Perception Compressor: A Training-Free Prompt Compression Framework in Long Context Scenarios}.
-\newblock In Proceedings of the Findings of the Association for Computational Linguistics: NAACL 2025,  2025, pp. 4093--4108.
+\newblock {Perception Compressor: A Training-Free Prompt Compression Framework
+  in Long Context Scenarios}. In {\em Findings of the Association for
+  Computational Linguistics: NAACL 2025}; Association for Computational
+  Linguistics,  2025; pp. 4093--4108.
 \newblock {\url{https://doi.org/10.18653/v1/2025.findings-naacl.229}}.
 
-\bibitem[Shen and Hu(2025)]{shen2025compression}
-Shen, H.; Hu, B.
-\newblock {Distance-Based Compression Method for Large Language Models}.
-\newblock {\em Applied Sciences} {\bf 2025}, {\em 15},~9482.
-\newblock {\url{https://doi.org/10.3390/app15179482}}.
+\bibitem[Carbonell and Goldstein(1998)]{carbonell1998mmr}
+Carbonell, J.; Goldstein, J.
+\newblock {The Use of MMR, Diversity-Based Reranking for Reordering Documents
+  and Producing Summaries}.
+\newblock In Proceedings of the 21st Annual International ACM SIGIR Conference
+  on Research and Development in Information Retrieval,  1998, pp. 335--336.
+\newblock {\url{https://doi.org/10.1145/290941.291025}}.
 
 \bibitem[Lee et~al.(2025)Lee, Jo, Park, and Lee]{lee2025setr}
 Lee, D.; Jo, Y.; Park, H.; Lee, M.
-\newblock {Shifting from Ranking to Set Selection for Retrieval Augmented Generation}.
-\newblock In Proceedings of the Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers),  2025, pp. 17606--17619.
+\newblock {Shifting from Ranking to Set Selection for Retrieval Augmented
+  Generation}.
+\newblock In Proceedings of the 63rd Annual Meeting of the Association for
+  Computational Linguistics (Volume 1: Long Papers),  2025, pp. 17606--17619.
 \newblock {\url{https://doi.org/10.18653/v1/2025.acl-long.861}}.
 
-\bibitem[Shi et~al.(2026)Shi, Yan, Sun, Feng, Ren, Ma, Wang, Yin, de~Rijke, and Ren]{shi2026dro}
-Shi, Z.; Yan, L.; Sun, W.; Feng, Y.; Ren, P.; Ma, X.; Wang, S.; Yin, D.; de~Rijke, M.; Ren, Z.
-\newblock {Direct Retrieval-augmented Optimization: Synergizing Knowledge Selection and Language Models}.
-\newblock {\em ACM Transactions on Information Systems} {\bf 2026}, {\em 44},~1--30.
+\bibitem[Shi et~al.(2026)Shi, Yan, Sun, Feng, Ren, Ma, Wang, Yin, {de Rijke},
+  and Ren]{shi2026dro}
+Shi, Z.; Yan, L.; Sun, W.; Feng, Y.; Ren, P.; Ma, X.; Wang, S.; Yin, D.; {de
+  Rijke}, M.; Ren, Z.
+\newblock {Direct Retrieval-augmented Optimization: Synergizing Knowledge
+  Selection and Language Models}.
+\newblock {\em ACM Trans. Inf. Syst.} {\bf 2026}, {\em 44},~1--30.
 \newblock {\url{https://doi.org/10.1145/3795527}}.
 
 \bibitem[Horvat et~al.(2026)Horvat, Kupres, and Delimar]{horvat2026contextsel}
 Horvat, M.; Kupres, S.L.; Delimar, M.
-\newblock {Assessing Graph Data Serialization and Context Selection for Knowledge-Augmented Question Answering with Large Language Models}.
-\newblock {\em Applied Sciences} {\bf 2026}, {\em 16},~9919.
+\newblock {Assessing Graph Data Serialization and Context Selection for
+  Knowledge-Augmented Question Answering with Large Language Models}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~9919.
 \newblock {\url{https://doi.org/10.3390/app16199919}}.
 
-\bibitem[Meng et~al.(2025)Meng, Arabzadeh, Askari, Aliannejadi, and Rijke]{meng2025qpp}
-Meng, C.; Arabzadeh, N.; Askari, A.; Aliannejadi, M.; Rijke, M.d.
-\newblock {Query Performance Prediction Using Relevance Judgments Generated by Large Language Models}.
-\newblock {\em ACM Transactions on Information Systems} {\bf 2025}, {\em 43},~1--35.
+\bibitem[Meng et~al.(2025)Meng, Arabzadeh, Askari, Aliannejadi, and {de
+  Rijke}]{meng2025qpp}
+Meng, C.; Arabzadeh, N.; Askari, A.; Aliannejadi, M.; {de Rijke}, M.
+\newblock {Query Performance Prediction Using Relevance Judgments Generated by
+  Large Language Models}.
+\newblock {\em ACM Trans. Inf. Syst.} {\bf 2025}, {\em 43},~1--35.
 \newblock {\url{https://doi.org/10.1145/3736402}}.
 
 \bibitem[AlRababah and Almazarqi(2026)]{alrababah2026scorebudget}
 AlRababah, A.A.; Almazarqi, H.A.
-\newblock {Score-Distribution Confidence for Adaptive Evidence Budgets in Retrieval-Augmented Generation: An Empirical Study}.
+\newblock {Score-Distribution Confidence for Adaptive Evidence Budgets in
+  Retrieval-Augmented Generation: An Empirical Study}.
 \newblock {\em Information} {\bf 2026}, {\em 17},~1227.
 \newblock {\url{https://doi.org/10.3390/info17121227}}.
 
 \bibitem[Byerly and Khashabi(2026)]{byerly2026positional}
 Byerly, A.; Khashabi, D.
-\newblock {Self-Consistency Falls Short! The Adverse Effects of Positional Bias on Long-Context Problems}.
-\newblock {\em Transactions of the Association for Computational Linguistics} {\bf 2026}, {\em 14},~292--317.
+\newblock {Self-Consistency Falls Short! The Adverse Effects of Positional Bias
+  on Long-Context Problems}.
+\newblock {\em Trans. Assoc. Comput. Linguist.} {\bf 2026}, {\em 14},~292--317.
 \newblock {\url{https://doi.org/10.1162/tacl.a.625}}.
 
-\bibitem[Sun et~al.(2026)Sun, Atanasova, Choudhury, Islam, and Augenstein]{sun2026highlight}
+\bibitem[Sun et~al.(2026)Sun, Atanasova, Choudhury, Islam, and
+  Augenstein]{sun2026highlight}
 Sun, J.; Atanasova, P.; Choudhury, S.R.; Islam, S.M.; Augenstein, I.
-\newblock {Evaluation Framework for Highlight Explanations of Context Utilization in Language Models}.
-\newblock {\em Computational Linguistics} {\bf 2026}, {\em 52},~1207--1241.
+\newblock {Evaluation Framework for Highlight Explanations of Context
+  Utilization in Language Models}.
+\newblock {\em Comput. Linguist.} {\bf 2026}, {\em 52},~1207--1241.
 \newblock {\url{https://doi.org/10.1162/coli.a.621}}.
 
 \bibitem[Gudeta and Singh(2026)]{gudeta2026faithfulness}
 Gudeta, B.F.; Singh, S.
-\newblock {Beyond Answer Accuracy: An Audit-First Framework for Claim-Level Faithfulness Evaluation of Multimodal Retrieval-Augmented Generation in Chest X-Ray Question Answering}.
-\newblock {\em Applied Sciences} {\bf 2026}, {\em 16},~10461.
+\newblock {Beyond Answer Accuracy: An Audit-First Framework for Claim-Level
+  Faithfulness Evaluation of Multimodal Retrieval-Augmented Generation in Chest
+  X-Ray Question Answering}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~10461.
 \newblock {\url{https://doi.org/10.3390/app162110461}}.
 
 \bibitem[Luo et~al.(2025)Luo, Cao, and Luo]{luo2025attncomp}
 Luo, L.; Cao, Y.; Luo, P.
-\newblock {AttnComp: Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation}.
-\newblock In Proceedings of the Findings of the Association for Computational Linguistics: EMNLP 2025,  2025, pp. 8456--8472.
+\newblock {AttnComp: Attention-Guided Adaptive Context Compression for
+  Retrieval-Augmented Generation}. In {\em Findings of the Association for
+  Computational Linguistics: EMNLP 2025}; Association for Computational
+  Linguistics,  2025; pp. 8456--8472.
 \newblock {\url{https://doi.org/10.18653/v1/2025.findings-emnlp.449}}.
 
-\bibitem[Chirkova et~al.(2025)Chirkova, Formal, Nikoulina, and Clinchant]{chirkova2025provence}
+\bibitem[Shen and Hu(2025)]{shen2025compression}
+Shen, H.; Hu, B.
+\newblock {Distance-Based Compression Method for Large Language Models}.
+\newblock {\em Appl. Sci.} {\bf 2025}, {\em 15},~9482.
+\newblock {\url{https://doi.org/10.3390/app15179482}}.
+
+\bibitem[Chirkova et~al.(2025)Chirkova, Formal, Nikoulina, and
+  Clinchant]{chirkova2025provence}
 Chirkova, N.; Formal, T.; Nikoulina, V.; Clinchant, S.
-\newblock Provence: Efficient and Robust Context Pruning for Retrieval-Augmented Generation.
-\newblock In Proceedings of the Proceedings of the Thirteenth International Conference on Learning Representations (ICLR),  2025.
+\newblock {Provence: Efficient and Robust Context Pruning for
+  Retrieval-Augmented Generation}.
+\newblock In Proceedings of the Thirteenth International Conference on Learning
+  Representations (ICLR),  2025.
 \newblock {\url{https://doi.org/10.48550/arxiv.2501.16214}}.
 
 \bibitem[Mao et~al.(2025)Mao, Dong, Xu, Gao, Wei, and Zhang]{mao2025fitrag}
 Mao, Y.; Dong, X.; Xu, W.; Gao, Y.; Wei, B.; Zhang, Y.
-\newblock {FIT-RAG: Black-Box RAG with Factual Information and Token Reduction}.
-\newblock {\em ACM Transactions on Information Systems} {\bf 2025}, {\em 43},~1--27.
+\newblock {FIT-RAG: Black-Box RAG with Factual Information and Token
+  Reduction}.
+\newblock {\em ACM Trans. Inf. Syst.} {\bf 2025}, {\em 43},~1--27.
 \newblock {\url{https://doi.org/10.1145/3676957}}.
 
-\bibitem[Zhang et~al.(2026)Zhang, Wang, Xu, Zhang, Lyu, Chen, Liu, Xu, Zhao, Gao, Hu, and Chen]{zhang2026tearag}
-Zhang, C.; Wang, Y.; Xu, D.; Zhang, H.; Lyu, Y.; Chen, Y.; Liu, S.; Xu, T.; Zhao, X.; Gao, Y.;  et~al.
-\newblock {TeaRAG: A Token-Efficient Agentic Retrieval-Augmented Generation Framework}.
-\newblock {\em ACM Transactions on Information Systems} {\bf 2026}, {\em 44},~1--35.
+\bibitem[Zhang et~al.(2026)Zhang, Wang, Xu, Zhang, Lyu, Chen, Liu, Xu, Zhao,
+  Gao, Hu, and Chen]{zhang2026tearag}
+Zhang, C.; Wang, Y.; Xu, D.; Zhang, H.; Lyu, Y.; Chen, Y.; Liu, S.; Xu, T.;
+  Zhao, X.; Gao, Y.;  et~al.
+\newblock {TeaRAG: A Token-Efficient Agentic Retrieval-Augmented Generation
+  Framework}.
+\newblock {\em ACM Trans. Inf. Syst.} {\bf 2026}, {\em 44},~1--35.
 \newblock {\url{https://doi.org/10.1145/3818621}}.
 
 \bibitem[Li and Qin(2026)]{li2026dualgraphrag}
 Li, M.; Qin, R.
-\newblock {DualGraphRAG: A Dual-View Graph-Enhanced Retrieval-Augmented Generation Framework for Reliable and Efficient Question Answering}.
-\newblock {\em Applied Sciences} {\bf 2026}, {\em 16},~2221.
+\newblock {DualGraphRAG: A Dual-View Graph-Enhanced Retrieval-Augmented
+  Generation Framework for Reliable and Efficient Question Answering}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~2221.
 \newblock {\url{https://doi.org/10.3390/app16052221}}.
 
 \bibitem[Zhong et~al.(2026)Zhong, Chen, Yin, Ming, and Sun]{zhong2026starrag}
 Zhong, Z.; Chen, K.; Yin, Y.; Ming, S.; Sun, Q.
-\newblock {STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented Generation on Knowledge Graphs}.
+\newblock {STAR-RAG: Structure-Aware Graph Retrieval for Retrieval-Augmented
+  Generation on Knowledge Graphs}.
 \newblock {\em Electronics} {\bf 2026}, {\em 15},~5289.
 \newblock {\url{https://doi.org/10.3390/electronics15225289}}.
 
-\bibitem[Wang et~al.(2025)Wang, Wang, Le, Zheng, Mishra, Perot, Zhang, Mattapalli, Taly, Shang, Lee, and Pfister]{wang2025speculativerag}
-Wang, Z.; Wang, Z.; Le, L.; Zheng, H.S.; Mishra, S.; Perot, V.; Zhang, Y.; Mattapalli, A.; Taly, A.; Shang, J.;  et~al.
-\newblock Speculative {RAG}: Enhancing Retrieval Augmented Generation through Drafting.
-\newblock In Proceedings of the Proceedings of the Thirteenth International Conference on Learning Representations (ICLR),  2025.
+\bibitem[Yang et~al.(2018)Yang, Qi, Zhang, Bengio, Cohen, Salakhutdinov, and
+  Manning]{yang2018hotpotqa}
+Yang, Z.; Qi, P.; Zhang, S.; Bengio, Y.; Cohen, W.W.; Salakhutdinov, R.;
+  Manning, C.D.
+\newblock {HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question
+  Answering}.
+\newblock In Proceedings of the 2018 Conference on Empirical Methods in Natural
+  Language Processing,  2018, pp. 2369--2380.
+\newblock {\url{https://doi.org/10.18653/v1/D18-1259}}.
+
+\bibitem[Ho et~al.(2020)Ho, Duong~Nguyen, Sugawara, and Aizawa]{ho2020twowiki}
+Ho, X.; Duong~Nguyen, A.K.; Sugawara, S.; Aizawa, A.
+\newblock {Constructing A Multi-hop QA Dataset for Comprehensive Evaluation of
+  Reasoning Steps}.
+\newblock In Proceedings of the 28th International Conference on Computational
+  Linguistics (COLING 2020),  2020, pp. 6609--6625.
+\newblock {\url{https://doi.org/10.18653/v1/2020.coling-main.580}}.
+
+\bibitem[Trivedi et~al.(2022)Trivedi, Balasubramanian, Khot, and
+  Sabharwal]{trivedi2022musique}
+Trivedi, H.; Balasubramanian, N.; Khot, T.; Sabharwal, A.
+\newblock {MuSiQue: Multihop Questions via Single-hop Question Composition}.
+\newblock {\em Trans. Assoc. Comput. Linguist.} {\bf 2022}, {\em 10},~539--554.
+\newblock {\url{https://doi.org/10.1162/tacl_a_00475}}.
+
+\bibitem[Joshi et~al.(2017)Joshi, Choi, Weld, and
+  Zettlemoyer]{joshi2017triviaqa}
+Joshi, M.; Choi, E.; Weld, D.S.; Zettlemoyer, L.
+\newblock {TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for
+  Reading Comprehension}.
+\newblock In Proceedings of the 55th Annual Meeting of the Association for
+  Computational Linguistics (Volume 1: Long Papers),  2017, pp. 1601--1611.
+\newblock {\url{https://doi.org/10.18653/v1/P17-1147}}.
+
+\bibitem[Wang et~al.(2025)Wang, Wang, Le, Zheng, Mishra, Perot, Zhang,
+  Mattapalli, Taly, Shang, Lee, and Pfister]{wang2025speculativerag}
+Wang, Z.; Wang, Z.; Le, L.; Zheng, H.S.; Mishra, S.; Perot, V.; Zhang, Y.;
+  Mattapalli, A.; Taly, A.; Shang, J.;  et~al.
+\newblock Speculative {RAG}: Enhancing Retrieval Augmented Generation through
+  Drafting.
+\newblock In Proceedings of the Thirteenth International Conference on Learning
+  Representations (ICLR),  2025.
 \newblock {\url{https://doi.org/10.48550/arxiv.2407.08223}}.
+
+\bibitem[Nemhauser et~al.(1978)Nemhauser, Wolsey, and
+  Fisher]{nemhauser1978submodular}
+Nemhauser, G.L.; Wolsey, L.A.; Fisher, M.L.
+\newblock {An Analysis of Approximations for Maximizing Submodular Set
+  Functions---I}.
+\newblock {\em Math. Program.} {\bf 1978}, {\em 14},~265--294.
+\newblock {\url{https://doi.org/10.1007/BF01588971}}.
+
+\bibitem[Khuller et~al.(1999)Khuller, Moss, and Naor]{khuller1999budgeted}
+Khuller, S.; Moss, A.; Naor, J.S.
+\newblock {The Budgeted Maximum Coverage Problem}.
+\newblock {\em Inf. Process. Lett.} {\bf 1999}, {\em 70},~39--45.
+\newblock {\url{https://doi.org/10.1016/S0020-0190(99)00031-9}}.
+
+\bibitem[Sviridenko(2004)]{sviridenko2004knapsack}
+Sviridenko, M.
+\newblock {A Note on Maximizing a Submodular Set Function Subject to a Knapsack
+  Constraint}.
+\newblock {\em Oper. Res. Lett.} {\bf 2004}, {\em 32},~41--43.
+\newblock {\url{https://doi.org/10.1016/j.orl.2003.11.005}}.
 
 \end{thebibliography}
