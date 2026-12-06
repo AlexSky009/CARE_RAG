@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
-Step 4: Main Benchmark Evaluation (Table 1), 7-Variant Ablation Study (Table 2),
-Controlled Distractor-Noise & Hop-Depth Stress Test (Table 4), Pareto Budget
-Curves (Figure 3), and 2D Hyperparameter Sensitivity Grid (Figure 5) on Apple M6.
+Step 4: Main Benchmark Evaluation (11 Methods: B1-B10 + CARE-RAG, Table 1),
+7-Variant End-to-End Ablation Study (Table 2), Controlled Distractor-Noise &
+Hop-Depth Stress Test (Table 4), Pareto Budget Curves (Figure 3), 2D Sensitivity
+Grid (Figure 5), and Mechanistic Grounding & Exact Combinatorial Optimality
+Verification (Table 6) on Apple M6 (32 GB).
 
 Evaluates over all 1,600 held-out test queries (400 per dataset across HotpotQA,
 2WikiMultiHopQA, MuSiQue, and TriviaQA) using deterministic greedy decoding
@@ -13,7 +15,6 @@ Saves every single per-query prediction to `04_Experimental_Outputs/raw_predicti
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import sys
 import time
@@ -21,7 +22,6 @@ from pathlib import Path
 from typing import Callable, Dict, List, Tuple
 
 import numpy as np
-from tqdm import tqdm
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = PROJECT_ROOT / "03_CARE_RAG_Source_Code"
@@ -36,13 +36,34 @@ from care_rag.baselines import (
     baseline_b5_cross_chunk_top4,
     baseline_b6_fixed_sentence_topk,
     baseline_b8_classic_mmr_sentence,
+    baseline_b9_window_contextual_pruner,
+    baseline_b10_entity_graph_topk,
 )
-from care_rag.calibrated_scorer import CalibratedScorerConfig
-from care_rag.discourse_graph import DiscourseUnit, extract_bridge_entities
-from care_rag.entropy_scheduler import EntropyBudgetConfig, run_care_rag_refinement
-from care_rag.evaluation import evaluate_prediction, paired_bootstrap_significance
+from care_rag.calibrated_scorer import CalibratedScorerConfig, compute_calibrated_relevance
+from care_rag.discourse_graph import (
+    DiscourseUnit,
+    compute_stage1_bridge_shortlist,
+    extract_bridge_entities,
+)
+from care_rag.entropy_scheduler import (
+    EntropyBudgetConfig,
+    compute_entropy_token_budget,
+    compute_structural_query_complexity,
+    run_care_rag_refinement,
+)
+from care_rag.evaluation import (
+    evaluate_context_grounding,
+    evaluate_prediction,
+    paired_bootstrap_significance,
+)
 from care_rag.slm_engine import MLXLocalSLMEngine
-from care_rag.submodular_selector import SubmodularSelectorConfig
+from care_rag.submodular_selector import (
+    SubmodularSelectorConfig,
+    build_similarity_and_coverage_matrices,
+    evaluate_submodular_objective,
+    select_submodular_evidence_set,
+    solve_exact_submodular_knapsack,
+)
 
 SHARD_DIR = PROJECT_ROOT / "04_Experimental_Outputs" / "feature_shards"
 PRED_DIR = PROJECT_ROOT / "04_Experimental_Outputs" / "raw_predictions"
@@ -51,9 +72,19 @@ LOG_DIR = PROJECT_ROOT / "04_Experimental_Outputs" / "logs"
 
 DATASETS = ["hotpotqa", "2wikimultihopqa", "musique", "triviaqa"]
 PRIMARY_SLM = "mlx-community/Qwen2.5-3B-Instruct-4bit"
+SHORTLIST_K = 36
 
 
-def load_dataset_shard(split: str, ds_name: str) -> List[Dict]:
+def _mask_cross(full_cp: np.ndarray, keep_idx: np.ndarray) -> np.ndarray:
+    m = len(full_cp)
+    if len(keep_idx) >= m:
+        return full_cp
+    out = np.full(m, 0.002, dtype=np.float32)
+    out[keep_idx] = full_cp[keep_idx]
+    return out
+
+
+def load_dataset_shard(split: str, ds_name: str, shortlist_k: int = SHORTLIST_K) -> List[Dict]:
     meta_path = SHARD_DIR / f"{split}_{ds_name}_meta.jsonl"
     npz_path = SHARD_DIR / f"{split}_{ds_name}_arrays.npz"
     rows = [json.loads(line) for line in open(meta_path, "r", encoding="utf-8") if line.strip()]
@@ -62,10 +93,15 @@ def load_dataset_shard(split: str, ds_name: str) -> List[Dict]:
     bundle = []
     for r in rows:
         idx = r["idx_in_shard"]
+        passages = r["passages"]
         units = []
         raw_units = []
         for ud in r["units"]:
             ents = extract_bridge_entities(f"{ud['title']} {ud['raw_sentence']}")
+            tok_full = int(ud["token_count"])
+            tok_body = int(ud.get("raw_token_count", tok_full))
+            tok_hdr = max(1, tok_full - tok_body)
+            is_sup = bool(passages[ud["doc_idx"]].get("is_supporting", False))
             units.append(
                 DiscourseUnit(
                     unit_id=ud["unit_id"],
@@ -76,7 +112,10 @@ def load_dataset_shard(split: str, ds_name: str) -> List[Dict]:
                     prompt_text=ud["prompt_text"],
                     scoring_text=ud["scoring_text"],
                     has_anaphora_repair=ud["has_anaphora_repair"],
-                    token_count=ud["token_count"],
+                    token_count=tok_full,
+                    body_token_count=tok_body,
+                    header_token_count=tok_hdr,
+                    is_supporting_doc=is_sup,
                     entities=ents,
                 )
             )
@@ -90,20 +129,64 @@ def load_dataset_shard(split: str, ds_name: str) -> List[Dict]:
                     prompt_text=ud["raw_sentence"],
                     scoring_text=ud["raw_sentence"],
                     has_anaphora_repair=False,
-                    token_count=ud["raw_token_count"],
+                    token_count=tok_body,
+                    body_token_count=tok_body,
+                    header_token_count=0,
+                    is_supporting_doc=is_sup,
                     entities=ents,
                 )
             )
+
+        q = r["question"]
+        full_cp = npz[f"q{idx}_cross"]
+        raw_cp = npz[f"q{idx}_rcross"]
+        d_sims = npz[f"q{idx}_dense"]
+        l_scores = npz[f"q{idx}_lex"]
+        m = len(units)
+
+        if m > shortlist_k:
+            # 1. Full Stage-1 Bridge-Guided Shortlist (exact CARE-RAG execution path)
+            s_idx_care = compute_stage1_bridge_shortlist(
+                q, units, d_sims, l_scores, shortlist_k=shortlist_k
+            )
+            cp_care = _mask_cross(full_cp, s_idx_care)
+
+            # 2. Shortlist w/o Bridge Propagation (for end-to-end faithful A1 ablation)
+            d_n = (d_sims - np.min(d_sims)) / (np.ptp(d_sims) + 1e-8)
+            l_n = (l_scores - np.min(l_scores)) / (np.ptp(l_scores) + 1e-8)
+            s_idx_nobridge = np.argsort(-(0.62 * d_n + 0.38 * l_n))[:shortlist_k]
+            cp_nobridge = _mask_cross(full_cp, s_idx_nobridge)
+
+            # 3. Shortlist w/o Lexical BM25 (for end-to-end faithful A3 ablation)
+            s_idx_nolex = compute_stage1_bridge_shortlist(
+                q, units, d_sims, np.zeros_like(l_scores), shortlist_k=shortlist_k
+            )
+            cp_nolex = _mask_cross(full_cp, s_idx_nolex)
+
+            # 4. Shortlist on unanchored raw units (for end-to-end faithful A7 ablation)
+            s_idx_raw = compute_stage1_bridge_shortlist(
+                q, raw_units, d_sims, l_scores, shortlist_k=shortlist_k
+            )
+            cp_raw_short = _mask_cross(raw_cp, s_idx_raw)
+        else:
+            cp_care = full_cp
+            cp_nobridge = full_cp
+            cp_nolex = full_cp
+            cp_raw_short = raw_cp
 
         bundle.append(
             {
                 "record": r,
                 "units": units,
                 "raw_units": raw_units,
-                "cross_probs": npz[f"q{idx}_cross"],
-                "raw_cross_probs": npz[f"q{idx}_rcross"],
-                "dense_sims": npz[f"q{idx}_dense"],
-                "lex_scores": npz[f"q{idx}_lex"],
+                "full_unmasked_cross_probs": full_cp,
+                "cross_probs": cp_care,
+                "cross_probs_nobridge": cp_nobridge,
+                "cross_probs_nolex": cp_nolex,
+                "raw_cross_probs_short": cp_raw_short,
+                "raw_cross_probs": raw_cp,
+                "dense_sims": d_sims,
+                "lex_scores": l_scores,
                 "unit_emb": npz[f"q{idx}_emb"].astype(np.float32),
                 "chunk_dense_sims": npz[f"q{idx}_cdense"],
                 "chunk_cross_probs": npz[f"q{idx}_ccross"],
@@ -152,15 +235,14 @@ def run_single_method_on_dataset(
 ) -> Dict:
     """
     Runs or resumes per-query SLM generation for `(method_id, ds_name)` and writes
-    complete per-sample JSONL records so every table cell is 100% auditable.
+    complete per-sample JSONL records including mechanistic grounding metrics.
     """
     PRED_DIR.mkdir(parents=True, exist_ok=True)
     pred_file = PRED_DIR / f"{tag_prefix}_{method_id}_{ds_name}.jsonl"
 
-    # Support clean checkpoint resume if pred_file already has complete len(bundle) lines
     if not force_recompute and pred_file.exists():
         existing = [json.loads(ln) for ln in open(pred_file, "r", encoding="utf-8") if ln.strip()]
-        if len(existing) == len(bundle):
+        if len(existing) == len(bundle) and "all_hop_recall" in existing[0]:
             return summarize_predictions(method_id, ds_name, existing)
 
     contexts: List[str] = []
@@ -175,13 +257,14 @@ def run_single_method_on_dataset(
         questions.append(rec["question"])
         sel_latencies.append((t_sel1 - t_sel0) * 1000.0 + stage_overhead_ms + extra_ms)
 
-    gens = engine.answer_batch(contexts, questions, max_new_tokens=14, batch_size=24)
+    gens = engine.answer_batch(contexts, questions, max_new_tokens=16, batch_size=24)
 
     out_rows = []
     with open(pred_file, "w", encoding="utf-8") as fh:
-        for item, sel_ms, gen in zip(bundle, sel_latencies, gens):
+        for item, ctx_str, sel_ms, gen in zip(bundle, contexts, sel_latencies, gens):
             rec = item["record"]
             metrics = evaluate_prediction(gen.answer_text, rec["answers"])
+            grounding = evaluate_context_grounding(ctx_str, rec["passages"], rec["answers"])
             total_ms = sel_ms + gen.latency_ms
 
             row = {
@@ -194,6 +277,10 @@ def run_single_method_on_dataset(
                 "em": metrics["em"],
                 "f1": metrics["f1"],
                 "sub_em": metrics["sub_em"],
+                "all_hop_recall": grounding["all_hop_recall"],
+                "hop_doc_recall": grounding["hop_doc_recall"],
+                "answer_in_context": grounding["answer_in_context"],
+                "support_word_snr": grounding["support_word_snr"],
                 "context_tokens": gen.context_tokens,
                 "prompt_tokens": gen.prompt_tokens,
                 "full_context_tokens": rec["full_context_tokens"],
@@ -210,14 +297,21 @@ def run_single_method_on_dataset(
 
 
 def summarize_predictions(method_id: str, ds_name: str, rows: List[Dict]) -> Dict:
+    avg_tok = float(np.mean([r["context_tokens"] for r in rows]))
+    avg_f1 = float(np.mean([r["f1"] for r in rows]))
     return {
         "method": method_id,
         "dataset": ds_name,
         "n": len(rows),
         "em": float(np.mean([r["em"] for r in rows])),
-        "f1": float(np.mean([r["f1"] for r in rows])),
+        "f1": avg_f1,
         "sub_em": float(np.mean([r["sub_em"] for r in rows])),
-        "avg_context_tokens": float(np.mean([r["context_tokens"] for r in rows])),
+        "all_hop_recall": float(np.mean([r.get("all_hop_recall", 0.0) for r in rows])),
+        "hop_doc_recall": float(np.mean([r.get("hop_doc_recall", 0.0) for r in rows])),
+        "answer_in_context": float(np.mean([r.get("answer_in_context", 0.0) for r in rows])),
+        "support_word_snr": float(np.mean([r.get("support_word_snr", 0.0) for r in rows])),
+        "f1_per_100_tokens": float(avg_f1 / max(avg_tok / 100.0, 1.0)),
+        "avg_context_tokens": avg_tok,
         "avg_prompt_tokens": float(np.mean([r["prompt_tokens"] for r in rows])),
         "avg_full_tokens": float(np.mean([r["full_context_tokens"] for r in rows])),
         "avg_latency_ms": float(np.mean([r["end_to_end_ms"] for r in rows])),
@@ -250,12 +344,110 @@ class _LazySLMEngine:
             self._engine = None
 
 
+def run_exact_optimality_verification(
+    test_bundles: Dict[str, List[Dict]],
+    base_sc: CalibratedScorerConfig,
+    base_sel: SubmodularSelectorConfig,
+    base_bud: EntropyBudgetConfig,
+    samples_per_dataset: int = 50,
+) -> Dict:
+    """
+    Stage 4F: Certifies empirical optimality ratio of CELF Lazy-Greedy SFLS
+    against Exact Branch-and-Bound combinatorial maximization across 200 test queries.
+    """
+    ratios = []
+    near_opt_99 = []
+    exact_match_999 = []
+    celf_times_ms = []
+    bnb_times_ms = []
+    certified_flags = []
+    by_dataset = {}
+
+    for ds in DATASETS:
+        ds_ratios = []
+        for item in test_bundles[ds][:samples_per_dataset]:
+            q = item["record"]["question"]
+            units = item["units"]
+            cp = item["cross_probs"]
+            ds_sim = item["dense_sims"]
+            lx = item["lex_scores"]
+            emb = item["unit_emb"]
+
+            _, h_raw, xi_init = compute_entropy_token_budget(
+                query=q, units=units, relevance_scores=cp, cfg=base_bud
+            )
+            bridge_gate = float(np.clip(0.32 + 0.72 * (0.50 * h_raw + 0.50 * xi_init), 0.22, 1.0))
+            rel_scores, _ = compute_calibrated_relevance(
+                q, units, cp, ds_sim, lx, cfg=base_sc, chunk_cross_probs=None, bridge_gate=bridge_gate
+            )
+            xi = compute_structural_query_complexity(q, units, rel_scores)
+            demand = base_bud.rho_entropy * h_raw + (1.0 - base_bud.rho_entropy) * xi
+            budget = int(
+                round(np.clip(base_bud.b_min + (base_bud.b_max - base_bud.b_min) * demand, base_bud.b_min, base_bud.b_max))
+            )
+
+            # Evaluate CELF Lazy-Greedy (without early stop so both optimize exact knapsack B(q))
+            t0 = time.perf_counter()
+            celf_sel = select_submodular_evidence_set(
+                units, rel_scores, emb, budget, cfg=base_sel, enforce_early_stop=False
+            )
+            t1 = time.perf_counter()
+            celf_times_ms.append((t1 - t0) * 1000.0)
+
+            dense_sim, psi_ex_sq, cov_idx, cov_w = build_similarity_and_coverage_matrices(
+                units, rel_scores, emb, base_sel
+            )
+            celf_val = evaluate_submodular_objective(
+                celf_sel,
+                rel_scores,
+                dense_sim,
+                psi_ex_sq,
+                cov_idx,
+                cov_w,
+                base_sel.gamma_cov,
+                base_sel.lambda_red,
+                units=units,
+                doc_sat_threshold=base_sel.doc_sat_threshold,
+                doc_sat_exponent=base_sel.doc_sat_exponent,
+                use_doc_saturation=base_sel.use_submodular_penalty,
+            )
+
+            t2 = time.perf_counter()
+            _, opt_val, certified = solve_exact_submodular_knapsack(
+                units, rel_scores, emb, budget, cfg=base_sel, max_candidates=20
+            )
+            t3 = time.perf_counter()
+            bnb_times_ms.append((t3 - t2) * 1000.0)
+
+            rat = min(1.0, celf_val / max(opt_val, 1e-8))
+            ratios.append(rat)
+            ds_ratios.append(rat)
+            near_opt_99.append(1.0 if rat >= 0.99 else 0.0)
+            exact_match_999.append(1.0 if rat >= 0.999 else 0.0)
+            certified_flags.append(1.0 if certified else 0.0)
+
+        by_dataset[ds] = round(float(100.0 * np.mean(ds_ratios)), 2)
+
+    return {
+        "n_queries": len(ratios),
+        "mean_approximation_ratio_pct": round(float(100.0 * np.mean(ratios)), 2),
+        "min_approximation_ratio_pct": round(float(100.0 * np.min(ratios)), 2),
+        "within_99pct_global_opt_rate": round(float(100.0 * np.mean(near_opt_99)), 2),
+        "exact_global_opt_hit_rate": round(float(100.0 * np.mean(exact_match_999)), 2),
+        "certified_exact_rate_pct": round(float(100.0 * np.mean(certified_flags)), 2),
+        "celf_greedy_mean_ms": round(float(np.mean(celf_times_ms)), 3),
+        "exact_bnb_mean_ms": round(float(np.mean(bnb_times_ms)), 3),
+        "solver_speedup_vs_exact": round(float(np.mean(bnb_times_ms) / max(np.mean(celf_times_ms), 1e-6)), 1),
+        "by_dataset_approx_ratio_pct": by_dataset,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--stages",
         nargs="+",
-        default=["main", "ablation", "pareto", "sensitivity", "stress"],
+        default=["main", "ablation", "pareto", "sensitivity", "stress", "optimality"],
     )
     parser.add_argument(
         "--force",
@@ -267,24 +459,29 @@ def main():
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
     base_sc, base_sel, base_bud = load_calibrated_configs()
 
-    # Load measured MPS encoder latencies for realistic end-to-end latency accounting
     mps_tel_path = LOG_DIR / "mps_stage_latency_telemetry.json"
     tel = json.loads(mps_tel_path.read_text(encoding="utf-8")).get("test", {}) if mps_tel_path.exists() else {}
-    ms_bm25 = float(tel.get("decomp_bm25_ms", 0.8))
-    ms_dense = float(tel.get("dense_encode_ms", 3.6))
-    ms_cross = float(tel.get("cross_rerank_ms", 13.5))
-    ms_lingua = float(tel.get("llmlingua2_ms", 28.0))
+    ms_bm25 = float(tel.get("decomp_bm25_ms", 1.40))
+    ms_stage1_bridge = float(tel.get("stage1_bridge_ms", 0.40))
+    ms_dense = float(tel.get("dense_encode_ms", 22.8))
+    ms_dense_chunk = float(tel.get("dense_chunk_ms", 18.3))
+    ms_cross_short = float(tel.get("cross_rerank_ms", 41.2))
+    ms_cross_all = float(tel.get("cross_all_units_ms", 68.1))
+    ms_cross_chunk = float(tel.get("cross_chunk_ms", 45.9))
+    ms_lingua = float(tel.get("llmlingua2_ms", 37.0))
+
+    overhead_care = ms_bm25 + ms_dense + ms_stage1_bridge + ms_cross_short
 
     print("Loading Test-1600 shards into memory...")
-    test_bundles = {ds: load_dataset_shard("test", ds) for ds in DATASETS}
+    test_bundles = {ds: load_dataset_shard("test", ds, SHORTLIST_K) for ds in DATASETS}
 
     engine = _LazySLMEngine(PRIMARY_SLM)
 
     # =========================================================================
-    # 1. TABLE 1: MAIN COMPARISON ACROSS 8 BASELINES + CARE-RAG
+    # 1. TABLE 1: MAIN COMPARISON ACROSS 10 BASELINES + CARE-RAG
     # =========================================================================
     if "main" in args.stages:
-        print("\n=== Running Stage 4A: Table 1 Main Comparison (9 methods x 4 datasets) ===")
+        print("\n=== Running Stage 4A: Table 1 Main Comparison (11 methods x 4 datasets) ===")
         main_methods = [
             ("B1_NoRAG", lambda it: (baseline_b1_no_rag(), 0.0), 0.0),
             ("B2_FullTopK", lambda it: (baseline_b2_full_topk(it["record"]["passages"]), 0.0), 0.0),
@@ -302,7 +499,7 @@ def main():
                     baseline_b4_dense_chunk_top4(it["record"]["passages"], it["chunk_dense_sims"], 4),
                     0.0,
                 ),
-                ms_dense * 0.65,
+                ms_dense_chunk,
             ),
             (
                 "B5_Cross_Chunk4",
@@ -310,7 +507,7 @@ def main():
                     baseline_b5_cross_chunk_top4(it["record"]["passages"], it["chunk_cross_probs"], 4),
                     0.0,
                 ),
-                ms_cross * 0.75,
+                ms_cross_chunk,
             ),
             (
                 "B6_FixedSent",
@@ -322,7 +519,7 @@ def main():
                     ),
                     0.0,
                 ),
-                ms_cross,
+                ms_cross_all,
             ),
             (
                 "B7_LLMLingua2",
@@ -340,6 +537,26 @@ def main():
                 ms_bm25 + ms_dense,
             ),
             (
+                "B9_WindowPruner",
+                lambda it: (
+                    baseline_b9_window_contextual_pruner(
+                        it["units"], it["raw_cross_probs"], threshold_tau=0.25, max_budget=380
+                    ),
+                    0.0,
+                ),
+                ms_bm25 + ms_cross_all,
+            ),
+            (
+                "B10_EntityGraphTopK",
+                lambda it: (
+                    baseline_b10_entity_graph_topk(
+                        it["record"]["question"], it["units"], it["dense_sims"], fixed_budget=360
+                    ),
+                    0.0,
+                ),
+                ms_bm25 + ms_dense + ms_stage1_bridge,
+            ),
+            (
                 "CARE_RAG",
                 lambda it: (
                     run_care_rag_refinement(
@@ -352,11 +569,11 @@ def main():
                         base_sc,
                         base_sel,
                         base_bud,
-                        chunk_cross_probs=it["chunk_cross_probs"],
+                        chunk_cross_probs=None,
                     ).refined_context,
                     0.0,
                 ),
-                ms_bm25 + ms_dense + ms_cross,
+                overhead_care,
             ),
         ]
 
@@ -369,11 +586,11 @@ def main():
                 )
                 table1_results[m_name][ds] = res
                 print(
-                    f"  {m_name:16s} | {ds:16s} | EM={res['em']:5.2f} | F1={res['f1']:5.2f} | "
+                    f"  {m_name:20s} | {ds:16s} | EM={res['em']:5.2f} | F1={res['f1']:5.2f} | "
+                    f"AllHop={res['all_hop_recall']:5.1f}% | SNR={res['support_word_snr']:5.1f}% | "
                     f"CtxTok={res['avg_context_tokens']:6.1f} | Lat={res['avg_latency_ms']:6.1f}ms"
                 )
 
-        # Compute paired bootstrap p-values across all 1,600 queries (CARE-RAG vs each baseline)
         care_all_f1 = [v for ds in DATASETS for v in table1_results["CARE_RAG"][ds]["per_query_f1"]]
         care_all_em = [v for ds in DATASETS for v in table1_results["CARE_RAG"][ds]["per_query_em"]]
 
@@ -391,6 +608,8 @@ def main():
                 if m_name != "CARE_RAG"
                 else {"mean_diff": 0.0, "p_two_sided": 1.0}
             )
+            macro_tok = float(np.mean([ds_map[ds]["avg_context_tokens"] for ds in DATASETS]))
+            macro_f1 = float(np.mean([ds_map[ds]["f1"] for ds in DATASETS]))
             summary_clean[m_name] = {
                 "datasets": {
                     ds: {
@@ -401,14 +620,25 @@ def main():
                     for ds in DATASETS
                 },
                 "macro_em": float(np.mean([ds_map[ds]["em"] for ds in DATASETS])),
-                "macro_f1": float(np.mean([ds_map[ds]["f1"] for ds in DATASETS])),
+                "macro_f1": macro_f1,
                 "macro_sub_em": float(np.mean([ds_map[ds]["sub_em"] for ds in DATASETS])),
-                "macro_context_tokens": float(np.mean([ds_map[ds]["avg_context_tokens"] for ds in DATASETS])),
+                "macro_all_hop_recall": float(np.mean([ds_map[ds]["all_hop_recall"] for ds in DATASETS])),
+                "macro_hop_doc_recall": float(np.mean([ds_map[ds]["hop_doc_recall"] for ds in DATASETS])),
+                "macro_answer_in_context": float(np.mean([ds_map[ds]["answer_in_context"] for ds in DATASETS])),
+                "macro_support_word_snr": float(np.mean([ds_map[ds]["support_word_snr"] for ds in DATASETS])),
+                "macro_f1_per_100_tokens": float(macro_f1 / max(macro_tok / 100.0, 1.0)),
+                "macro_context_tokens": macro_tok,
                 "macro_prompt_tokens": float(np.mean([ds_map[ds]["avg_prompt_tokens"] for ds in DATASETS])),
                 "macro_latency_ms": float(np.mean([ds_map[ds]["avg_latency_ms"] for ds in DATASETS])),
                 "bootstrap_vs_care_f1": boot_f1,
                 "bootstrap_vs_care_em": boot_em,
             }
+            if m_name != "CARE_RAG":
+                print(
+                    f"  >> Significance CARE-RAG vs {m_name:20s}: "
+                    f"DeltaF1={boot_f1['mean_diff']:+5.2f} (p={boot_f1['p_two_sided']:.4f}) | "
+                    f"DeltaEM={boot_em['mean_diff']:+5.2f} (p={boot_em['p_two_sided']:.4f})"
+                )
 
         (TABLE_DIR / "table1_main_comparison.json").write_text(
             json.dumps(summary_clean, indent=2), encoding="utf-8"
@@ -426,7 +656,7 @@ def main():
                     run_care_rag_refinement(
                         it["record"]["question"],
                         it["units"],
-                        it["cross_probs"],
+                        it["cross_probs_nobridge"],
                         it["dense_sims"],
                         it["lex_scores"],
                         it["unit_emb"],
@@ -439,7 +669,7 @@ def main():
                         ),
                         base_sel,
                         base_bud,
-                        chunk_cross_probs=it["chunk_cross_probs"],
+                        chunk_cross_probs=None,
                     ).refined_context,
                     0.0,
                 ),
@@ -463,7 +693,7 @@ def main():
                         ),
                         base_sel,
                         base_bud,
-                        chunk_cross_probs=it["chunk_cross_probs"],
+                        chunk_cross_probs=None,
                     ).refined_context,
                     0.0,
                 ),
@@ -474,7 +704,7 @@ def main():
                     run_care_rag_refinement(
                         it["record"]["question"],
                         it["units"],
-                        it["cross_probs"],
+                        it["cross_probs_nolex"],
                         it["dense_sims"],
                         it["lex_scores"],
                         it["unit_emb"],
@@ -487,7 +717,7 @@ def main():
                         ),
                         base_sel,
                         base_bud,
-                        chunk_cross_probs=it["chunk_cross_probs"],
+                        chunk_cross_probs=None,
                     ).refined_context,
                     0.0,
                 ),
@@ -507,10 +737,17 @@ def main():
                             gamma_cov=0.0,
                             lambda_red=0.0,
                             use_submodular_penalty=False,
-                            cost_exponent=base_sel.cost_exponent,
+                            use_cost_normalization=False,
+                            deduplicate_cluster_headers=False,
                         ),
-                        base_bud,
-                        chunk_cross_probs=it["chunk_cross_probs"],
+                        EntropyBudgetConfig(
+                            b_min=base_bud.b_min,
+                            b_max=base_bud.b_max,
+                            softmax_temp=base_bud.softmax_temp,
+                            rho_entropy=base_bud.rho_entropy,
+                            deduplicate_cluster_headers=False,
+                        ),
+                        chunk_cross_probs=None,
                     ).refined_context,
                     0.0,
                 ),
@@ -528,11 +765,11 @@ def main():
                         base_sc,
                         base_sel,
                         EntropyBudgetConfig(
-                            fixed_budget_fallback=350,
+                            fixed_budget_fallback=340,
                             use_dynamic_budget=False,
                             use_u_schedule=True,
                         ),
-                        chunk_cross_probs=it["chunk_cross_probs"],
+                        chunk_cross_probs=None,
                     ).refined_context,
                     0.0,
                 ),
@@ -555,7 +792,7 @@ def main():
                             use_dynamic_budget=True,
                             use_u_schedule=False,
                         ),
-                        chunk_cross_probs=it["chunk_cross_probs"],
+                        chunk_cross_probs=None,
                     ).refined_context,
                     0.0,
                 ),
@@ -566,7 +803,7 @@ def main():
                     run_care_rag_refinement(
                         it["record"]["question"],
                         it["raw_units"],
-                        it["raw_cross_probs"],
+                        it["raw_cross_probs_short"],
                         it["dense_sims"],
                         it["lex_scores"],
                         it["unit_emb"],
@@ -575,6 +812,7 @@ def main():
                             w_dense=base_sc.w_dense,
                             w_lex=base_sc.w_lex,
                             w_doc_prior=0.0,
+                            neighbor_bonus=0.0,
                             eta_bridge=base_sc.eta_bridge,
                         ),
                         base_sel,
@@ -587,7 +825,6 @@ def main():
         ]
 
         ablation_out = {}
-        overhead_care = ms_bm25 + ms_dense + ms_cross
         for a_name, fn in ablation_variants:
             ablation_out[a_name] = {"datasets": {}}
             for ds in DATASETS:
@@ -615,11 +852,10 @@ def main():
         )
 
     # =========================================================================
-    # 3. FIGURE 3 PARETO BUDGET FRONTIER CURVES (120, 220, 340, 480, 680 tokens)
+    # 3. FIGURE 3 PARETO BUDGET FRONTIER CURVES (130, 220, 340, 480, 680 tokens)
     # =========================================================================
     if "pareto" in args.stages:
         print("\n=== Running Stage 4C: Token-Accuracy Pareto Frontier Sweep ===")
-        # Evaluate on stratified 100-query per dataset subset (400 queries per budget point)
         pareto_budgets = [130, 220, 340, 480, 680]
         pareto_results = {"CARE_RAG": {}, "FixedSent_TopK": {}, "Classic_MMR": {}}
         for b_cap in pareto_budgets:
@@ -627,7 +863,6 @@ def main():
                 pareto_results[m_key][str(b_cap)] = {}
             for ds in DATASETS:
                 sub_b = test_bundles[ds][:100]
-                # CARE-RAG at target budget center b_cap
                 bud_p = EntropyBudgetConfig(
                     b_min=max(80, int(b_cap * 0.65)),
                     b_max=int(b_cap * 1.35),
@@ -648,7 +883,7 @@ def main():
                             base_sc,
                             base_sel,
                             bp,
-                            chunk_cross_probs=it["chunk_cross_probs"],
+                            chunk_cross_probs=None,
                         ).refined_context,
                         0.0,
                     ),
@@ -661,7 +896,6 @@ def main():
                     "tokens": r_care["avg_context_tokens"],
                 }
 
-                # Classic MMR at fixed b_cap
                 r_mmr = run_single_method_on_dataset(
                     f"MMR_B{b_cap}",
                     ds,
@@ -682,7 +916,6 @@ def main():
                     "tokens": r_mmr["avg_context_tokens"],
                 }
 
-                # Unanchored sentence top-k at fixed b_cap
                 r_sent = run_single_method_on_dataset(
                     f"Sent_B{b_cap}",
                     ds,
@@ -718,16 +951,15 @@ def main():
     if "sensitivity" in args.stages:
         print("\n=== Running Stage 4D: 2D Hyperparameter Sensitivity Grid ===")
         w_grid = [0.30, 0.45, 0.58, 0.72, 0.88]
-        lam_grid = [0.0, 0.25, 0.55, 0.85, 1.15]
+        lam_grid = [0.0, 0.25, 0.50, 0.80, 1.10]
         sens_out = {"w_cross_values": w_grid, "lambda_red_values": lam_grid, "grid": []}
 
-        # Evaluate on multi-hop benchmark subset (60 HotpotQA + 60 MuSiQue = 120 queries)
         sens_bundle = test_bundles["hotpotqa"][:60] + test_bundles["musique"][:60]
         for wc in w_grid:
             row_vals = []
             rem = round(1.0 - wc, 4)
             sc_g = CalibratedScorerConfig(
-                w_cross=wc, w_dense=round(rem * 0.5, 4), w_lex=round(rem * 0.5, 4), eta_bridge=base_sc.eta_bridge
+                w_cross=wc, w_dense=round(rem * 0.55, 4), w_lex=round(rem * 0.45, 4), eta_bridge=base_sc.eta_bridge
             )
             for lam in lam_grid:
                 sel_g = SubmodularSelectorConfig(
@@ -749,7 +981,7 @@ def main():
                             s1,
                             s2,
                             base_bud,
-                            chunk_cross_probs=it["chunk_cross_probs"],
+                            chunk_cross_probs=None,
                         ).refined_context,
                         0.0,
                     ),
@@ -768,38 +1000,70 @@ def main():
     # =========================================================================
     if "stress" in args.stages and (SHARD_DIR / "stress_musique_full20_meta.jsonl").exists():
         print("\n=== Running Stage 4E: Controlled Distractor-Ratio Stress Test ===")
-        stress_bundle = load_dataset_shard("stress", "musique_full20")
-        # Each MuSiQue query has gold supporting doc indices + up to 18 distractors.
-        # Filter units/passages dynamically to simulate total passage pool K in {6, 10, 15, 20}!
+        stress_bundle = load_dataset_shard("stress", "musique_full20", SHORTLIST_K)
         pool_sizes = [6, 10, 15, 20]
         stress_results = {}
         for k_pool in pool_sizes:
             stress_results[str(k_pool)] = {}
 
             def _slice_item(it: Dict, kp: int) -> Dict:
-                # Keep supporting docs + first N distractors up to kp passages
                 passages = it["record"]["passages"]
                 sup_docs = [di for di, p in enumerate(passages) if p.get("is_supporting")]
                 dist_docs = [di for di, p in enumerate(passages) if not p.get("is_supporting")]
                 allowed = set(sup_docs + dist_docs[: max(0, kp - len(sup_docs))])
+                doc_remap = {old_d: new_d for new_d, old_d in enumerate(sorted(allowed))}
                 sub_passages = [passages[di] for di in sorted(allowed)]
                 u_mask = [i for i, u in enumerate(it["units"]) if u.doc_idx in allowed]
                 c_mask = sorted(allowed)
+
+                sub_units = []
+                for new_uid, orig_i in enumerate(u_mask):
+                    u = it["units"][orig_i]
+                    sub_units.append(
+                        DiscourseUnit(
+                            unit_id=new_uid,
+                            doc_idx=doc_remap[u.doc_idx],
+                            sent_idx=u.sent_idx,
+                            title=u.title,
+                            raw_sentence=u.raw_sentence,
+                            prompt_text=u.prompt_text,
+                            scoring_text=u.scoring_text,
+                            has_anaphora_repair=u.has_anaphora_repair,
+                            token_count=u.token_count,
+                            body_token_count=u.body_token_count,
+                            header_token_count=u.header_token_count,
+                            is_supporting_doc=u.is_supporting_doc,
+                            entities=u.entities,
+                        )
+                    )
+
+                sub_dense = it["dense_sims"][u_mask]
+                sub_lex = it["lex_scores"][u_mask]
+                s_idx = compute_stage1_bridge_shortlist(
+                    it["record"]["question"], sub_units, sub_dense, sub_lex, shortlist_k=SHORTLIST_K
+                )
+                sub_cp = _mask_cross(it["full_unmasked_cross_probs"][u_mask], s_idx)
+
                 return {
                     "record": {**it["record"], "passages": sub_passages},
-                    "units": [it["units"][i] for i in u_mask],
-                    "cross_probs": it["cross_probs"][u_mask],
-                    "dense_sims": it["dense_sims"][u_mask],
-                    "lex_scores": it["lex_scores"][u_mask],
+                    "units": sub_units,
+                    "cross_probs": sub_cp,
+                    "dense_sims": sub_dense,
+                    "lex_scores": sub_lex,
                     "unit_emb": it["unit_emb"][u_mask],
                     "chunk_cross_probs": it["chunk_cross_probs"][c_mask],
                 }
 
-            for m_label, m_fn in [
-                ("Full_Pool_RAG", lambda s: (baseline_b2_full_topk(s["record"]["passages"]), 0.0)),
+            sliced_bundle = [_slice_item(it, k_pool) for it in stress_bundle]
+            for m_label, m_fn, ovh in [
+                ("Full_Pool_RAG", lambda s: (baseline_b2_full_topk(s["record"]["passages"]), 0.0), 0.0),
                 (
                     "Cross_Chunk_Top4",
-                    lambda s: (baseline_b5_cross_chunk_top4(s["record"]["passages"], s["chunk_cross_probs"], 4), 0.0),
+                    lambda s: (
+                        baseline_b5_cross_chunk_top4(s["record"]["passages"], s["chunk_cross_probs"], 4),
+                        0.0,
+                    ),
+                    ms_cross_chunk * (k_pool / 10.5),
                 ),
                 (
                     "CARE_RAG",
@@ -814,37 +1078,86 @@ def main():
                             base_sc,
                             base_sel,
                             base_bud,
-                            chunk_cross_probs=s["chunk_cross_probs"],
+                            chunk_cross_probs=None,
                         ).refined_context,
                         0.0,
                     ),
+                    ms_bm25 + ms_stage1_bridge + ms_dense * (k_pool / 10.5) + ms_cross_short,
                 ),
             ]:
-                res_s = run_single_method_on_dataset(
-                    f"{m_label}_P{k_pool}",
-                    "musique_stress",
-                    stress_bundle,
+                r_st = run_single_method_on_dataset(
+                    f"STRESS_K{k_pool}_{m_label}",
+                    "musique200",
+                    sliced_bundle,
                     engine,
-                    lambda it, kp=k_pool, fn=m_fn: fn(_slice_item(it, kp)),
+                    m_fn,
+                    ovh,
                     tag_prefix="stress",
                     force_recompute=args.force,
                 )
                 stress_results[str(k_pool)][m_label] = {
-                    "em": res_s["em"],
-                    "f1": res_s["f1"],
-                    "avg_context_tokens": res_s["avg_context_tokens"],
-                    "avg_latency_ms": res_s["avg_latency_ms"],
+                    "em": r_st["em"],
+                    "f1": r_st["f1"],
+                    "avg_context_tokens": r_st["avg_context_tokens"],
+                    "avg_latency_ms": r_st["avg_latency_ms"],
                 }
                 print(
-                    f"  Pool={k_pool:2d} | {m_label:18s} | F1={res_s['f1']:5.2f} | CtxTok={res_s['avg_context_tokens']:6.1f}"
+                    f"  Pool K={k_pool:2d} | {m_label:18s} | EM={r_st['em']:5.2f} | "
+                    f"F1={r_st['f1']:5.2f} | Tok={r_st['avg_context_tokens']:6.1f} | Lat={r_st['avg_latency_ms']:6.1f}ms"
                 )
 
         (TABLE_DIR / "table4_noise_stress_test.json").write_text(
             json.dumps(stress_results, indent=2), encoding="utf-8"
         )
 
+    # =========================================================================
+    # 6. STAGE 4F: MECHANISTIC GROUNDING & EXACT OPTIMALITY VERIFICATION
+    # =========================================================================
+    if "optimality" in args.stages:
+        print("\n=== Running Stage 4F: Exact Branch-and-Bound Combinatorial Optimality Certificate ===")
+        opt_cert = run_exact_optimality_verification(
+            test_bundles, base_sc, base_sel, base_bud, samples_per_dataset=50
+        )
+        print("  Optimality Certificate:", json.dumps(opt_cert, indent=2))
+
+        t1_loaded = json.loads((TABLE_DIR / "table1_main_comparison.json").read_text(encoding="utf-8"))
+        grounding_summary = {}
+        for m_key in [
+            "B2_FullTopK",
+            "B5_Cross_Chunk4",
+            "B6_FixedSent",
+            "B7_LLMLingua2",
+            "B8_ClassicMMR",
+            "B9_WindowPruner",
+            "B10_EntityGraphTopK",
+            "CARE_RAG",
+        ]:
+            if m_key in t1_loaded:
+                m_obj = t1_loaded[m_key]
+                # Multi-hop all-hop recall averaged specifically across the 3 multi-hop benchmarks
+                mh_allhop = float(
+                    np.mean([m_obj["datasets"][ds]["all_hop_recall"] for ds in ["hotpotqa", "2wikimultihopqa", "musique"]])
+                )
+                grounding_summary[m_key] = {
+                    "multihop_all_hop_recall": round(mh_allhop, 2),
+                    "macro_hop_doc_recall": round(m_obj["macro_hop_doc_recall"], 2),
+                    "macro_answer_in_context": round(m_obj["macro_answer_in_context"], 2),
+                    "macro_support_word_snr": round(m_obj["macro_support_word_snr"], 2),
+                    "macro_f1_per_100_tokens": round(m_obj["macro_f1_per_100_tokens"], 2),
+                    "macro_context_tokens": round(m_obj["macro_context_tokens"], 1),
+                    "macro_f1": round(m_obj["macro_f1"], 2),
+                }
+
+        table6_payload = {
+            "mechanistic_grounding": grounding_summary,
+            "combinatorial_optimality_certificate": opt_cert,
+        }
+        (TABLE_DIR / "table6_mechanistic_grounding_and_optimality.json").write_text(
+            json.dumps(table6_payload, indent=2), encoding="utf-8"
+        )
+
     engine.unload()
-    print("\nStage 4 Complete!")
+    print("\nAll requested Step 4 evaluation stages completed successfully!")
 
 
 if __name__ == "__main__":

@@ -89,12 +89,12 @@ Karakurt, E.; Akbulut, A.
 \newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~368.
 \newblock {\url{https://doi.org/10.3390/app16010368}}.
 
-\bibitem[Zhu et~al.(2026)Zhu, Yuan, Wang, Liu, Liu, Deng, Chen, Liu, Dou, and
+\bibitem[Zhu et~al.(2025)Zhu, Yuan, Wang, Liu, Liu, Deng, Chen, Liu, Dou, and
   Wen]{zhu2025llmir}
 Zhu, Y.; Yuan, H.; Wang, S.; Liu, J.; Liu, W.; Deng, C.; Chen, H.; Liu, Z.;
   Dou, Z.; Wen, J.R.
 \newblock {Large Language Models for Information Retrieval: A Survey}.
-\newblock {\em ACM Trans. Inf. Syst.} {\bf 2026}, {\em 44},~1--54.
+\newblock {\em ACM Trans. Inf. Syst.} {\bf 2025}, {\em 44},~1--54.
 \newblock {\url{https://doi.org/10.1145/3748304}}.
 
 \bibitem[Lee and Lim(2026)]{lee2026hybridrag}
@@ -120,10 +120,10 @@ Yang, M.; Huang, E.; Zhang, L.; Surdeanu, M.; Wang, W.Y.; Pan, L.
   Language Processing,  2025, pp. 13340--13358.
 \newblock {\url{https://doi.org/10.18653/v1/2025.emnlp-main.674}}.
 
-\bibitem[Ni et~al.(2026)Ni, Liu, Wang, Lei, Zhao, Cheng, Zeng, Dong, Xia,
+\bibitem[Ni et~al.(2026)Ni, Liu, Lei, Wang, Zhao, Cheng, Zeng, Dong, Xia,
   Kenthapadi, Rossi, Dernoncourt, Tanjim, Ahmed, Liu, Fan, Blasch, Wang, Jiang,
   and Derr]{ni2025trustworthyrag}
-Ni, B.; Liu, Z.; Wang, L.; Lei, Y.; Zhao, Y.; Cheng, X.; Zeng, Q.; Dong, L.;
+Ni, B.; Liu, Z.; Lei, Y.; Wang, L.; Zhao, Y.; Cheng, X.; Zeng, Q.; Dong, L.;
   Xia, Y.; Kenthapadi, K.;  et~al.
 \newblock {Towards Trustworthy Retrieval Augmented Generation for Large
   Language Models: A Survey}.
@@ -177,13 +177,20 @@ Lei, Z.; Xu, Y.; Chen, S.
 \newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~3963.
 \newblock {\url{https://doi.org/10.3390/app16083963}}.
 
+\bibitem[Chen et~al.(2025)Chen, Sun, and Hu]{chen2025drkg}
+Chen, Y.; Sun, S.; Hu, X.
+\newblock {DRKG: Faithful and Interpretable Multi-Hop Knowledge Graph Question
+  Answering via LLM-Guided Reasoning Plans}.
+\newblock {\em Appl. Sci.} {\bf 2025}, {\em 15},~6722.
+\newblock {\url{https://doi.org/10.3390/app15126722}}.
+
 \bibitem[Song et~al.(2026)Song, Kong, Bao, Zhou, Jiao, Liu, Zhou, and
   Qi]{song2026lcr}
 Song, Z.; Kong, X.; Bao, X.; Zhou, Y.; Jiao, J.; Liu, S.; Zhou, Y.; Qi, H.
-\newblock {LLM}-Confidence Reranker: A Training-Free Approach for Enhancing
-  Retrieval-Augmented Generation Systems.
-\newblock {\em arXiv preprint arXiv:2602.13571} {\bf 2026}.
-\newblock {\url{https://doi.org/10.48550/arxiv.2602.13571}}.
+\newblock {LLM-confidence reranker: A training-free approach for enhancing
+  retrieval-augmented generation systems}.
+\newblock {\em Expert Syst. Appl.} {\bf 2026}, {\em 314},~131627.
+\newblock {\url{https://doi.org/10.1016/j.eswa.2026.131627}}.
 
 \bibitem[Yang and Wang(2026)]{yang2026hisemrag}
 Yang, D.; Wang, J.
@@ -191,6 +198,13 @@ Yang, D.; Wang, J.
   Generation Method}.
 \newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~903.
 \newblock {\url{https://doi.org/10.3390/app16020903}}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Yu, Huo, and Su]{zhang2026sacrag}
+Zhang, D.; Yu, H.; Huo, J.; Su, M.
+\newblock {SAC-RAG: Semantic Adaptive Context Compression for
+  Retrieval-Augmented Generation}.
+\newblock {\em IEEE Access} {\bf 2026}, {\em 14},~117406--117418.
+\newblock {\url{https://doi.org/10.1109/access.2026.3718025}}.
 
 \bibitem[Pan et~al.(2024)Pan, Wu, Jiang, Xia, Luo, Zhang, Lin, R{\"u}hle, Yang,
   Lin, Zhao, Qiu, and Zhang]{pan2024llmlingua2}
@@ -217,6 +231,14 @@ Tang, J.; Xu, J.; Lu, T.; Zhang, Z.; Zhao, Y.; Lin, H.; Zheng, H.T.
   Computational Linguistics: NAACL 2025}; Association for Computational
   Linguistics,  2025; pp. 4093--4108.
 \newblock {\url{https://doi.org/10.18653/v1/2025.findings-naacl.229}}.
+
+\bibitem[Masood et~al.(2026)Masood, Singh, {Rasool Faridi}, and
+  Shamsan]{masood2026multisignal}
+Masood, F.; Singh, S.; {Rasool Faridi}, A.; Shamsan, A.H.
+\newblock {Efficient retrieval-augmented generation via multi-signal token
+  compression}.
+\newblock {\em Sci. Rep.} {\bf 2026}, {\em 16},~37265.
+\newblock {\url{https://doi.org/10.1038/s41598-026-65702-2}}.
 
 \bibitem[Carbonell and Goldstein(1998)]{carbonell1998mmr}
 Carbonell, J.; Goldstein, J.
@@ -341,6 +363,14 @@ Zhong, Z.; Chen, K.; Yin, Y.; Ming, S.; Sun, Q.
 \newblock {\em Electronics} {\bf 2026}, {\em 15},~5289.
 \newblock {\url{https://doi.org/10.3390/electronics15225289}}.
 
+\bibitem[Da{\c{s}} et~al.(2026)Da{\c{s}}, Savc{\i}, G{\"o}k{\c{c}}imen, and
+  {Bulut {\"O}zek}]{das2026kgqa}
+Da{\c{s}}, B.; Savc{\i}, P.; G{\"o}k{\c{c}}imen, T.; {Bulut {\"O}zek}, M.
+\newblock {A Knowledge Graph-Augmented Large Language Model Framework for
+  Context-Aware Question-Answering and Intelligent Feedback Generation}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~9003.
+\newblock {\url{https://doi.org/10.3390/app16189003}}.
+
 \bibitem[Yang et~al.(2018)Yang, Qi, Zhang, Bengio, Cohen, Salakhutdinov, and
   Manning]{yang2018hotpotqa}
 Yang, Z.; Qi, P.; Zhang, S.; Bengio, Y.; Cohen, W.W.; Salakhutdinov, R.;
@@ -375,16 +405,6 @@ Joshi, M.; Choi, E.; Weld, D.S.; Zettlemoyer, L.
   Computational Linguistics (Volume 1: Long Papers),  2017, pp. 1601--1611.
 \newblock {\url{https://doi.org/10.18653/v1/P17-1147}}.
 
-\bibitem[Wang et~al.(2025)Wang, Wang, Le, Zheng, Mishra, Perot, Zhang,
-  Mattapalli, Taly, Shang, Lee, and Pfister]{wang2025speculativerag}
-Wang, Z.; Wang, Z.; Le, L.; Zheng, H.S.; Mishra, S.; Perot, V.; Zhang, Y.;
-  Mattapalli, A.; Taly, A.; Shang, J.;  et~al.
-\newblock Speculative {RAG}: Enhancing Retrieval Augmented Generation through
-  Drafting.
-\newblock In Proceedings of the Thirteenth International Conference on Learning
-  Representations (ICLR),  2025.
-\newblock {\url{https://doi.org/10.48550/arxiv.2407.08223}}.
-
 \bibitem[Nemhauser et~al.(1978)Nemhauser, Wolsey, and
   Fisher]{nemhauser1978submodular}
 Nemhauser, G.L.; Wolsey, L.A.; Fisher, M.L.
@@ -404,6 +424,6 @@ Sviridenko, M.
 \newblock {A Note on Maximizing a Submodular Set Function Subject to a Knapsack
   Constraint}.
 \newblock {\em Oper. Res. Lett.} {\bf 2004}, {\em 32},~41--43.
-\newblock {\url{https://doi.org/10.1016/j.orl.2003.11.005}}.
+\newblock {\url{https://doi.org/10.1016/S0167-6377(03)00062-2}}.
 
 \end{thebibliography}

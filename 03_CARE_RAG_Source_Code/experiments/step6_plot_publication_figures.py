@@ -23,6 +23,8 @@ FIG_DIR = PROJECT_ROOT / "05_Manuscript_MDPI_Applied_Sciences" / "figures"
 PALETTE = {
     "CARE_RAG": "#0055A4",
     "B5_Cross": "#D55E00",
+    "B9_Window": "#7E57C2",
+    "B10_Graph": "#26A69A",
     "Classic_MMR": "#009E73",
     "FixedSent": "#CC79A7",
     "LLMLingua2": "#E69F00",
@@ -63,12 +65,11 @@ def plot_figure3_pareto(lang: str = "en") -> None:
         ("triviaqa", "TriviaQA (Single-Hop)", "TriviaQA（单跳百科事实）"),
     ]
 
-    fig, axes = plt.subplots(2, 2, figsize=(10.4, 7.2), dpi=300)
+    fig, axes = plt.subplots(2, 2, figsize=(10.5, 7.3), dpi=300)
     axes = axes.flatten()
     budgets = ["130", "220", "340", "480", "680"]
 
     for ax, (ds_key, title_en, title_cn) in zip(axes, ds_info):
-        # Curves
         for m_key, color, marker, lbl_en, lbl_cn in [
             ("CARE_RAG", PALETTE["CARE_RAG"], "o", "CARE-RAG (Ours)", "CARE-RAG（本文方法）"),
             ("Classic_MMR", PALETTE["Classic_MMR"], "s", "Classic MMR", "经典 MMR 句选择"),
@@ -86,19 +87,23 @@ def plot_figure3_pareto(lang: str = "en") -> None:
                 label=lbl_en if lang == "en" else lbl_cn,
             )
 
-        # Reference single operating points from Table 1 (Full Top-K, Cross Chunk Top-4, LLMLingua-2)
-        for t1_key, color, mk, lbl_en, lbl_cn in [
+        ref_points = [
             ("B2_FullTopK", PALETTE["FullTopK"], "D", "Full Top-K RAG", "全量拼接 Top-K"),
             ("B5_Cross_Chunk4", PALETTE["B5_Cross"], "P", "BGE-Rerank Chunk-4", "BGE 段落重排 Top-4"),
             ("B7_LLMLingua2", PALETTE["LLMLingua2"], "X", "LLMLingua-2", "LLMLingua-2 词元压缩"),
-        ]:
+            ("B9_WindowPruner", PALETTE["B9_Window"], "*", "Window Pruner (B9)", "滑动窗口剪枝 (B9)"),
+            ("B10_EntityGraphTopK", PALETTE["B10_Graph"], "v", "Entity-Graph Top-k (B10)", "局部实体图选择 (B10)"),
+        ]
+        for t1_key, color, mk, lbl_en, lbl_cn in ref_points:
+            if t1_key not in t1:
+                continue
             d_pt = t1[t1_key]["datasets"][ds_key]
             ax.scatter(
                 [d_pt["avg_context_tokens"]],
                 [d_pt["f1"]],
                 color=color,
                 marker=mk,
-                s=68,
+                s=72 if mk != "*" else 95,
                 zorder=5,
                 label=lbl_en if lang == "en" else lbl_cn,
             )
@@ -116,12 +121,12 @@ def plot_figure3_pareto(lang: str = "en") -> None:
         handles,
         labels,
         loc="upper center",
-        ncol=3,
+        ncol=4,
         frameon=True,
-        fontsize=9.2,
-        bbox_to_anchor=(0.5, 1.01),
+        fontsize=8.6,
+        bbox_to_anchor=(0.5, 1.02),
     )
-    plt.tight_layout(rect=[0, 0, 1, 0.92])
+    plt.tight_layout(rect=[0, 0, 1, 0.91])
     suffix = "_cn" if lang == "cn" else ""
     fig.savefig(FIG_DIR / f"fig3_pareto_frontier{suffix}.pdf", bbox_inches="tight")
     plt.close(fig)
@@ -132,9 +137,8 @@ def plot_figure4_noise_and_hops(lang: str = "en") -> None:
     stress = json.loads((TABLE_DIR / "table4_noise_stress_test.json").read_text(encoding="utf-8"))
     hops = json.loads((TABLE_DIR / "hop_depth_breakdown.json").read_text(encoding="utf-8"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 4.1), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.8, 4.15), dpi=300)
 
-    # Panel (a): Distractor passage pool scaling K in {6, 10, 15, 20}
     pools = ["6", "10", "15", "20"]
     x_num = [int(p) for p in pools]
     for m_key, col, mk, l_en, l_cn in [
@@ -171,7 +175,6 @@ def plot_figure4_noise_and_hops(lang: str = "en") -> None:
     ax1.legend(fontsize=8.6, frameon=True)
     ax1.grid(True)
 
-    # Panel (b): Grouped bars across 1-hop, 2-hop, 3-hop, 4-hop reasoning depth
     hop_keys = ["1_hop", "2_hop", "3_hop", "4_hop"]
     hop_labels = (
         ["1-Hop", "2-Hop", "3-Hop", "4-Hop"]
@@ -181,15 +184,18 @@ def plot_figure4_noise_and_hops(lang: str = "en") -> None:
     bar_methods = [
         ("B2_FullTopK", PALETTE["FullTopK"], "Full Top-K", "全量 Top-K"),
         ("B5_Cross_Chunk4", PALETTE["B5_Cross"], "Cross Chunk-4", "段落重排 Top-4"),
-        ("B8_ClassicMMR", PALETTE["Classic_MMR"], "Classic MMR", "经典 MMR"),
+        ("B9_WindowPruner", PALETTE["B9_Window"], "Window Pruner", "窗口剪枝 (B9)"),
+        ("B10_EntityGraphTopK", PALETTE["B10_Graph"], "Entity-Graph", "实体图 (B10)"),
         ("CARE_RAG", PALETTE["CARE_RAG"], "CARE-RAG", "CARE-RAG"),
     ]
 
     x = np.arange(len(hop_keys))
-    width = 0.19
+    width = 0.155
     for idx_m, (mk_name, col, l_en, l_cn) in enumerate(bar_methods):
+        if mk_name not in hops:
+            continue
         vals = [hops[mk_name][hk]["mean_f1"] for hk in hop_keys]
-        offset = (idx_m - 1.5) * width
+        offset = (idx_m - 2.0) * width
         ax2.bar(
             x + offset,
             vals,
@@ -210,7 +216,7 @@ def plot_figure4_noise_and_hops(lang: str = "en") -> None:
         fontsize=10.5,
         fontweight="bold",
     )
-    ax2.legend(fontsize=8.4, frameon=True)
+    ax2.legend(fontsize=8.0, frameon=True)
     ax2.grid(True, axis="y")
 
     plt.tight_layout()
@@ -224,9 +230,8 @@ def plot_figure5_sensitivity_and_cross_slm(lang: str = "en") -> None:
     sens = json.loads((TABLE_DIR / "figure5_sensitivity_grid.json").read_text(encoding="utf-8"))
     t3 = json.loads((TABLE_DIR / "table3_cross_slm_generalization.json").read_text(encoding="utf-8"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.8, 4.2), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.9, 4.2), dpi=300)
 
-    # Panel (a): 2D Heatmap over w_cross x lambda_red
     w_vals = sens["w_cross_values"]
     l_vals = sens["lambda_red_values"]
     mat = np.array([[cell["f1"] for cell in row] for row in sens["grid"]])
@@ -264,7 +269,6 @@ def plot_figure5_sensitivity_and_cross_slm(lang: str = "en") -> None:
     cbar = fig.colorbar(im, ax=ax1, fraction=0.046, pad=0.04)
     cbar.set_label("Multi-Hop F1 (%)", fontsize=8.8)
 
-    # Panel (b): Cross-SLM Plug-and-Play F1 & Latency Speedup across 4 Edge SLMs
     slm_keys = [
         ("Qwen2.5-1.5B-Instruct-4bit", "Qwen2.5-1.5B"),
         ("Qwen2.5-3B-Instruct-4bit", "Qwen2.5-3B"),
@@ -272,16 +276,16 @@ def plot_figure5_sensitivity_and_cross_slm(lang: str = "en") -> None:
         ("Qwen2.5-7B-Instruct-4bit", "Qwen2.5-7B"),
     ]
     x = np.arange(len(slm_keys))
-    w = 0.25
-    for idx_m, (m_k, col, l_en, l_cn) in enumerate(
-        [
-            ("Full_TopK", PALETTE["FullTopK"], "Full Top-K", "全量 Top-K"),
-            ("Cross_Chunk_Top4", PALETTE["B5_Cross"], "Cross Chunk-4", "段落重排 Top-4"),
-            ("CARE_RAG", PALETTE["CARE_RAG"], "CARE-RAG (Ours)", "CARE-RAG（本文）"),
-        ]
-    ):
+    w = 0.20
+    slm_methods = [
+        ("Full_TopK", PALETTE["FullTopK"], "Full Top-K", "全量 Top-K"),
+        ("Cross_Chunk_Top4", PALETTE["B5_Cross"], "Cross Chunk-4", "段落 Top-4"),
+        ("Window_Pruner", PALETTE["B9_Window"], "Window Pruner", "窗口剪枝 (B9)"),
+        ("CARE_RAG", PALETTE["CARE_RAG"], "CARE-RAG (Ours)", "CARE-RAG（本文）"),
+    ]
+    for idx_m, (m_k, col, l_en, l_cn) in enumerate(slm_methods):
         vals = [t3[sk][m_k]["macro_f1"] for sk, _ in slm_keys]
-        ax2.bar(x + (idx_m - 1) * w, vals, width=w, color=col, label=l_en if lang == "en" else l_cn)
+        ax2.bar(x + (idx_m - 1.5) * w, vals, width=w, color=col, label=l_en if lang == "en" else l_cn)
 
     ax2.set_xticks(x)
     ax2.set_xticklabels([lbl for _, lbl in slm_keys], fontsize=8.8, rotation=10)
@@ -293,7 +297,7 @@ def plot_figure5_sensitivity_and_cross_slm(lang: str = "en") -> None:
         fontsize=10.5,
         fontweight="bold",
     )
-    ax2.legend(fontsize=8.4, frameon=True)
+    ax2.legend(fontsize=8.1, frameon=True)
     ax2.grid(True, axis="y")
 
     plt.tight_layout()

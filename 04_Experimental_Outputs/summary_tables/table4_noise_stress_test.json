@@ -4,79 +4,79 @@
       "em": 29.0,
       "f1": 37.29844877344877,
       "avg_context_tokens": 804.6,
-      "avg_latency_ms": 413.93466
+      "avg_latency_ms": 440.338675
     },
     "Cross_Chunk_Top4": {
       "em": 28.5,
-      "f1": 37.99642857142857,
+      "f1": 37.993095238095236,
       "avg_context_tokens": 556.775,
-      "avg_latency_ms": 401.76630000000006
+      "avg_latency_ms": 362.47763999999995
     },
     "CARE_RAG": {
-      "em": 30.0,
-      "f1": 39.54523809523809,
-      "avg_context_tokens": 350.225,
-      "avg_latency_ms": 416.190835
+      "em": 29.0,
+      "f1": 38.09920634920634,
+      "avg_context_tokens": 303.105,
+      "avg_latency_ms": 286.79555500000004
     }
   },
   "10": {
     "Full_Pool_RAG": {
       "em": 26.0,
-      "f1": 34.768253968253966,
+      "f1": 34.736507936507934,
       "avg_context_tokens": 1299.625,
-      "avg_latency_ms": 619.334505
+      "avg_latency_ms": 644.6274
     },
     "Cross_Chunk_Top4": {
       "em": 25.0,
-      "f1": 33.492316017316014,
+      "f1": 33.45723665223665,
       "avg_context_tokens": 553.86,
-      "avg_latency_ms": 421.5076699999999
+      "avg_latency_ms": 376.07905
     },
     "CARE_RAG": {
-      "em": 26.0,
-      "f1": 34.55952380952381,
-      "avg_context_tokens": 361.405,
-      "avg_latency_ms": 468.072475
+      "em": 28.5,
+      "f1": 36.44801587301587,
+      "avg_context_tokens": 337.38,
+      "avg_latency_ms": 310.20452
     }
   },
   "15": {
     "Full_Pool_RAG": {
       "em": 15.0,
-      "f1": 23.887301587301586,
+      "f1": 23.883968253968252,
       "avg_context_tokens": 1926.51,
-      "avg_latency_ms": 900.1486349999999
+      "avg_latency_ms": 899.3572850000002
     },
     "Cross_Chunk_Top4": {
       "em": 17.0,
-      "f1": 26.431890331890326,
+      "f1": 26.428556998556996,
       "avg_context_tokens": 568.175,
-      "avg_latency_ms": 473.58865999999995
+      "avg_latency_ms": 404.089355
     },
     "CARE_RAG": {
-      "em": 23.0,
-      "f1": 30.756704260651627,
-      "avg_context_tokens": 367.31,
-      "avg_latency_ms": 568.645435
+      "em": 26.0,
+      "f1": 32.37669552669553,
+      "avg_context_tokens": 356.805,
+      "avg_latency_ms": 328.84460999999993
     }
   },
   "20": {
     "Full_Pool_RAG": {
       "em": 11.5,
-      "f1": 21.75900488400488,
+      "f1": 21.728398823398823,
       "avg_context_tokens": 2550.765,
-      "avg_latency_ms": 1211.1275
+      "avg_latency_ms": 1159.8240700000001
     },
     "Cross_Chunk_Top4": {
       "em": 15.0,
       "f1": 23.698809523809523,
       "avg_context_tokens": 564.215,
-      "avg_latency_ms": 471.613425
+      "avg_latency_ms": 421.866945
     },
     "CARE_RAG": {
-      "em": 19.5,
-      "f1": 27.66190476190476,
-      "avg_context_tokens": 372.545,
-      "avg_latency_ms": 557.5729299999999
+      "em": 23.5,
+      "f1": 30.60396825396825,
+      "avg_context_tokens": 370.65,
+      "avg_latency_ms": 343.583885
     }
   }
 }

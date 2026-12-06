@@ -10,21 +10,21 @@
 \centering
 \resizebox{0.97\fulllength}{!}{\input{figures/fig1_paradigm_cn}}
 \end{adjustwidth}
-\caption{面向端侧小语言模型（SLMs）的三种检索后上下文处理范式对比：（\textbf{a}）传统粗粒度段落 Top-$K$ 拼接夹带 $75\%$--$85\%$ 的干扰与重复词元，引发严重的“迷失中间”注意力衰减与平方级预填充延迟；（\textbf{b}）词元级剪枝易误删对小模型至关重要的介词修饰、日期或关系连接词；（\textbf{c}）本文提出的 \textbf{CARE-RAG} 框架保留完整话语锚定句，通过二分图传播激活多跳桥接实体，借助子模优化消除跨文档克隆重复，并以香农熵动态预算与首尾保序重排兼顾高问答精度与端侧低延迟。\label{fig:paradigm_cn}}
+\caption{面向端侧小语言模型（SLMs）的三种检索后上下文处理范式对比：（\textbf{a}）传统粗粒度段落 Top-$K$ 拼接夹带 $75\%$--$85\%$ 的干扰与重复词元，引发严重的“迷失中间”注意力衰减与平方级预填充延迟；（\textbf{b}）词元级剪枝易误删对小模型至关重要的介词修饰、日期或关系连接词；（\textbf{c}）本文提出的 \textbf{CARE-RAG} 框架保留完整话语锚定句，通过配额保护二分图传播激活多跳桥接实体，借助簇首分摊成本子模优化消除跨文档克隆重复，并以香农熵动态预算与簇首去重保序重排兼顾高问答精度与端侧低延迟。\label{fig:paradigm_cn}}
 \end{figure}
 
 \begin{enumerate}
-    \item \textbf{细粒度切句引发的指代断裂与多跳桥接证据漏检：}将段落细分为单句虽可剥离段内背景冗余，但孤立评估单句会使句首代词（如 \textit{“He”}、\textit{“This film”}）脱离篇章主语先行词而丧失可解释性 \cite{hwang2025exit,liskavets2025cpc,yan2025atomic}。同时，在多跳推理任务中，二跳与三跳关键证据句往往仅与一跳句发现的中间桥接实体共现，而与原始查询字面重叠极低，导致仅依赖“查询—句子”匹配的重排器丢失核心推理链条 \cite{wang2026parm,yoo2026torlite,lei2026dmar}。
-    \item \textbf{异构相关性信号量纲失配与跨文档组合冗余：}精准证据评估需协同交叉编码器深度语义蕴含、稠密双塔匹配与稀有实体稀疏词项覆盖 \cite{song2026lcr,yang2026hisemrag}。由于原始 BM25 分数无上界且呈右偏分布，而交叉编码器概率高度集中于两端极值，直接线性加权会产生严重的尺度支配偏差。此外，词元级提示词压缩方法 \cite{pan2024llmlingua2,hu2026dcp,tang2025perception} 易破坏小模型所需的完整句法结构，而经典多样性准则 \cite{carbonell1998mmr} 或逐句独立排序难以兼顾克隆抑制与多跳集合信息覆盖度 \cite{lee2025setr,shi2026dro,horvat2026contextsel}。
-    \item \textbf{静态压缩预算失配查询难度与长上下文位置偏置：}固定压缩比例无法兼顾查询固有复杂度——单跳事实题通常不足 $200$ 词元即可作答，而 3--4 跳复合推理题需跨多篇文档保留 $400$--$550$ 词元 \cite{meng2025qpp,alrababah2026scorebudget}。此外，基于旋转位置编码（RoPE）的小语言模型具有显著的首因与近因注意力偏置，若关键桥接证据落入上下文中段或段内句子先后时序被打乱，将显著损害多步推理准确性 \cite{byerly2026positional,sun2026highlight,gudeta2026faithfulness}。
+    \item \textbf{细粒度切句引发的指代断裂与多跳桥接证据漏检：}将段落细分为单句虽可剥离段内背景冗余，但孤立评估单句会使句首代词（如 \textit{“He”}、\textit{“This film”}）脱离篇章主语先行词而丧失可解释性 \cite{hwang2025exit,liskavets2025cpc,yan2025atomic}。同时，在多跳推理任务中，二跳与三跳关键证据句往往仅与一跳句发现的中间桥接实体共现，而与原始查询字面重叠极低，导致仅依赖“查询—句子”匹配的重排器与朴素预筛机制丢失核心推理链条 \cite{wang2026parm,yoo2026torlite,lei2026dmar,chen2025drkg}。
+    \item \textbf{异构相关性信号量纲失配与跨文档组合冗余：}精准证据评估需协同交叉编码器深度语义蕴含、稠密双塔匹配与稀有实体稀疏词项覆盖 \cite{song2026lcr,yang2026hisemrag,zhang2026sacrag}。由于原始 BM25 分数无上界且呈右偏分布，而交叉编码器概率高度集中于两端极值，直接线性加权会产生严重的尺度支配偏差。此外，词元级提示词压缩方法 \cite{pan2024llmlingua2,hu2026dcp,tang2025perception,masood2026multisignal} 易破坏小模型所需的完整句法结构，而经典多样性准则 \cite{carbonell1998mmr} 或逐句独立排序难以兼顾克隆抑制与多跳集合信息覆盖度 \cite{lee2025setr,shi2026dro,horvat2026contextsel}。
+    \item \textbf{静态压缩预算、重复标题词元损耗与长上下文位置偏置：}固定压缩比例无法兼顾查询固有复杂度——单跳事实题通常不足 $200$ 词元即可作答，而 3--4 跳复合推理题需跨多篇文档保留 $400$--$540$ 词元 \cite{meng2025qpp,alrababah2026scorebudget}；同文档多句重复挂载标题头亦会挤占宝贵预算。此外，基于旋转位置编码（RoPE）的小语言模型具有显著的首因与近因注意力偏置，若关键桥接证据落入上下文中段或段内时序被打乱，将显著损害多步推理准确性 \cite{byerly2026positional,sun2026highlight,gudeta2026faithfulness}。
 \end{enumerate}
 
-现有监督式抽取器、KV 缓存合并器与图增强 RAG 方案通常依赖微调神经压缩或缓存融合网络 \cite{hwang2025exit,luo2025attncomp,liskavets2025cpc,shen2025compression}、昂贵的闭源大模型蒸馏标注 \cite{pan2024llmlingua2,chirkova2025provence,chen2025drag,mao2025fitrag} 或耗时数千秒的离线全库知识图谱抽取 \cite{zhang2026tearag,fan2026minirag,li2026dualgraphrag,zhong2026starrag}，难以满足资源受限端侧设备的零训练即插即用需求。
+现有监督式抽取器、KV 缓存合并器与图增强 RAG 方案通常依赖微调神经压缩或缓存融合网络 \cite{hwang2025exit,luo2025attncomp,liskavets2025cpc,shen2025compression}、昂贵的闭源大模型蒸馏标注 \cite{pan2024llmlingua2,chirkova2025provence,chen2025drag,mao2025fitrag} 或耗时数千秒的离线全库知识图谱抽取 \cite{zhang2026tearag,fan2026minirag,li2026dualgraphrag,zhong2026starrag,das2026kgqa}，难以满足资源受限端侧设备的零训练即插即用需求。
 
-为此，本文提出一种完全免训练、毫秒级开销的端侧检索后上下文精炼框架 \textbf{CARE-RAG}（\textit{Calibrated Discourse-Aware Submodular Context Compression and Entropy-Budgeted RAG}）。本文主要贡献如下：
+为此，本文提出一种完全免训练、单题精炼开销低于 $85$~ms 的端侧检索后上下文精炼框架 \textbf{CARE-RAG}（\textit{Calibrated Discourse-Aware Submodular Context Compression and Entropy-Budgeted RAG}）。本文主要贡献如下：
 \begin{itemize}
-    \item \textbf{指代安全话语锚定与二分图实体桥传播（CEBP）：}设计缩写保护的话语单元表示，在交叉编码打分阶段通过篇章首句主谓提要自动修复句首代词指代断裂，并构建在线局部“话语单元—桥接实体”二分图执行两步阻尼传播，在无需离线建图的前提下以亚毫秒开销精准召回 2--4 跳桥接证据。
-    \item \textbf{经验分位数校准的三信号证据评分（QCTS）：}提出融合经验累积秩分位数与四分位距（IQR）稳健对数几率的尺度不变校准算子，消除交叉编码器、稠密双塔与稀有词 BM25 之间的分布失配。
-    \item \textbf{词元成本归一化子模集合选择与香农熵保序 U 型调度（SFLS \& EBUS）：}将上下文压缩建模为背包词元约束下的正则化子模设施选址最大化问题并给出理论近似界分析；基于候选相关性分布的归一化香农熵动态分配词元预算，并在保持同一文档内部原有时序的前提下执行首尾双峰位置调度。
-    \item \textbf{跨四大公开基准与四款端侧小模型的完整可复现实验验证：}在由 \textit{HotpotQA} \cite{yang2018hotpotqa}、\textit{2WikiMultiHopQA} \cite{ho2020twowiki}、\textit{MuSiQue} \cite{trivedi2022musique}（2--4 跳）与 \textit{TriviaQA} \cite{joshi2017triviaqa} 重组的 $2{,}000$ 条确定性样本上，基于 32~GB Apple M6 平台跨越 \texttt{Qwen2.5-1.5B/3B/7B} 与 \texttt{Llama-3.2-3B} 开展系统评测，证实 CARE-RAG 全面超越八种主流基线，实现问答准确率提升与端到端推理加速的双重增益。
+    \item \textbf{指代安全话语锚定与配额保护二分图实体桥传播（CEBP）：}设计缩写保护的话语单元表示，在交叉编码打分阶段通过篇章首句主谓提要自动修复句首代词指代断裂，并构建在线局部“话语单元—桥接实体”二分图执行两步阻尼传播，利用一阶段配额保护桥接短名单在无需离线建图的前提下以亚毫秒 CPU 开销精准保留 2--4 跳桥接证据。
+    \item \textbf{经验分位数校准与自包含 Noisy-OR 文档先验评分（QCTS）：}提出融合经验累积秩分位数与四分位距（IQR）稳健对数几率的尺度不变校准算子，结合零额外前向开销的句内 Top-2 Noisy-OR 文档先验池化与尖锐度调节桥接门控，消除异构信号量纲失配。
+    \item \textbf{CELF 加速分摊成本子模选择与簇首去重 U 型调度（SFLS \& EBUS）：}将上下文压缩建模为簇首词元分摊成本约束下的正则化子模设施选址最大化问题，给出精确子模上包络不等式并利用分支定界（Branch-and-Bound）精确求解器完成经验近似比认证；结合归一化检索香农熵动态预算与簇首去重保序 U 型重排最大化有效证据信噪比。
+    \item \textbf{跨十种基线、四大公开基准与四款端侧小模型的机制级与端到端实验验证：}在由 \textit{HotpotQA} \cite{yang2018hotpotqa}、\textit{2WikiMultiHopQA} \cite{ho2020twowiki}、\textit{MuSiQue} \cite{trivedi2022musique}（2--4 跳）与 \textit{TriviaQA} \cite{joshi2017triviaqa} 重组的 $2{,}000$ 条确定性样本及 32~GB Apple M6 平台上，证实 CARE-RAG 在准确率、多跳证据召回信噪比及端到端延迟上全面超越含 2025--2026 窗口剪枝与局部实体图方法在内的十种基线。
 \end{itemize}

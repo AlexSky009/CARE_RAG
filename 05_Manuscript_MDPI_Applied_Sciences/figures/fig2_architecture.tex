@@ -15,24 +15,24 @@
     $+$\\
     \textbf{Top-$K$ Chunks}\\
     $\mathcal{D}=\{d_1,\dots,d_K\}$\\
-    ($\sim$1,800 Tokens)
+    ($\sim$1,467 Tokens)
 };
 
 % Module 1: CEBP
 \node[stagebox] (m1) at (3.0, 0) {};
 \node[stagehdr] at (3.0, 1.85) {Module 1: CEBP};
-\node[substep] (m1a) at (3.0, 0.95) {\textbf{Title \& Coref Repair}\\$u_i = [\tau(d);\, g_{\text{lead}};\, s_{d,k}]$};
+\node[substep] (m1a) at (3.0, 0.95) {\textbf{Title \& Coref Repair}\\$u_i^{\text{score}} = [\tau_k \mid g_{\text{lead}};\, s_{k,j}]$};
 \node[substep] (m1b) at (3.0, -0.15) {\textbf{Unit--Entity Graph}\\$\mathcal{G}=(\mathcal{U}, \mathcal{E}, \mathbf{W})$};
-\node[substep] (m1c) at (3.0, -1.30) {\textbf{2-Step Bridge Prop.}\\Salience $b(q, u_i)$};
+\node[substep] (m1c) at (3.0, -1.30) {\textbf{Quota Bridge Shortlist}\\2-Step $b(q, u_i)$, Top-36};
 \draw[->, thin, black!55] (m1a) -- (m1b);
 \draw[->, thin, black!55] (m1b) -- (m1c);
 
 % Module 2: QCTS
 \node[stagebox, fill=teal!4, draw=teal!60!black] (m2) at (6.55, 0) {};
 \node[stagehdr, fill=teal!65!black] at (6.55, 1.85) {Module 2: QCTS};
-\node[substep] (m2a) at (6.55, 1.00) {\textbf{Tri-Signal Scoring}\\Cross + Dense + BM25};
+\node[substep] (m2a) at (6.55, 1.00) {\textbf{Tri-Signal + Noisy-OR}\\Shortlist Cross + Dense + Lex};
 \node[substep] (m2b) at (6.55, -0.15) {\textbf{Rank-Quantile \& IQR}\\Calibration $\tilde{\phi}_m(u_i)$};
-\node[substep] (m2c) at (6.55, -1.30) {\textbf{Bridge-Gated Fusion}\\Calibrated $r(q, u_i)$};
+\node[substep] (m2c) at (6.55, -1.30) {\textbf{Margin-Gated Fusion}\\Calibrated $r(q, u_i)$};
 \draw[->, thin, black!55] (m2a) -- (m2b);
 \draw[->, thin, black!55] (m2b) -- (m2c);
 
@@ -40,8 +40,8 @@
 \node[stagebox, fill=orange!5, draw=orange!65!black] (m3) at (10.10, 0) {};
 \node[stagehdr, fill=orange!70!black] at (10.10, 1.85) {Module 3: SFLS};
 \node[substep] (m3a) at (10.10, 1.00) {\textbf{Facility-Location}\\Coverage Gain $\gamma_{\text{cov}}$};
-\node[substep] (m3b) at (10.10, -0.15) {\textbf{Soft-Hinge Redundancy}\\$-\lambda_{\text{red}}\max(0,\text{sim}-\tau)^2$};
-\node[substep] (m3c) at (10.10, -1.30) {\textbf{Cost-Scaled Greedy}\\$\Delta F_q(u|S)/(c_u+c_0)^\kappa$};
+\node[substep] (m3b) at (10.10, -0.15) {\textbf{Soft-Hinge Clone Pen.}\\$-\lambda_{\text{red}}\psi_{\text{ex}}(u_i,u_j)^2$};
+\node[substep] (m3c) at (10.10, -1.30) {\textbf{CELF Amortized Greedy}\\$\Delta F_q(u|S)/(c(u|S)+c_0)^\kappa$};
 \draw[->, thin, black!55] (m3a) -- (m3b);
 \draw[->, thin, black!55] (m3b) -- (m3c);
 
@@ -50,7 +50,7 @@
 \node[stagehdr, fill=purple!65!black] at (13.65, 1.85) {Module 4: EBUS};
 \node[substep] (m4a) at (13.65, 1.00) {\textbf{Shannon Entropy}\\$H_{\text{norm}}(q) + \xi(q)$};
 \node[substep] (m4b) at (13.65, -0.15) {\textbf{Dynamic Token Cap}\\$B(q)\in[B_{\min},B_{\max}]$};
-\node[substep] (m4c) at (13.65, -1.30) {\textbf{Coherent U-Schedule}\\Doc Primacy--Recency};
+\node[substep] (m4c) at (13.65, -1.30) {\textbf{Dedup U-Schedule}\\Cluster Primacy--Recency};
 \draw[->, thin, black!55] (m4a) -- (m4b);
 \draw[->, thin, black!55] (m4b) -- (m4c);
 
@@ -58,7 +58,7 @@
 \node[iobox, fill=blue!9, draw=blue!65!black] (outp) at (16.85, 0) {
     \textbf{Edge 4-bit SLM}\\
     (Apple M6 MLX)\\
-    $\sim$360 Tokens\\
+    $\sim$349 Tokens\\
     \textbf{Concise Answer}
 };
 

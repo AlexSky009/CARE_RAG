@@ -4,18 +4,18 @@
 \subsection{问题形式化定义与系统总体概览}
 设开放域或多跳问答查询为 $q$，初始检索阶段召回的候选段落集合为 $\mathcal{D} = \{d_1, d_2, \dots, d_K\}$，其中每个段落 $d_k = (\tau_k, p_k)$ 由文档标题 $\tau_k$ 与正文 $p_k$ 构成。记本地部署的量化小语言模型为 $\mathcal{M}_{\text{SLM}}$，其分词器为 $\mathcal{T}$，词元长度算子为 $c(x) = |\mathcal{T}(x)|$。若将 $\mathcal{D}$ 直接拼接为未压缩上下文 $C_{\text{full}}$，其总长度通常达 $L_{\text{full}} = \sum_{k=1}^K c(d_k) \approx 1{,}400$--$2{,}600$ 词元，不仅带来 $\mathcal{O}(L_{\text{full}}^2)$ 的预填充计算开销，还使有限的注意力头被无关背景句稀释 \cite{gao2026uniah,bai2026beyond}。
 
-本文目标是构建一种完全免训练的检索后精炼算子 $\Psi_{\text{CARE}}(q, \mathcal{D}) \mapsto C^*$：将 $\mathcal{D}$ 解耦为 $M$ 个细粒度话语单元 $\mathcal{U} = \{u_1, u_2, \dots, u_M\}$，自适应估计紧凑词元预算 $B(q) \ll L_{\text{full}}$，从中筛选无冗余证据子集 $S^* \subseteq \mathcal{U}$ 满足 $\sum_{u \in S^*} c(u) \le B(q)$，并通过保序重排映射 $\pi^*$ 组织输入提示词，从而最大化 $\mathcal{M}_{\text{SLM}}(q, C^*)$ 的生成准确率。图~\ref{fig:architecture_cn} 展示了 CARE-RAG 的四模块协同架构。
+本文目标是构建一种完全免训练的检索后精炼算子 $\Psi_{\text{CARE}}(q, \mathcal{D}) \mapsto C^*$：将 $\mathcal{D}$ 解耦为 $M$ 个细粒度话语单元 $\mathcal{U} = \{u_1, u_2, \dots, u_M\}$，自适应估计紧凑词元预算 $B(q) \ll L_{\text{full}}$，从中筛选无冗余证据子集 $S^* \subseteq \mathcal{U}$ 满足簇首分摊词元总成本 $C_{\text{tok}}(S^*) \le B(q)$，并通过簇首去重保序映射 $\pi_{\text{U}}^*$ 组织输入提示词，从而最大化 $\mathcal{M}_{\text{SLM}}(q, C^*)$ 的生成准确率。图~\ref{fig:architecture_cn} 展示了 CARE-RAG 的四模块协同架构。
 
 \begin{figure}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
 \centering
 \resizebox{0.99\fulllength}{!}{\input{figures/fig2_architecture_cn}}
 \end{adjustwidth}
-\caption{在单台 32~GB 统一内存端侧设备上运行的免训练 \textbf{CARE-RAG} 系统总体架构图：（\textbf{模块一 CEBP}）执行标题挂载、句首代词指代修复与局部话语—实体二分图两步阻尼传播；（\textbf{模块二 QCTS}）利用经验秩分位数与四分位距对数几率映射校准交叉编码、稠密双塔与稀疏 BM25 三信号；（\textbf{模块三 SFLS}）在词元预算约束下最大化成本缩放的子模设施选址与软阈值去重目标；（\textbf{模块四 EBUS}）基于归一化检索香农熵分配动态预算 $B(q)$，并在严格保持篇章内原有时序的前提下完成首尾双峰位置锚定。\label{fig:architecture_cn}}
+\caption{在单台 32~GB 统一内存端侧设备上运行的免训练 \textbf{CARE-RAG} 系统总体架构图：（\textbf{模块一 CEBP}）执行标题挂载、句首代词指代修复、变音符号归一化话语—实体二分图两步阻尼传播与配额保护桥接短名单预筛；（\textbf{模块二 QCTS}）利用经验秩分位数与四分位距对数几率映射校准短名单交叉编码、稠密双塔与稀疏 BM25 三信号，并引入自包含 Noisy-OR 文档先验与蕴含—桥接双门控；（\textbf{模块三 SFLS}）在簇首分摊词元成本约束下通过 CELF 惰性贪心最大化凹簇饱和子模设施选址与软阈值去重目标；（\textbf{模块四 EBUS}）基于归一化检索香农熵分配动态预算 $B(q)$，并在严格保持篇章内原有时序及孤立代词消解的前提下完成簇首去重首尾双峰锚定。\label{fig:architecture_cn}}
 \end{figure}
 
-\subsection{模块一：指代安全话语锚定与二分图实体桥传播（CEBP）}
-直接将段落切分为孤立裸句 $s_{k,j}$ 时，若非首句（$j > 0$）以第三人称代词（如 \textit{He}、\textit{She}、\textit{It}、\textit{They}）或定冠词指代词组（如 \textit{This film}、\textit{The treaty}）开头，则会丧失主语先行词线索 \cite{liskavets2025cpc,yan2025atomic}。本文采用缩写保护的句子切分器将段落 $d_k$ 划分为 $\{s_{k,0}, s_{k,1}, \dots, s_{k,n_k-1}\}$，为每个候选单元 $u_i \in \mathcal{U}$ 构建简洁生成表示 $u_i^{\text{prompt}} = [\tau_k;\, s_{k,j}]$ 以及指代修复打分表示：
+\subsection{模块一：指代安全话语锚定与配额保护二分图桥接传播（CEBP）}
+直接将段落切分为孤立裸句 $s_{k,j}$ 时，若非首句（$j > 0$）以第三人称代词（如 \textit{He}、\textit{She}、\textit{It}、\textit{They}）或定冠词指代词组（如 \textit{This film}、\textit{The treaty}）开头，则会丧失主语先行词线索 \cite{liskavets2025cpc,yan2025atomic}。本文采用缩写保护切分器将段落 $d_k$ 划分为 $\{s_{k,0}, s_{k,1}, \dots, s_{k,n_k-1}\}$，记录每个单元 $u_i \in \mathcal{U}$ 的净正文词元数 $c_{\text{body}}(u_i) = c(s_{k,j})$ 与文档标题头成本 $c_{\text{hdr}}(k) = c([\tau_k])$，并构造指代修复打分表示：
 \begin{equation}
 u_i^{\text{score}} =
 \begin{cases}
@@ -24,44 +24,49 @@ u_i^{\text{score}} =
 \end{cases}
 \label{eq:coref_cn}
 \end{equation}
-其中 $\mathcal{I}_{\text{anaph}}(s_{k,j}) \in \{0, 1\}$ 为句首指代词检测函数，$g_{\text{lead}}(s_{k,0})$ 提取同段落首句 $s_{k,0}$ 前 $16$ 个词的核心主谓定义提要。该机制在不增加最终提示词长度的前提下，确保神经编码器评分阶段的语义完整性。
+其中 $\mathcal{I}_{\text{anaph}}(s_{k,j}) \in \{0, 1\}$ 为句首指代词检测函数，$g_{\text{lead}}(s_{k,0})$ 提取同段落首句 $s_{k,0}$ 前 $16$ 个词的核心主谓定义提要。
 
-为召回仅与中间桥接实体共现而未直接命中查询词的二跳至四跳证据句 \cite{fan2026minirag,wang2026parm}，CEBP 即时构建局部二分图 $\mathcal{G} = (\mathcal{U}, \mathcal{E}, \mathbf{W})$。其中 $\mathcal{E}$ 表示从候选单元抽取且未在查询 $q$ 中出现的专有名词短语、作品名与四位年份集合（跨文档频次介于 $2$ 至 $\lfloor 0.6K \rfloor$ 之间），其逆文档频率权重定义为：
+为召回仅与中间桥接实体共现而未直接命中查询词的二跳至四跳证据句 \cite{fan2026minirag,wang2026parm}，CEBP 对全部实体词组、连字符复合姓氏及文档标题执行 Unicode NFKD 变音符号与笔画折叠归一化（如将 \textit{Đà Nẵng} 与 \textit{Da Nang}、\textit{Orléans} 与 \textit{Orleans} 对齐），即时构建局部二分图 $\mathcal{G} = (\mathcal{U}, \mathcal{E}, \mathbf{W})$，其中桥接实体 $e \in \mathcal{E}$（跨文档频次介于 $2$ 至 $\lfloor 0.6K \rfloor$ 且未在查询 $q$ 中出现）按逆文档频率加权：
 \begin{equation}
 \mathrm{idf}(e) = \ln\!\left(\frac{1 + K}{1 + \mathrm{df}(e)}\right) + \frac{1}{2}.
 \label{eq:idf_cn}
 \end{equation}
-设归一化初始锚点相关性为 $\tilde{a}^{(0)} \in [0, 1]^M$，记第 $t \in \{1, 2\}$ 步高置信活跃锚点集为 $\mathcal{A}^{(t)} = \{j : \tilde{a}_j^{(t-1)} \ge Q_{0.70}(\tilde{a}^{(t-1)})\}$。单步跨文档传播算子 $\mathcal{P}(\tilde{a}^{(t-1)})$ 联合标题超链接激活与稀有实体消息传递：
+设归一化初始锚点相关性为 $\tilde{a}^{(0)} \in [0, 1]^M$，记第 $t \in \{1, 2\}$ 步高置信活跃锚点集为 $\mathcal{A}^{(t)} = \{j : \tilde{a}_j^{(t-1)} \ge \max(Q_{q_0}(\tilde{a}^{(t-1)}), 0.12)\}$（$q_0 = 0.68$）。单步跨文档传播算子 $\mathcal{P}(\tilde{a}^{(t-1)})$ 联合句序衰减标题超链接激活与稀有实体消息传递：
 \begin{equation}
-\mathcal{P}_i(\tilde{a}^{(t-1)}) = \max_{\substack{j \in \mathcal{A}^{(t)} \\ \mathrm{doc}(j) \ne \mathrm{doc}(i)}} \!\Big(\beta_{\text{title}} \, \tilde{a}_j^{(t-1)} \, \mathbb{I}[\tau_{\mathrm{doc}(i)} \subset s_j]\Big) + \sum_{e \in \mathcal{E}(u_i)} \beta_{\text{ent}} \, \mathrm{idf}(e) \!\max_{\substack{j \in \mathcal{A}^{(t)} \cap \mathcal{N}(e) \\ \mathrm{doc}(j) \ne \mathrm{doc}(i)}} \tilde{a}_j^{(t-1)},
+\mathcal{P}_i(\tilde{a}^{(t-1)}) = \max_{\substack{j \in \mathcal{A}^{(t)} \\ \mathrm{doc}(j) \ne \mathrm{doc}(i)}} \!\left(\frac{\beta_{\text{title}}}{1 + 0.25\,\mathrm{sent}(i)} \, \tilde{a}_j^{(t-1)} \, \mathbb{I}[\tau_{\mathrm{doc}(i)} \subset s_j]\right) + \sum_{e \in \mathcal{E}(u_i)} \beta_{\text{ent}} \, \mathrm{idf}(e) \!\max_{\substack{j \in \mathcal{A}^{(t)} \cap \mathcal{N}(e) \\ \mathrm{doc}(j) \ne \mathrm{doc}(i)}} \tilde{a}_j^{(t-1)},
 \label{eq:bridge_prop_cn}
 \end{equation}
-其中 $\beta_{\text{title}} = 1.25$，$\beta_{\text{ent}} = 0.35$。依次执行第一步传播 $b^{(1)} = \mathcal{P}(\tilde{a}^{(0)})$ 与第二步阻尼传播 $b^{(2)} = \mathcal{P}(\frac{1}{2}\tilde{a}^{(0)} + \frac{1}{2}\hat{b}^{(1)})$，得到归一化多跳桥接增益：
+其中 $(\beta_{\text{title}}, \beta_{\text{ent}}) = (1.25, 0.38)$，段内位置衰减因子优先激活目标桥接文档的首句核心定义（$\mathrm{sent}(i)=0$）。依次执行第一步传播 $b^{(1)} = \mathcal{P}(\tilde{a}^{(0)})$ 与第二步阻尼传播 $b^{(2)} = \mathcal{P}(\frac{1}{2}\tilde{a}^{(0)} + \frac{1}{2}\hat{b}^{(1)})$，得到归一化多跳桥接增益：
 \begin{equation}
-b(q, u_i) = \frac{b_i^{(1)} + \delta_{\text{step2}} \, b_i^{(2)}}{\max\!\big(1.05,\; \max_{1 \le m \le M}\!\big(b_m^{(1)} + \delta_{\text{step2}} \, b_m^{(2)}\big)\big)}, \qquad \delta_{\text{step2}} = 0.45,
+b(q, u_i) = \frac{b_i^{(1)} + \delta_{\text{step2}} \, b_i^{(2)}}{\max\!\big(1.05,\; \max_{1 \le m \le M}\!\big(b_m^{(1)} + \delta_{\text{step2}} \, b_m^{(2)}\big)\big)}, \qquad \delta_{\text{step2}} = 0.50.
 \label{eq:bridge_final_cn}
 \end{equation}
-其中分母下界 $1.05$ 可有效防止单跳查询中偶然单字词共现的微弱信号被归一化放大至单位满分。
+为在不牺牲多跳召回的前提下严格控制交叉编码推理开销，CEBP 在分位数校准后的轻量双塔与词法先验上先行执行一次耗时仅 $0.53$~ms 的**一阶段配额保护桥接短名单预筛**（$K_{\text{short}} = 36$），专门预留 $\lfloor K_{\text{short}}/4 \rfloor = 9$ 个席位保护跨文档高桥接显著度候选句，确保非字面匹配的二至四跳证据顺利进入单批次交叉编码评估。
 
-\subsection{模块二：经验分位数校准的三信号证据评分（QCTS）}
-QCTS 融合三种互补相关性信号：（1）基于 \texttt{BAAI/bge-reranker-base} 的交叉编码深度语义蕴含概率 $s_{\text{cross}}(q, u_i^{\text{score}})$；（2）基于 \texttt{BAAI/bge-small-en-v1.5} 的稠密双编码余弦相似度 $s_{\text{dense}}(q, u_i^{\text{score}})$；（3）融合稀有查询实体精确覆盖率的归一化 BM25 稀疏得分 $s_{\text{lex}}(q, u_i^{\text{prompt}})$。针对各信号分布形态差异显著的问题 \cite{meng2025qpp,alrababah2026scorebudget}，定义尺度不变经验分位数与四分位距（IQR）对数几率混合校准算子 $\tilde{\phi}_m : \mathbb{R}^M \to (0, 1)^M$：
+\subsection{模块二：经验分位数校准与自包含 Noisy-OR 先验三信号评分（QCTS）}
+QCTS 融合三种互补相关性信号：（1）在 $K_{\text{short}}=36$ 短名单上单批执行的 \texttt{BAAI/bge-reranker-base} 交叉编码蕴含概率 $s_{\text{cross}}(q, u_i^{\text{score}})$；（2）单次合并批编码的 \texttt{BAAI/bge-small-en-v1.5} 稠密余弦相似度 $s_{\text{dense}}(q, u_i^{\text{score}})$；（3）融合稀有查询实体精确覆盖率的归一化 BM25 稀疏得分 $s_{\text{lex}}(q, u_i)$。针对各信号分布形态失配问题 \cite{meng2025qpp,alrababah2026scorebudget}，定义尺度不变经验分位数与四分位距（IQR）对数几率混合校准算子 $\tilde{\phi}_m : \mathbb{R}^M \to (0, 1)^M$：
 \begin{equation}
 \tilde{\phi}_m(u_i) = \alpha_q \cdot \frac{\mathrm{rank}(s_{m,i}) - 0.5}{M} + (1 - \alpha_q) \cdot \sigma\!\left(\gamma_z \frac{s_{m,i} - \mathrm{med}(\mathbf{s}_m)}{\max\!\big(\mathrm{IQR}(\mathbf{s}_m)/1.349,\; 0.30\,\mathrm{std}(\mathbf{s}_m),\; \epsilon\big)}\right),
 \label{eq:calibration_cn}
 \end{equation}
-其中 $\alpha_q = 0.42$，$\gamma_z = 1.15$。鉴于交叉编码器已直接输出 $(0, 1)$ 区间的神经蕴含概率，对无上界右偏的稀疏 BM25 得分 $\mathbf{s}_{\text{lex}}$ 与稠密余弦相似度 $\mathbf{s}_{\text{dense}}$ 施加校准算子 $\tilde{\phi}_m$ 可将其严格对齐至同一 $(0, 1)$ 概率单纯形。同时，为兼顾全局段落语境与单句细粒度精度 \cite{yang2026hisemrag}，我们将句级蕴含概率与段落级蕴含先验线性融合为层次语义概率 $\tilde{p}_{\text{hier}}(u_i) = (1 - \lambda_{\text{doc}})s_{\text{cross}}(q, u_i^{\text{score}}) + \lambda_{\text{doc}}s_{\text{doc}}(q, d_{\mathrm{doc}(i)})$（$\lambda_{\text{doc}} = 0.22$），并对高置信锚点句（$s_{\text{cross}} \ge 0.60$）的紧邻后继句赋予局部延续激励。基础相关性 $r_0(q, u_i)$ 与熵门控桥接相关性 $r(q, u_i)$ 表示为：
+其中 $\alpha_q = 0.42$，$\gamma_z = 1.15$。为免除额外的全文段落交叉编码前向开销并保留篇章级语义语境 \cite{yang2026hisemrag}，本文直接利用各段落内部最高两句蕴含概率 $p_{d,(1)} \ge p_{d,(2)}$ 构造自包含阻尼 Noisy-OR 文档先验：
 \begin{equation}
-r_0(q, u_i) = \omega_1 \tilde{p}_{\text{hier}}(u_i) + \omega_2 \tilde{\phi}_{\text{dense}}(u_i) + \omega_3 \tilde{\phi}_{\text{lex}}(u_i), \qquad \sum_{l=1}^3 \omega_l = 1,
+\hat{s}_{\text{doc}}(q, d) = 1 - \big(1 - p_{d,(1)}\big)\big(1 - 0.35\, p_{d,(2)}\big),
+\label{eq:noisy_or_cn}
+\end{equation}
+进而融合得到层次语义概率 $\tilde{p}_{\text{hier}}(u_i) = (1 - \lambda_{\text{doc}})s_{\text{cross}}(q, u_i^{\text{score}}) + \lambda_{\text{doc}}\hat{s}_{\text{doc}}(q, \mathrm{doc}(i))$（$\lambda_{\text{doc}} = 0.22$）。同时，为防止既无篇章交叉蕴含又无实体桥接支撑的纯字面重叠干扰段落借分位数映射挤占预算，引入**蕴含—桥接双通道门控因子** $g_{\text{ground}}(u_i) = \mathrm{clip}\!\big(\max(\hat{s}_{\text{doc}}(q, \mathrm{doc}(i))/0.18,\; b(q, u_i)/0.14),\; 0.20,\; 1.0\big)$，并对高置信蕴含或桥接锚点的紧邻句及篇章首句赋予局部连贯性激励 $\Delta_{\text{adj}}(u_i)$：
+\begin{equation}
+r_0(q, u_i) = \omega_1 \tilde{p}_{\text{hier}}(u_i) + g_{\text{ground}}(u_i)\big(\omega_2 \tilde{\phi}_{\text{dense}}(u_i) + \omega_3 \tilde{\phi}_{\text{lex}}(u_i)\big) + \Delta_{\text{adj}}(u_i), \qquad \sum_{l=1}^3 \omega_l = 1,
 \label{eq:base_rel_cn}
 \end{equation}
 \begin{equation}
-r(q, u_i) = r_0(q, u_i) + \big(\eta_{\text{bridge}} \, \gamma_{\text{gate}}(q)\big) \cdot b(q, u_i) \cdot g_{\text{plaus}}(u_i),
+r(q, u_i) = r_0(q, u_i) + \big(\eta_{\text{bridge}} \, \tilde{\gamma}_{\text{gate}}(q)\big) \cdot b(q, u_i) \cdot g_{\text{plaus}}(u_i),
 \label{eq:final_rel_cn}
 \end{equation}
-其中熵与多文档分散度耦合门控 $\gamma_{\text{gate}}(q) \in [0.35, 1.0]$ 与语义合理性门控 $g_{\text{plaus}}(u_i) = 0.40 + 0.60\,\tilde{\phi}_{\text{sem}}(u_i)$ 共同抑制伪桥接干扰。
+其中门控因子 $\tilde{\gamma}_{\text{gate}}(q)$ 在高置信单跳尖峰查询下自动衰减跨文档桥接权重，防止单跳事实问答混入外部实体噪声。
 
-\subsection{模块三：词元成本归一化子模设施选址集合选择（SFLS）}
-为避免同一篇文档内不同事实因共享标题前缀被误判为重复，SFLS 仅在无标题裸句向量 $\mathbf{e}_i$ 上计算余弦相似度，并在词集 Jaccard 重叠率 $J(s_i, s_j) > 0.45$ 时融合字面重叠度构建有效相似度 $\mathrm{sim}_{\text{eff}}(u_i, u_j)$：
+\subsection{模块三：CELF 加速凹簇饱和与簇首分摊成本的子模设施选址选择（SFLS）}
+为避免同一文档内不同事实因共享标题前缀被误判为重复，SFLS 仅在无标题裸句向量 $\mathbf{e}_i$ 上计算余弦相似度，并在词集 Jaccard 重叠率 $J(s_i, s_j) > 0.45$ 时融合字面重叠度：
 \begin{equation}
 \mathrm{sim}_{\text{eff}}(u_i, u_j) =
 \begin{cases}
@@ -70,53 +75,55 @@ r(q, u_i) = r_0(q, u_i) + \big(\eta_{\text{bridge}} \, \gamma_{\text{gate}}(q)\b
 \end{cases}
 \label{eq:eff_sim_cn}
 \end{equation}
-受集合级证据选择思想启发 \cite{lee2025setr,shi2026dro}，我们将预算 $B(q)$ 下的证据筛选构建为正则化子模集合最大化问题：
+针对同文档多句重复挂载标题浪费 $15\%$--$20\%$ 词元预算的问题，定义簇首去重精确渲染词元总成本 $C_{\text{tok}}(S)$ 与边际词元成本 $c(u \mid S)$（设 $\mathcal{D}(S) = \{\mathrm{doc}(u) : u \in S\}$）：
+\begin{equation}
+C_{\text{tok}}(S) = \sum_{u \in S} c_{\text{body}}(u) + \sum_{d \in \mathcal{D}(S)} c_{\text{hdr}}(d), \qquad c(u \mid S) = c_{\text{body}}(u) + \mathbb{I}[\mathrm{doc}(u) \notin \mathcal{D}(S)]\, c_{\text{hdr}}(\mathrm{doc}(u)).
+\label{eq:amortized_cost_cn}
+\end{equation}
+此外，为抑制单篇一跳长文档凭借共享标题吞噬过多句槽并严格保持集合函数排列不变性，对每篇文档累计相关性质量 $R_{q,d}(S) = \sum_{u_i \in S \cap \mathcal{U}_d} r(q, u_i)$ 施加 $C^1$ 光滑严格递增全局凹函数 $\phi_{\text{doc}}(x) = x$（当 $0 \le x \le \mu_d$）与 $\phi_{\text{doc}}(x) = \mu_d + ((1 + x - \mu_d)^{\beta_d} - 1)/\beta_d$（当 $x > \mu_d$，$\mu_d = 1.50, \beta_d = 0.55$）。在预算 $B(q)$ 下构建正则化子模集合最大化问题 \cite{lee2025setr,shi2026dro}：
 \begin{equation}
 \begin{aligned}
-\max_{S \subseteq \mathcal{U}} \; F_q(S) &= \sum_{u_i \in S} r(q, u_i) + \gamma_{\text{cov}} \sum_{u_k \in \mathcal{U}_{\text{cov}}} w_k \max_{u_j \in S} \langle \mathbf{e}_k, \mathbf{e}_j \rangle_+ - \lambda_{\text{red}} \, \Omega_{\text{red}}(S), \\
-\text{s.t.}\;\; &\sum_{u_i \in S} c(u_i) \le B(q),
+\max_{S \subseteq \mathcal{U}} \; F_q(S) &= \sum_{d=1}^K \phi_{\text{doc}}\!\big(R_{q,d}(S)\big) + \gamma_{\text{cov}} \sum_{u_k \in \mathcal{U}_{\text{cov}}} w_k \max_{u_j \in S} \langle \mathbf{e}_k, \mathbf{e}_j \rangle_+ - \lambda_{\text{red}} \sum_{\{u_i, u_j\} \subseteq S} \psi_{\text{ex}}(u_i, u_j)^2, \\
+\text{s.t.}\;\; & C_{\text{tok}}(S) \le B(q),
 \end{aligned}
 \label{eq:submod_obj_cn}
 \end{equation}
-其中冗余项采用单位尺度归一化的软阈值平方惩罚（$\tau_{\text{sim}} = 0.62$）：
+其中 $\psi_{\text{ex}}(u_i, u_j) = \max(0,\, \mathrm{sim}_{\text{eff}}(u_i, u_j) - \tau_{\text{sim}}) / (1 - \tau_{\text{sim}})$（$\tau_{\text{sim}} = 0.62$）。每步迭代严格计算精确边际差分 $\Delta F_q(u \mid S_{t-1}) = F_q(S_{t-1} \cup \{u\}) - F_q(S_{t-1})$，并通过 CELF（Cost-Effective Lazy Forward）优先队列惰性选取最优单元：
 \begin{equation}
-\Omega_{\text{red}}(S) = \sum_{\{u_i, u_j\} \subseteq S} \left(\frac{\max\!\big(0,\, \mathrm{sim}_{\text{eff}}(u_i, u_j) - \tau_{\text{sim}}\big)}{1 - \tau_{\text{sim}}}\right)^2.
-\label{eq:red_pen_cn}
-\end{equation}
-每步迭代依据词元成本缩放准则选取最优候选单元：
-\begin{equation}
-u_t^* = \arg\max_{\substack{u \in \mathcal{U} \setminus S_{t-1} \\ c(S_{t-1}) + c(u) \le B(q)}} \frac{\Delta F_q(u \mid S_{t-1})}{\big(c(u) + c_0\big)^\kappa},
+u_t^* = \arg\max_{\substack{u \in \mathcal{U} \setminus S_{t-1} \\ C_{\text{tok}}(S_{t-1}) + c(u \mid S_{t-1}) \le B(q)}} \frac{\Delta F_q(u \mid S_{t-1})}{\big(c(u \mid S_{t-1}) + c_0\big)^\kappa},
 \label{eq:cost_greedy_cn}
 \end{equation}
-其中 $c_0 = 16$，$\kappa = 0.30$；当 $|S_t| \ge 2$ 且边际增益低于首步增益的 $\beta_{\text{stop}} = 0.14$ 倍时自动提前终止。
+其中 $c_0 = 16$，$\kappa = 0.30$；当 $|S_t| \ge 3$ 且边际增益低于首步增益的 $\beta_{\text{stop}} = 0.18$ 倍时提前终止。
 
-\begin{Proposition}[边际收益递减性质与理想背包贪心近似保证]
-对于任意非负权重 $r(q, u_i) \ge 0$、$w_k \ge 0$、$\gamma_{\mathrm{cov}} \ge 0$ 与 $\lambda_{\mathrm{red}} \ge 0$，式~\eqref{eq:submod_obj_cn} 定义的集合目标函数 $F_q(S)$ 在整个幂集 $2^{\mathcal{U}}$ 上满足子模性（即对任意 $A \subseteq B \subseteq \mathcal{U}$ 及 $u \notin B$，恒有 $\Delta F_q(u \mid A) \ge \Delta F_q(u \mid B)$）。进一步地，在无克隆可行子集区域 $\mathrm{sim}_{\mathrm{eff}}(u_i, u_j) \le \tau_{\mathrm{sim}}$（或 $\lambda_{\mathrm{red}} = 0$）上，$F_q(S)$ 满足规范化条件 $F_q(\emptyset)=0$ 与单调非减性：在精确基数约束或未平滑线性背包成本（$c_0 = 0, \kappa = 1$）且不提前终止的条件下，等成本贪心算法享有紧致的 $(1 - 1/e) \approx 0.632$ 近似比保证 \cite{nemhauser1978submodular}，而结合单元素枚举的成本归一化背包贪心选择享有常数因子近似下界 \cite{khuller1999budgeted}（在三元素部分枚举下可达 $(1 - 1/e)$ \cite{sviridenko2004knapsack}）。
+\begin{Proposition}[全局子模性、精确可采纳上包络界与背包近似保证]
+对于任意非负权重 $r(q, u_i) \ge 0$、$w_k \ge 0$、$\gamma_{\mathrm{cov}} \ge 0$、$\lambda_{\mathrm{red}} \ge 0$ 与 $\beta_d \in (0, 1]$：
+（1）式~\eqref{eq:submod_obj_cn} 定义的集合目标函数 $F_q(S)$ 与元素选取次序无关且在整个幂集 $2^{\mathcal{U}}$ 上严格满足子模性，对任意已选集合 $S$ 与不相交候选子集 $T \subseteq \mathcal{U} \setminus S$，恒满足精确上包络不等式 $F_q(S \cup T) \le F_q(S) + \sum_{v \in T} \max(0, \Delta F_q(v \mid S))$；
+（2）在无克隆可行子集区域 $\mathrm{sim}_{\mathrm{eff}}(u_i, u_j) \le \tau_{\mathrm{sim}}$（或 $\lambda_{\mathrm{red}} = 0$）与可加线性成本下，$F_q(S)$ 为规范化单调子模函数，等成本贪心享有紧致 $(1 - 1/e) \approx 0.632$ 近似保证 \cite{nemhauser1978submodular}，结合部分枚举的成本归一化背包贪心享有常数因子至 $(1 - 1/e)$ 近似保证 \cite{khuller1999budgeted,sviridenko2004knapsack}。
 \end{Proposition}
 
 \begin{proof}
-首项线性模函数 $\sum_{u_i \in S} r(q, u_i)$ 显然单调且子模。对任意目标节点 $u_k \in \mathcal{U}_{\text{cov}}$，设 $\psi_{k,j} = \langle \mathbf{e}_k, \mathbf{e}_j \rangle_+ \ge 0$，设施选址分量 $g_k(S) = \max_{u_j \in S} \psi_{k,j}$ 对任意 $A \subseteq B$ 与 $u \notin B$ 满足边际增量 $\langle \psi_{k,u} - g_k(A) \rangle_+ \ge \langle \psi_{k,u} - g_k(B) \rangle_+$（因 $g_k(A) \le g_k(B)$），故设施选址覆盖项单调非减且满足子模性。对于冗余惩罚项，令 $h_{ij} = \lambda_{\text{red}} \langle \mathrm{sim}_{\text{eff}}(u_i, u_j) - \tau_{\text{sim}} \rangle_+^2 / (1-\tau_{\text{sim}})^2 \ge 0$，当 $A \subseteq B$ 时有 $\Delta \Omega_{\text{red}}(u \mid A) = \sum_{j \in A} h_{uj} \le \sum_{j \in B} h_{uj} = \Delta \Omega_{\text{red}}(u \mid B)$，即 $\Omega_{\text{red}}(S)$ 为超模函数，其负项 $-\lambda_{\text{red}}\Omega_{\text{red}}(S)$ 保持子模性，因此 $F_q(S)$ 全局满足子模边际递减律。当可行解集内无超阈值克隆句对时 $\Omega_{\text{red}}(S)=0$，目标退化为背包约束下的规范化单调子模最大化问题，由经典贪心子模近似不等式 \cite{nemhauser1978submodular,khuller1999budgeted,sviridenko2004knapsack} 直接推得上述近似界。
+因 $\phi'_{\text{doc}}(\mu_d^-) = \phi'_{\text{doc}}(\mu_d^+) = 1$ 且当 $x > \mu_d$ 时 $\phi''_{\text{doc}}(x) = (\beta_d - 1)(1 + x - \mu_d)^{\beta_d - 2} \le 0$，$\phi_{\text{doc}}$ 为 $\mathbb{R}_+$ 上的非负单调不减凹函数；将其复合于互不相交文档划分 $\{\mathcal{U}_d\}$ 上的非负模函数 $R_{q,d}(S)$ 仍严格保持单调子模性。最大覆盖项 $g_k(S) = \max_{u_j \in S} \langle \mathbf{e}_k, \mathbf{e}_j \rangle_+$ 同样单调且子模；对二元惩罚权重 $h_{ij} = \lambda_{\text{red}}\psi_{\text{ex}}(u_i, u_j)^2 \ge 0$，当 $A \subseteq B$ 时 $\Delta \Omega_{\text{red}}(u \mid A) = \sum_{j \in A} h_{uj} \le \sum_{j \in B} h_{uj} = \Delta \Omega_{\text{red}}(u \mid B)$，故 $-\lambda_{\text{red}}\Omega_{\text{red}}(S)$ 保持子模性，$F_q(S)$ 在 $2^{\mathcal{U}}$ 上处处子模。将 $T = \{v_1, \dots, v_r\}$ 展开裂项并代入边际收益递减律，即得 $F_q(S \cup T) - F_q(S) \le \sum_{v \in T} \max(0, \Delta F_q(v \mid S))$，为第~\ref{subsec:grounding_opt_cn} 节的精确分支定界（Branch-and-Bound）全局最优认证提供了严格可采纳的 Dantzig 分数背包上界。当 $\Omega_{\text{red}}(S)=0$ 时退化为经典单调子模背包近似结论 \cite{nemhauser1978submodular,khuller1999budgeted,sviridenko2004knapsack}。
 \end{proof}
 
-\subsection{模块四：归一化香农熵动态预算与篇章保序 U 型调度（EBUS）}
-在候选前 $M' = \min(M, 24)$ 个未平坦化的原始交叉编码蕴含概率 $s_{\text{cross},(i)}$ 上构造温度缩放（$\tau_p = 0.16$）Gibbs 概率分布 $p_i$，计算归一化检索香农熵 \cite{luo2025attncomp,alrababah2026scorebudget}：
+\subsection{模块四：归一化香农熵动态预算与簇首去重保序 U 型调度（EBUS）}
+在短名单前 $M' = \min(M, 24)$ 个交叉编码蕴含概率上构造温度缩放（$\tau_p = 0.16$）Gibbs 分布 $p_i$，计算归一化检索香农熵 \cite{luo2025attncomp,alrababah2026scorebudget}：
 \begin{equation}
 H_{\text{norm}}(q) = -\frac{1}{\ln M'} \sum_{i=1}^{M'} p_i \ln p_i \in [0, 1].
 \label{eq:entropy_cn}
 \end{equation}
-联合查询关系词与跨文档分散度结构指标 $\xi(q) \in [0, 1]$，动态词元预算定义为：
+联合结构化多跳需求指标 $\xi(q) \in [0, 1]$，动态词元预算定义为：
 \begin{equation}
 B(q) = \mathrm{clip}\!\Big(\mathrm{round}\big(B_{\min} + (B_{\max} - B_{\min})[\rho H_{\text{norm}}(q) + (1 - \rho)\xi(q)]\big),\; B_{\min},\; B_{\max}\Big),
 \label{eq:budget_cn}
 \end{equation}
-其中 $\rho = 0.55$，$B_{\min} = 210$，$B_{\max} = 530$。最后，将已选单元按所属文档聚为簇 $\{C_d\}_{d=1}^L$，在\textbf{每个文档簇内部严格保持原句先后顺序}（$j_1 < j_2$），再将各文档簇按簇内最高相关性交替排布于提示词首部（Primacy）与尾部（Recency）注意力波峰区域 \cite{byerly2026positional,sun2026highlight}：
+其中 $\rho = 0.55$，$B_{\min} = 220$，$B_{\max} = 540$。最后，将已选单元按所属文档聚为簇 $\{C_d\}_{d=1}^L$，在**每个文档簇内部严格保持原句先后顺序**（$j_1 < j_2$）并共享单一文档标题头 $[\tau_d]\; s_{d,j_1}\; s_{d,j_2}\dots$（若该簇未包含篇章首句 $j_1 > 0$ 且首句触发代词指代标记 $\mathcal{I}_{\text{anaph}}(s_{d,j_1})=1$，则一次性内联补全主谓定义提要 $(g_{\text{lead}}(s_{d,0}))$），再按簇峰值相关性交替排布于提示词首尾双峰注意力区 \cite{byerly2026positional,sun2026highlight}：
 \begin{equation}
 \pi_{\text{U}}^*(S^*) = \big[C_{(1)},\; C_{(3)},\; C_{(5)},\; \dots,\; C_{(6)},\; C_{(4)},\; C_{(2)}\big].
 \label{eq:usched_cn}
 \end{equation}
 
-\subsection{四大重组基准数据集、对比基线与端侧实验环境}
-本文基于固定随机种子 $20261202$ 下载并重组了四个权威公开问答数据集（表~\ref{tab:datasets_cn}），并通过 SHA-256 指纹清单严格确认验证集（$400$ 题）与测试集（$1{,}600$ 题）零重叠：包括双跳推理基准 \textbf{HotpotQA} \cite{yang2018hotpotqa}、结构化多跳基准 \textbf{2WikiMultiHopQA} \cite{ho2020twowiki}、抗捷径连通 2--4 跳基准 \textbf{MuSiQue-Ans} \cite{trivedi2022musique}（标准评测 12 段候选池，并构建 200 题全 20 段噪声压力测试集）以及单跳事实百科阅读理解基准 \textbf{TriviaQA-RC} \cite{joshi2017triviaqa}。
+\subsection{四大重组基准、十种对比基线与端侧实验环境}
+本文基于固定随机种子 $20261202$ 重组四个公开问答基准（表~\ref{tab:datasets_cn}，SHA-256 验证开发集 $400$ 题与测试集 $1{,}600$ 题零交集）：\textbf{HotpotQA} \cite{yang2018hotpotqa}、\textbf{2WikiMultiHopQA} \cite{ho2020twowiki}、\textbf{MuSiQue-Ans} \cite{trivedi2022musique}（含 $200$ 题 $20$ 段高噪压力测试集）与 \textbf{TriviaQA-RC} \cite{joshi2017triviaqa}。
 
 \begin{table}[H]
 \caption{四大公开问答重组评测基准数据集统计特征（随机种子 \texttt{20261202}，验证集与测试集零交集）。\label{tab:datasets_cn}}
@@ -137,7 +144,7 @@ TriviaQA-RC & 高噪声单跳百科事实问答 & 100 / 400 & 10 & 63.6 & 1,939.
 \end{adjustwidth}
 \end{table}
 
-对比方法涵盖八种代表性基线：\textbf{B1} 无检索闭卷直答（No-RAG）；\textbf{B2} 未压缩全量 Top-$K$ 拼接；\textbf{B3} BM25 稀疏段落重排 Top-4；\textbf{B4} 稠密双编码器（\texttt{bge-small-en-v1.5}）段落 Top-4；\textbf{B5} 神经交叉编码器（\texttt{bge-reranker-base}）段落 Top-4；\textbf{B6} 无锚定静态比例句抽取；\textbf{B7} 词元级提示压缩 \texttt{LLMLingua-2} \cite{pan2024llmlingua2}（目标保留率 $0.33$）；\textbf{B8} 经典最大边际相关性句选择（MMR \cite{carbonell1998mmr}，$\lambda_{\text{MMR}} = 0.65$，固定 $340$ 词元预算）。所有实验均在单台配备 Apple M6 芯片与 $32$~GB 统一内存的 MacBook Pro 上本地运行（温度系数设为 $0.0$ 确定性贪心解码，测试集最大生成长度设为 $14$ 词元、开发集校准设为 $20$ 词元），编码器与子模优化耗时在线直接采集，大规模批量 MLX 评测中的单题 \texttt{batch\_size = 1} 生成延迟通过三次同步中位数非负最小二乘（NNLS）硬件标定曲线精确核算（与非批量单题实测误差 $<1\%$），并在 \texttt{Qwen2.5-1.5B/3B/7B-Instruct-4bit} 与 \texttt{Llama-3.2-3B-Instruct-4bit} 四款端侧模型上验证泛化性。
+对比方法涵盖**十种基线**（\textbf{B1}--\textbf{B10}）：\textbf{B1} 无检索闭卷直答；\textbf{B2} 未压缩全量 Top-$K$ 拼接；\textbf{B3} BM25 段落重排 Top-4；\textbf{B4} 稠密双编码器（\texttt{bge-small-en-v1.5}）段落 Top-4；\textbf{B5} 交叉编码器（\texttt{bge-reranker-base}）段落 Top-4；\textbf{B6} 无锚定静态比例句抽取；\textbf{B7} 词元级提示压缩 \texttt{LLMLingua-2} \cite{pan2024llmlingua2}（保留率 $0.33$）；\textbf{B8} 经典 MMR \cite{carbonell1998mmr}（固定 $340$ 词元）；以及新增的两种 2025--2026 代表性方法：\textbf{B9} 滑动三句窗口上下文剪枝（代表 FIT-RAG / Provence 窗口抽取路线 \cite{mao2025fitrag,chirkova2025provence}，置信度阈值 $\tau = 0.25$，上限 $380$ 词元）与 \textbf{B10} 查询局部实体图拓扑选择（代表 MiniRAG 轻量二分图路线 \cite{fan2026minirag}，固定 $360$ 词元，不含分位数校准与子模去重）。实验在配备 Apple M6 芯片与 $32$~GB 统一内存的 MacBook Pro 上本地执行（确定性贪心解码 $\text{temperature}=0.0$），除精确匹配 EM、词元 F1 与 SubEM（$10{,}000$ 次配对自助法检验）外，同步评测**多跳全支撑段落覆盖率**、**有效证据词元信噪比（SNR）**与**精确分支定界组合最优性间隙** \cite{gudeta2026faithfulness}。
 
 \subsection{生成式人工智能辅助工具使用声明}
 遵循期刊学术透明与科研诚信规范，在本论文撰写与准备过程中，作者仅使用大语言模型写作辅助工具（Google Gemini 与 OpenAI ChatGPT）进行了语言润色、语法校对与行文表达优化。本论文中未采用任何生成式人工智能工具生成实验数据、科学配图、系统架构框图或评测指标结果；文中全部图表均基于真实实验日志通过原生 LaTeX TikZ 与 Python \texttt{matplotlib} 脚本确定性绘制。

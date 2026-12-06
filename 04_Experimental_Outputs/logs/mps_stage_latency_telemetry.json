@@ -1,8 +1,13 @@
 {
   "test": {
-    "decomp_bm25_ms": 1.9859707748764777,
-    "dense_encode_ms": 79.93561250000312,
-    "cross_rerank_ms": 149.89115409998703,
-    "llmlingua2_ms": 99.56696362496587
+    "shortlist_k": 36,
+    "decomp_bm25_ms": 1.1871664992213482,
+    "stage1_bridge_ms": 0.5344999990484212,
+    "dense_encode_ms": 21.328416998585453,
+    "dense_chunk_ms": 16.81879199895775,
+    "cross_rerank_ms": 57.38995849969797,
+    "cross_all_units_ms": 63.778771000215784,
+    "cross_chunk_ms": 42.53185400193615,
+    "llmlingua2_ms": 31.872604000454885
   }
 }

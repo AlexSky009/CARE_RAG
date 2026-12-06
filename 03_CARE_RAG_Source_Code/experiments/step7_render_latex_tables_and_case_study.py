@@ -4,7 +4,7 @@ Step 7: Zero-Transcription-Error LaTeX Table & Authentic TikZ Case-Study Generat
 
 Reads raw JSON/JSONL outputs from `04_Experimental_Outputs/` and programmatically
 emits:
-  - English & Chinese MDPI `booktabs` tables (`tables_en/*.tex`, `tables_cn/*.tex`)
+  - English & Chinese MDPI `booktabs` tables (`tables_en/table1..table6.tex`, `tables_cn/table1..table6.tex`)
   - Authentic TikZ qualitative case-study diagram (`figures/fig6_case_study.tex` & `_cn.tex`)
     grounded in an actual held-out multi-hop query from `Test-1600`.
 """
@@ -14,12 +14,11 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TABLE_DIR = PROJECT_ROOT / "04_Experimental_Outputs" / "summary_tables"
 PRED_DIR = PROJECT_ROOT / "04_Experimental_Outputs" / "raw_predictions"
-SHARD_DIR = PROJECT_ROOT / "04_Experimental_Outputs" / "feature_shards"
 MS_DIR = PROJECT_ROOT / "05_Manuscript_MDPI_Applied_Sciences"
 
 
@@ -50,6 +49,8 @@ def render_table1(t1: Dict, lang: str = "en") -> str:
         ("B6_FixedSent", r"B6: Unanchored Sent.\ Top-$k$"),
         ("B7_LLMLingua2", "B7: LLMLingua-2 Token Comp."),
         ("B8_ClassicMMR", "B8: Classic MMR Selection"),
+        ("B9_WindowPruner", "B9: Window Contextual Pruner"),
+        ("B10_EntityGraphTopK", r"B10: Entity-Graph Top-$k$"),
         ("CARE_RAG", r"\textbf{CARE-RAG (Ours)}"),
     ]
     labels_cn = [
@@ -61,6 +62,8 @@ def render_table1(t1: Dict, lang: str = "en") -> str:
         ("B6_FixedSent", "B6：无锚定静态比例句抽取"),
         ("B7_LLMLingua2", "B7：LLMLingua-2 词元压缩"),
         ("B8_ClassicMMR", "B8：经典 MMR 句级去重选择"),
+        ("B9_WindowPruner", "B9：滑动窗口上下文剪枝 (2025)"),
+        ("B10_EntityGraphTopK", "B10：局部实体图拓扑选择 (2026)"),
         ("CARE_RAG", r"\textbf{CARE-RAG（本文完整方法）}"),
     ]
     rows_meta = labels_en if lang == "en" else labels_cn
@@ -97,6 +100,8 @@ def render_table1(t1: Dict, lang: str = "en") -> str:
             p_val = m["bootstrap_vs_care_f1"]["p_two_sided"]
             if p_val < 0.01:
                 mac_str += r"\textsuperscript{$\dagger$}"
+            elif p_val < 0.05:
+                mac_str += r"\textsuperscript{$\ast$}"
 
         lines.append(
             f"{disp} & {hp_str} & {wk_str} & {mu_str} & {tr_str} & {mac_str} & {tok_str} & {lat_str} \\\\"
@@ -113,9 +118,9 @@ def render_table1(t1: Dict, lang: str = "en") -> str:
         else r"\textbf{对比方法} & \textbf{HotpotQA} & \textbf{2Wiki} & \textbf{MuSiQue} & \textbf{TriviaQA} & \textbf{宏平均 EM / F1} & \textbf{上下文词元} & \textbf{总延迟 (ms)}"
     )
     foot = (
-        r"\textsuperscript{$\dagger$} Statistically significant improvement of CARE-RAG over the baseline ($p < 0.01$, $10{,}000$-resample paired bootstrap test). Latency speedup is relative to B2 Full Top-$K$ RAG."
+        r"\textsuperscript{$\dagger$} Statistically significant improvement of CARE-RAG over the baseline at $p < 0.01$ (\textsuperscript{$\ast$} $p < 0.05$, $10{,}000$-resample paired bootstrap test). Latency speedup is relative to B2 Full Top-$K$ RAG."
         if lang == "en"
-        else r"\textsuperscript{$\dagger$} 表示 CARE-RAG 相对该基线取得统计学极显著提升（$p < 0.01$，$10{,}000$ 次配对自助法检验）；括号内加速比以 B2 全量拼接为基准。"
+        else r"\textsuperscript{$\dagger$} 表示 CARE-RAG 相对该基线取得统计学极显著提升（$p < 0.01$；\textsuperscript{$\ast$} $p < 0.05$，$10{,}000$ 次配对自助法检验）；括号内加速比以 B2 全量拼接为基准。"
     )
 
     body = "\n".join(lines)
@@ -156,13 +161,13 @@ def render_table2(t1: Dict, t2: Dict, lang: str = "en") -> str:
         ),
         (
             "A4_wo_SubmodularPenalty",
-            r"w/o Submodular Coverage \& Penalty",
-            r"去除子模覆盖与软阈值冗余惩罚",
+            r"w/o Submodular Coverage, Penalty \& Amortized Cost",
+            r"去除子模覆盖、冗余惩罚与簇首分摊成本",
         ),
         (
             "A5_wo_EntropyDynamicBudget",
-            r"w/o Shannon-Entropy Dynamic Budget (Fixed 350)",
-            r"去除香农熵动态预算（改为固定 350 词元）",
+            r"w/o Shannon-Entropy Dynamic Budget (Fixed 340)",
+            r"去除香农熵动态预算（改为固定 340 词元）",
         ),
         (
             "A6_wo_CoherentUSchedule",
@@ -236,11 +241,13 @@ def render_table3(t3: Dict, lang: str = "en") -> str:
     m_labels_en = [
         ("Full_TopK", "Full Top-$K$ RAG"),
         ("Cross_Chunk_Top4", "BGE-Rerank Chunk-4"),
+        ("Window_Pruner", "Window Pruner (B9)"),
         ("CARE_RAG", r"\textbf{CARE-RAG (Ours)}"),
     ]
     m_labels_cn = [
         ("Full_TopK", "未压缩全量拼接 Top-$K$"),
-        ("Cross_Chunk_Top4", "交叉编码段落重排 Top-4"),
+        ("Cross_Chunk_Top4", "交叉编码段落 Top-4"),
+        ("Window_Pruner", "滑动窗口剪枝 (B9)"),
         ("CARE_RAG", r"\textbf{CARE-RAG（本文方法）}"),
     ]
     m_labels = m_labels_en if lang == "en" else m_labels_cn
@@ -250,15 +257,17 @@ def render_table3(t3: Dict, lang: str = "en") -> str:
         if idx_s > 0:
             lines.append(r"\midrule")
         for idx_m, (m_key, m_disp) in enumerate(m_labels):
-            lead = f"\\multirow[m]{{3}}{{*}}{{\\textbf{{{s_disp}}}}}" if idx_m == 0 else ""
+            lead = f"\\multirow[m]{{4}}{{*}}{{\\textbf{{{s_disp}}}}}" if idx_m == 0 else ""
             r = t3[s_key][m_key]
             d = r["datasets"]
             mac = f"{r['macro_em']:.2f} / {r['macro_f1']:.2f}"
+            lat_s = f"{r['macro_latency_ms']:.0f}"
             if m_key == "CARE_RAG":
                 mac = f"\\textbf{{{mac}}}"
+                lat_s = f"\\textbf{{{lat_s}}}"
             lines.append(
                 f"{lead} & {m_disp} & {d['hotpotqa']['f1']:.1f} & {d['2wikimultihopqa']['f1']:.1f} & "
-                f"{d['musique']['f1']:.1f} & {d['triviaqa']['f1']:.1f} & {mac} & {r['macro_latency_ms']:.0f} \\\\"
+                f"{d['musique']['f1']:.1f} & {d['triviaqa']['f1']:.1f} & {mac} & {lat_s} \\\\"
             )
 
     cap = (
@@ -289,7 +298,6 @@ def render_table3(t3: Dict, lang: str = "en") -> str:
 
 
 def render_table4_and_5(t4: Dict, t5: Dict, lang: str = "en") -> tuple[str, str]:
-    # Table 4: Controlled Distractor Scaling on MuSiQue
     lines4 = []
     for k_pool in ["6", "10", "15", "20"]:
         r_full = t4[k_pool]["Full_Pool_RAG"]
@@ -327,7 +335,6 @@ def render_table4_and_5(t4: Dict, t5: Dict, lang: str = "en") -> tuple[str, str]
 \\end{{table}}
 """
 
-    # Table 5: Hardware Profiling on Apple M6
     lines5 = []
     for s_key, disp in [
         ("Qwen2.5-1.5B-Instruct-4bit", "Qwen2.5-1.5B"),
@@ -339,6 +346,7 @@ def render_table4_and_5(t4: Dict, t5: Dict, lang: str = "en") -> tuple[str, str]
         lines5.append(
             f"{disp} & {h['total_refinement_overhead_ms']:.1f} & "
             f"{h['slm_generation_care_ms']:.1f} & {h['end_to_end_full_ms']:.1f} & "
+            f"{h['end_to_end_cross4_ms']:.1f} & "
             f"\\textbf{{{h['end_to_end_care_ms']:.1f}}} ({h['speedup_vs_full']:.2f}$\\times$) & "
             f"{h['mlx_peak_memory_full_gb']:.2f} $\\to$ \\textbf{{{h['mlx_peak_memory_care_gb']:.2f}}} \\\\"
         )
@@ -349,15 +357,15 @@ def render_table4_and_5(t4: Dict, t5: Dict, lang: str = "en") -> tuple[str, str]
         else r"在 Apple M6（32~GB 统一内存）端侧实验台上的分阶段延迟拆解（ms/query）与峰值内存占用（GB）。\label{tab:hardware_cn}"
     )
     hdr5 = (
-        r"\textbf{Quantized SLM} & \textbf{CARE-RAG Overhead} & \textbf{SLM Prefill+Gen} & \textbf{Full Top-$K$ E2E} & \textbf{CARE-RAG E2E} & \textbf{Peak Memory (GB)}"
+        r"\textbf{Quantized SLM} & \textbf{Refinement} & \textbf{SLM Gen.} & \textbf{Full Top-$K$} & \textbf{Chunk-4 (B5)} & \textbf{CARE-RAG E2E} & \textbf{Peak Mem.\ (GB)}"
         if lang == "en"
-        else r"\textbf{端侧量化模型} & \textbf{精炼模块开销} & \textbf{SLM 推理耗时} & \textbf{全量拼接总延迟} & \textbf{CARE-RAG 总延迟} & \textbf{峰值内存 (GB)}"
+        else r"\textbf{端侧量化模型} & \textbf{精炼开销} & \textbf{SLM 解码} & \textbf{全量拼接} & \textbf{段落 Top-4} & \textbf{CARE-RAG 总延迟} & \textbf{峰值内存 (GB)}"
     )
     tab5_str = f"""\\begin{{table}}[H]
 \\caption{{{cap5}}}
 \\begin{{adjustwidth}}{{-\\extralength}}{{0cm}}
-\\footnotesize
-\\begin{{tabularx}}{{\\fulllength}}{{lCCCCC}}
+\\scriptsize
+\\begin{{tabularx}}{{\\fulllength}}{{lCCCCCC}}
 \\toprule
 {hdr5} \\\\
 \\midrule
@@ -368,6 +376,76 @@ def render_table4_and_5(t4: Dict, t5: Dict, lang: str = "en") -> tuple[str, str]
 \\end{{table}}
 """
     return tab4_str, tab5_str
+
+
+def render_table6_grounding(t6: Dict, lang: str = "en") -> str:
+    g = t6["mechanistic_grounding"]
+    rows_meta = (
+        [
+            ("B2_FullTopK", "B2: Full Top-$K$ Concatenation"),
+            ("B5_Cross_Chunk4", "B5: Cross-Encoder Chunk Top-4"),
+            ("B6_FixedSent", r"B6: Unanchored Sent.\ Top-$k$"),
+            ("B7_LLMLingua2", "B7: LLMLingua-2 Token Pruning"),
+            ("B8_ClassicMMR", "B8: Classic MMR Selection"),
+            ("B9_WindowPruner", "B9: Window Contextual Pruner"),
+            ("B10_EntityGraphTopK", r"B10: Entity-Graph Top-$k$"),
+            ("CARE_RAG", r"\textbf{CARE-RAG (Ours)}"),
+        ]
+        if lang == "en"
+        else [
+            ("B2_FullTopK", "B2：未压缩全量拼接 Top-$K$"),
+            ("B5_Cross_Chunk4", "B5：交叉编码段落重排 Top-4"),
+            ("B6_FixedSent", "B6：无锚定静态比例句抽取"),
+            ("B7_LLMLingua2", "B7：LLMLingua-2 词元压缩"),
+            ("B8_ClassicMMR", "B8：经典 MMR 句级去重选择"),
+            ("B9_WindowPruner", "B9：滑动窗口上下文剪枝"),
+            ("B10_EntityGraphTopK", "B10：局部实体图拓扑选择"),
+            ("CARE_RAG", r"\textbf{CARE-RAG（本文完整方法）}"),
+        ]
+    )
+
+    lines = []
+    for k, disp in rows_meta:
+        m = g[k]
+        c1 = f"{m['multihop_all_hop_recall']:.1f}\\%"
+        c2 = f"{m['macro_answer_in_context']:.1f}\\%"
+        c3 = f"{m['macro_support_word_snr']:.1f}\\%"
+        c4 = f"{m['macro_f1_per_100_tokens']:.2f}"
+        c5 = f"{m['macro_context_tokens']:.0f}"
+        if k == "CARE_RAG":
+            lines.append(r"\midrule")
+            c1 = f"\\textbf{{{c1}}}"
+            c2 = f"\\textbf{{{c2}}}"
+            c3 = f"\\textbf{{{c3}}}"
+            c4 = f"\\textbf{{{c4}}}"
+            c5 = f"\\textbf{{{c5}}}"
+        lines.append(f"{disp} & {c1} & {c2} & {c3} & {c4} & {c5} \\\\")
+
+    cap = (
+        r"Mechanistic evidence-grounding diagnostics across $N=1{,}600$ test queries, reporting Multi-Hop All-Supporting-Passage Recall, Answer-in-Context Recall, Supporting-Token Signal-to-Noise Density (SNR), and Token Efficiency (F1 per $100$ context tokens).\label{tab:grounding}"
+        if lang == "en"
+        else r"在 $N=1{,}600$ 测试集上的机制级证据支撑与信噪比诊断结果（报告多跳全支撑段落覆盖率、答案包含率、有效证据词元信噪比 SNR 及每百词元 F1 产出率）。\label{tab:grounding_cn}"
+    )
+    hdr = (
+        r"\textbf{Method} & \textbf{Multi-Hop All-Support} & \textbf{Answer Recall} & \textbf{Evidence SNR} & \textbf{F1 / 100 Tok.} & \textbf{Avg.\ Tok.}"
+        if lang == "en"
+        else r"\textbf{对比方法} & \textbf{多跳全支撑覆盖率} & \textbf{答案词元召回} & \textbf{有效证据信噪比} & \textbf{F1 / 百词元} & \textbf{平均词元}"
+    )
+    body = "\n".join(lines)
+    return f"""\\begin{{table}}[H]
+\\caption{{{cap}}}
+\\begin{{adjustwidth}}{{-\\extralength}}{{0cm}}
+\\scriptsize
+\\begin{{tabularx}}{{\\fulllength}}{{lCCCCC}}
+\\toprule
+{hdr} \\\\
+\\midrule
+{body}
+\\bottomrule
+\\end{{tabularx}}
+\\end{{adjustwidth}}
+\\end{{table}}
+"""
 
 
 def build_authentic_case_study_tikz() -> None:
@@ -398,17 +476,20 @@ def build_authentic_case_study_tikz() -> None:
                 if l.strip()
             )
         }
+        matches = []
         for qid, cr in care_rows.items():
             if (
                 cr["em"] == 100.0
                 and b2_rows[qid]["f1"] == 0.0
                 and b7_rows[qid]["f1"] == 0.0
-                and 35 <= len(cr["question"]) <= 125
+                and 35 <= len(cr["question"]) <= 135
                 and len(cr["prediction"]) <= 35
             ):
-                chosen = (ds, cr, b2_rows[qid], b7_rows[qid])
-                break
-        if chosen:
+                matches.append((cr.get("hop_count", 1), ds, cr, b2_rows[qid], b7_rows[qid]))
+        if matches:
+            matches.sort(key=lambda x: (-x[0], x[2]["context_tokens"]))
+            _, ds_sel, cr_sel, b2_sel, b7_sel = matches[0]
+            chosen = (ds_sel, cr_sel, b2_sel, b7_sel)
             break
 
     assert chosen is not None, "Could not find clean contrasting case study!"
@@ -473,6 +554,7 @@ def main():
     t3 = json.loads((TABLE_DIR / "table3_cross_slm_generalization.json").read_text(encoding="utf-8"))
     t4 = json.loads((TABLE_DIR / "table4_noise_stress_test.json").read_text(encoding="utf-8"))
     t5 = json.loads((TABLE_DIR / "table5_apple_m6_hardware_profiling.json").read_text(encoding="utf-8"))
+    t6 = json.loads((TABLE_DIR / "table6_mechanistic_grounding_and_optimality.json").read_text(encoding="utf-8"))
 
     for lang, sub in [("en", "tables_en"), ("cn", "tables_cn")]:
         out_d = MS_DIR / sub
@@ -483,9 +565,10 @@ def main():
         t4_s, t5_s = render_table4_and_5(t4, t5, lang)
         (out_d / "table4.tex").write_text(t4_s, encoding="utf-8")
         (out_d / "table5.tex").write_text(t5_s, encoding="utf-8")
+        (out_d / "table6.tex").write_text(render_table6_grounding(t6, lang), encoding="utf-8")
 
     build_authentic_case_study_tikz()
-    print("Generated all English & Chinese LaTeX tables and authentic TikZ case study!")
+    print("Generated all English & Chinese LaTeX tables (Tables 1-6) and authentic TikZ case study!")
 
 
 if __name__ == "__main__":

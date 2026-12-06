@@ -1,15 +1,17 @@
 """
-Module 1 (CEBP): Coreference-Safe Discourse Anchoring and Two-Step Bipartite
-Entity-Bridge Graph Propagation for Multi-Hop Evidence Discovery.
+Module 1 (CEBP): Coreference-Safe Discourse Anchoring, Unicode-Normalized
+Two-Step Bipartite Entity-Bridge Graph Propagation, and Stage-1 Bridge-Guided Shortlisting.
 """
 
 from __future__ import annotations
 
 import math
 import re
+import unicodedata
 from dataclasses import dataclass, field
-from typing import Dict, List, Sequence, Set, Tuple
+from typing import Dict, List, Sequence, Set
 import numpy as np
+from scipy.stats import rankdata
 
 # Common English abbreviations protected during sentence boundary segmentation
 _ABBREV_PATTERN = re.compile(
@@ -25,7 +27,7 @@ _ANAPHORA_PREFIX = re.compile(
     r"The\s+(?:film|movie|series|show|album|song|band|novel|book|play|opera|"
     r"city|town|village|county|country|island|river|mountain|university|college|"
     r"company|corporation|club|team|treaty|war|battle|award|building|species|"
-    r"genus|family|organization|institution|station|airport|bridge))\b",
+    r"genus|family|organization|institution|station|airport|bridge|race|district))\b",
     flags=re.IGNORECASE,
 )
 
@@ -36,12 +38,30 @@ _STOPWORDS_CAP = {
     "these", "those", "who", "whom", "whose", "which", "what", "where", "when",
     "why", "how", "after", "before", "during", "since", "until", "while", "under",
     "over", "between", "among", "through", "into", "onto", "upon", "also", "both",
-    "each", "other", "many", "most", "some", "such", "more", "most", "only",
+    "each", "other", "many", "most", "some", "such", "more", "only",
     "however", "therefore", "moreover", "furthermore", "meanwhile", "later",
     "early", "first", "second", "third", "one", "two", "three", "four", "five",
     "january", "february", "march", "april", "may", "june", "july", "august",
     "september", "october", "november", "december", "yes", "no",
 }
+
+_STROKE_MAP = str.maketrans(
+    {"Đ": "D", "đ": "d", "Ø": "O", "ø": "o", "Ł": "L", "ł": "l", "ß": "ss", "Æ": "AE", "æ": "ae"}
+)
+
+
+def fold_diacritics_ascii(text: str) -> str:
+    """
+    Normalizes Latin/Vietnamese/European diacritics to canonical ASCII (e.g.,
+    'Đà Nẵng' -> 'Da Nang', 'Orléans' -> 'Orleans', 'Beyoncé' -> 'Beyonce') so
+    cross-document entity and title bridges match across orthographic variants.
+    """
+    if not text:
+        return ""
+    if text.isascii():
+        return text
+    mapped = text.translate(_STROKE_MAP)
+    return unicodedata.normalize("NFKD", mapped).encode("ascii", "ignore").decode("ascii")
 
 
 @dataclass
@@ -57,7 +77,23 @@ class DiscourseUnit:
     scoring_text: str
     has_anaphora_repair: bool = False
     token_count: int = 0
+    body_token_count: int = 0
+    header_token_count: int = 0
+    is_supporting_doc: bool = False
     entities: Set[str] = field(default_factory=set)
+
+    def marginal_tokens(self, doc_already_open: bool, deduplicate_headers: bool = True) -> int:
+        """
+        Cluster-header amortized token cost:
+        If `deduplicate_headers` is True and `body_token_count > 0`, opening a new
+        document pays `header_token_count + body_token_count`, whereas adding subsequent
+        units from an already-selected document pays only `body_token_count`.
+        """
+        if deduplicate_headers and self.body_token_count > 0:
+            if doc_already_open:
+                return max(1, int(self.body_token_count))
+            return max(1, int(self.header_token_count + self.body_token_count))
+        return max(1, int(self.token_count))
 
 
 def split_into_sentences(paragraph: str, max_words_per_unit: int = 75) -> List[str]:
@@ -69,7 +105,6 @@ def split_into_sentences(paragraph: str, max_words_per_unit: int = 75) -> List[s
     if not text:
         return []
 
-    # Protect abbreviations and single-letter initials (e.g., "J. K. Rowling")
     protected = _ABBREV_PATTERN.sub(lambda m: m.group(0).replace(".", "<PRD>"), text)
     protected = re.sub(r"\b([A-Z])\.\s*(?=[A-Z])", r"\1<PRD> ", protected)
     protected = re.sub(r"(\d)\.(\d)", r"\1<PRD>\2", protected)
@@ -85,7 +120,6 @@ def split_into_sentences(paragraph: str, max_words_per_unit: int = 75) -> List[s
             subparts = [s.strip() for s in restored.split("; ") if s.strip()]
             sentences.extend(subparts)
         elif len(words) > max_words_per_unit * 2:
-            # Chunk excessively long unpunctuated web tables/lists into ~65-word windows
             for start in range(0, len(words), 65):
                 chunk = " ".join(words[start : start + 65]).strip()
                 if chunk:
@@ -93,7 +127,6 @@ def split_into_sentences(paragraph: str, max_words_per_unit: int = 75) -> List[s
         else:
             sentences.append(restored)
 
-    # Merge ultra-short trailing fragments (<4 words) into predecessor when possible
     merged: List[str] = []
     for s in sentences:
         if len(s.split()) < 4 and merged and len(merged[-1].split()) < 55:
@@ -115,17 +148,18 @@ def _extract_lead_gloss(lead_sentence: str, title: str, max_tokens: int = 16) ->
 
 def extract_bridge_entities(text: str) -> Set[str]:
     """
-    Extracts normalized proper-noun phrases, quoted work titles, and 4-digit years
-    for bipartite entity-bridge graph construction.
+    Extracts diacritic-normalized proper-noun phrases, hyphenated compound names,
+    quoted work titles, and 4-digit years for bipartite entity-bridge construction.
     """
     if not text:
         return set()
+    ftext = fold_diacritics_ascii(text)
     entities: Set[str] = set()
 
-    # 1. Multi-word capitalized proper noun spans (e.g., "Christopher Nolan", "New York City")
+    # 1. Multi-word capitalized proper noun spans (e.g., "Christopher Nolan", "Da Nang")
     for m in re.finditer(
-        r"\b([A-Z][a-zA-Z0-9'-]+(?:\s+(?:of|the|and|de|von|van|di|la|le)\s+[A-Z][a-zA-Z0-9'-]+|\s+[A-Z][a-zA-Z0-9'-]+)+)\b",
-        text,
+        r"\b([A-Z][a-zA-Z0-9'-]+(?:\s+(?:of|the|and|de|von|van|di|la|le|in|at)\s+[A-Z][a-zA-Z0-9'-]+|\s+[A-Z][a-zA-Z0-9'-]+)+)\b",
+        ftext,
     ):
         span = m.group(1).strip().lower()
         tokens = [t for t in span.split() if t not in _STOPWORDS_CAP]
@@ -135,21 +169,24 @@ def extract_bridge_entities(text: str) -> Set[str]:
                 if len(t) >= 4:
                     entities.add(t)
 
-    # 2. Single capitalized proper nouns (excluding sentence-initial common stopwords)
-    for idx, tok in enumerate(re.findall(r"\b[A-Za-z0-9'-]+\b", text)):
+    # 2. Single capitalized proper nouns & hyphenated surnames (e.g., "Llewyn-Smith")
+    for tok in re.findall(r"\b[A-Za-z0-9'-]+\b", ftext):
         if tok[0].isupper() and len(tok) >= 3:
             low = tok.lower()
             if low not in _STOPWORDS_CAP and not low.isdigit():
-                # Keep even if idx == 0 unless it's a stopword (already filtered)
                 entities.add(low)
+                if "-" in low:
+                    for sub_t in low.split("-"):
+                        if len(sub_t) >= 4 and sub_t not in _STOPWORDS_CAP:
+                            entities.add(sub_t)
 
     # 3. Quoted titles ("...") and 4-digit historical/modern years (1000-2099)
-    for qm in re.finditer(r'["“]([^"”]{3,45})["”]', text):
+    for qm in re.finditer(r'["“]([^"”]{3,45})["”]', ftext):
         q_norm = re.sub(r"\s+", " ", qm.group(1).strip().lower())
         if len(q_norm) >= 3 and q_norm not in _STOPWORDS_CAP:
             entities.add(q_norm)
 
-    for ym in re.finditer(r"\b(1[0-9]{3}|20[0-9]{2})\b", text):
+    for ym in re.finditer(r"\b(1[0-9]{3}|20[0-9]{2})\b", ftext):
         entities.add(ym.group(1))
 
     return entities
@@ -162,16 +199,13 @@ def decompose_passages_to_units(
     """
     Decomposes retrieved Top-K passages into fine-grained DiscourseUnits with
     document-title anchoring and local coreference-safe scoring context.
-
-    Each item in `passages` supports either:
-      - {"title": str, "sentences": List[str]} (HotpotQA / 2WikiMultiHopQA format), or
-      - {"title": str, "text": str} (MuSiQue / TriviaQA format).
     """
     units: List[DiscourseUnit] = []
     uid = 0
 
     for doc_idx, p in enumerate(passages):
         title = str(p.get("title") or f"Passage {doc_idx + 1}").strip()
+        is_sup = bool(p.get("is_supporting", False))
         raw_sents = p.get("sentences")
         if isinstance(raw_sents, list) and len(raw_sents) > 0:
             sents: List[str] = []
@@ -215,6 +249,7 @@ def decompose_passages_to_units(
                     prompt_text=prompt_text,
                     scoring_text=scoring_text,
                     has_anaphora_repair=needs_repair,
+                    is_supporting_doc=is_sup,
                     entities=ents,
                 )
             )
@@ -227,16 +262,13 @@ def compute_bipartite_entity_bridge_scores(
     query: str,
     units: Sequence[DiscourseUnit],
     anchor_scores: np.ndarray,
-    damping_step2: float = 0.45,
-    top_anchor_quantile: float = 0.70,
+    damping_step2: float = 0.50,
+    top_anchor_quantile: float = 0.68,
 ) -> np.ndarray:
     """
     Executes Two-Step Damped Bipartite Entity-Bridge Propagation (CEBP) over the
-    Discourse-Unit <-> Bridge-Entity graph G = (U, E, W).
-
-    Captures both explicit Wikipedia title-hyperlink bridges (Hop-1 sentence mentions
-    Hop-2 document title) and rare shared entity/year bridges across 2 to 4 hops.
-    Returns normalized bridge salience in [0, 1] for all M units.
+    Discourse-Unit <-> Bridge-Entity graph G = (U, E, W) with ASCII diacritic folding
+    and discourse-positional lead weighting on incoming title-hyperlink bridges.
     """
     m = len(units)
     if m == 0:
@@ -246,45 +278,43 @@ def compute_bipartite_entity_bridge_scores(
     if np.ptp(anchor) < 1e-8:
         return np.zeros(m, dtype=np.float32)
 
-    # Normalize initial anchor scores into [0, 1]
     a_min, a_max = float(np.min(anchor)), float(np.max(anchor))
     a_norm = (anchor - a_min) / (a_max - a_min + 1e-8)
 
     q_entities = extract_bridge_entities(query)
-    q_lower = query.lower()
+    q_folded_low = fold_diacritics_ascii(query).lower()
 
-    # Build entity -> unit incidence lists and inverse document frequency weights
     entity_to_units: Dict[str, List[int]] = {}
     doc_freq: Dict[str, Set[int]] = {}
     norm_titles: List[str] = []
     unit_raw_lower: List[str] = []
 
     for i, u in enumerate(units):
-        t_clean = re.sub(r"\([^)]*\)", "", u.title).strip().lower()
+        t_clean = re.sub(r"\([^)]*\)", "", fold_diacritics_ascii(u.title)).strip().lower()
         norm_titles.append(t_clean)
-        unit_raw_lower.append(u.raw_sentence.lower())
-        for e in u.entities:
+        unit_raw_lower.append(fold_diacritics_ascii(u.raw_sentence).lower())
+        u_ents = u.entities if u.entities else extract_bridge_entities(f"{u.title} {u.raw_sentence}")
+        for e in u_ents:
             if e in q_entities:
-                continue  # Bridge entities must discover NEW intermediate concepts beyond q
+                continue
             entity_to_units.setdefault(e, []).append(i)
             doc_freq.setdefault(e, set()).add(u.doc_idx)
 
     num_docs = max(1, len({u.doc_idx for u in units}))
     entity_idf: Dict[str, float] = {}
     for e, dset in doc_freq.items():
-        # Entities appearing in >=2 distinct documents (and not ubiquitous across all docs) act as bridges
         if 2 <= len(dset) <= max(2, int(0.6 * num_docs)):
             entity_idf[e] = math.log((1.0 + num_docs) / (1.0 + len(dset))) + 0.5
 
     def _propagate_once(source_activation: np.ndarray) -> np.ndarray:
-        thresh = float(np.quantile(source_activation, top_anchor_quantile))
-        active_idx = np.where(source_activation >= max(thresh, 1e-4))[0]
+        thresh = max(float(np.quantile(source_activation, top_anchor_quantile)), 0.12)
+        active_idx = np.where(source_activation >= thresh)[0]
         if len(active_idx) == 0:
             return np.zeros(m, dtype=np.float64)
 
         out = np.zeros(m, dtype=np.float64)
 
-        # Channel A: Cross-document Title-Mention Hyperlink Bridge
+        # Channel A: Cross-document Title-Mention Hyperlink Bridge with lead-sentence positional decay
         for src_i in active_idx:
             src_w = float(source_activation[src_i])
             src_doc = units[src_i].doc_idx
@@ -295,17 +325,15 @@ def compute_bipartite_entity_bridge_scores(
                 dst_title = norm_titles[dst_i]
                 if (
                     len(dst_title) >= 4
-                    and dst_title not in q_lower
+                    and dst_title not in q_folded_low
                     and dst_title in src_sent_low
                 ):
-                    # Lead sentence of target bridged document gets minor structural bonus
-                    lead_bonus = 1.15 if units[dst_i].sent_idx == 0 else 1.0
-                    out[dst_i] = max(out[dst_i], 1.25 * src_w * lead_bonus)
+                    pos_weight = 1.25 / (1.0 + 0.25 * units[dst_i].sent_idx)
+                    out[dst_i] = max(out[dst_i], pos_weight * src_w)
 
         # Channel B: Rare Entity Bipartite Message Passing
         for e, idf_w in entity_idf.items():
             inc = entity_to_units[e]
-            # Find strongest source activation per document for entity e
             best_src_w = 0.0
             best_src_doc = -1
             second_src_w = 0.0
@@ -330,11 +358,10 @@ def compute_bipartite_entity_bridge_scores(
                     else second_src_w
                 )
                 if eff_src > 0.0:
-                    out[dst_i] += 0.35 * idf_w * eff_src
+                    out[dst_i] += 0.38 * idf_w * eff_src
 
         return out
 
-    # Step 1 discovers Hop-2 units; Step 2 discovers Hop-3/4 units (crucial for MuSiQue)
     bridge_step1 = _propagate_once(a_norm)
     if np.max(bridge_step1) > 1e-8:
         b1_norm = bridge_step1 / (np.max(bridge_step1) + 1e-8)
@@ -345,6 +372,78 @@ def compute_bipartite_entity_bridge_scores(
     total_bridge = bridge_step1 + damping_step2 * bridge_step2
     max_b = float(np.max(total_bridge))
     if max_b > 1e-8:
-        # Bounded denominator prevents weak accidental single-token matches from inflating to 1.0
         total_bridge = total_bridge / max(max_b, 1.05)
     return total_bridge.astype(np.float32)
+
+
+def _fast_rank_calibrate(scores: np.ndarray) -> np.ndarray:
+    s = np.asarray(scores, dtype=np.float64)
+    m = len(s)
+    if m <= 1 or np.ptp(s) < 1e-9:
+        return np.full(m, 0.5, dtype=np.float64)
+    q_norm = (rankdata(s, method="average") - 0.5) / float(m)
+    med = float(np.median(s))
+    q75, q25 = np.percentile(s, [75, 25])
+    sigma = max((float(q75 - q25) / 1.349), 0.30 * float(np.std(s)), 1e-6)
+    z_prob = 1.0 / (1.0 + np.exp(-1.15 * np.clip((s - med) / sigma, -8.0, 8.0)))
+    return 0.42 * q_norm + 0.58 * z_prob
+
+
+def compute_stage1_bridge_shortlist(
+    query: str,
+    units: Sequence[DiscourseUnit],
+    dense_sims: np.ndarray,
+    lex_scores: np.ndarray,
+    shortlist_k: int = 36,
+) -> np.ndarray:
+    """
+    Stage-1 Bridge-Guided Shortlisting:
+    Combines rank-calibrated dense bi-encoder alignment and moderate lexical BM25
+    salience with online two-step bipartite entity-bridge propagation BEFORE invoking
+    the cross-encoder, reserving a protected 25% bridge quota inside `shortlist_k`
+    so multi-hop bridge sentences with zero query lexical overlap are retained.
+    """
+    m = len(units)
+    if m == 0:
+        return np.zeros(0, dtype=np.int64)
+    if m <= shortlist_k:
+        return np.arange(m, dtype=np.int64)
+
+    qd = _fast_rank_calibrate(dense_sims)
+    ql = _fast_rank_calibrate(lex_scores) if np.ptp(lex_scores) > 1e-8 else np.zeros(m)
+    anchor_prior = 0.74 * qd + 0.26 * ql if np.ptp(lex_scores) > 1e-8 else qd
+
+    bridge_prior = compute_bipartite_entity_bridge_scores(
+        query=query,
+        units=units,
+        anchor_scores=anchor_prior,
+        damping_step2=0.55,
+        top_anchor_quantile=0.65,
+    )
+    b_arr = np.asarray(bridge_prior, dtype=np.float64)
+    combined_prior = anchor_prior + 0.48 * b_arr
+
+    k_bridge = max(1, shortlist_k // 4)
+    k_main = shortlist_k - k_bridge
+
+    chosen: List[int] = [int(i) for i in np.argsort(-combined_prior)[:k_main]]
+    chosen_set = set(chosen)
+
+    for b_idx in np.argsort(-b_arr):
+        bi = int(b_idx)
+        if len(chosen) >= shortlist_k:
+            break
+        if bi not in chosen_set and b_arr[bi] > 0.02:
+            chosen.append(bi)
+            chosen_set.add(bi)
+
+    if len(chosen) < shortlist_k:
+        for c_idx in np.argsort(-combined_prior):
+            ci = int(c_idx)
+            if len(chosen) >= shortlist_k:
+                break
+            if ci not in chosen_set:
+                chosen.append(ci)
+                chosen_set.add(ci)
+
+    return np.sort(np.asarray(chosen, dtype=np.int64))

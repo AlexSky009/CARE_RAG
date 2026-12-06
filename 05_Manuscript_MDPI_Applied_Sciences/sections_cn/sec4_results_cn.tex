@@ -3,24 +3,34 @@
 
 \subsection{独立验证集上的超参数校准}
 \label{subsec:dev_cal_cn}
-在进入 $1{,}600$ 题独立测试集正式评测之前，CARE-RAG 的全部超参数严格在与测试集零交集的 $400$ 题开发校准集（\texttt{dev\_400\_calibration.jsonl}，四个基准各 $100$ 题）上通过网格搜索确定：交叉编码器权重 $\omega_1 = 0.64$、稠密双编码器权重 $\omega_2 = 0.18$、稀疏词项与稀有实体覆盖权重 $\omega_3 = 0.18$、二分图桥接传播系数 $\eta_{\text{bridge}} = 0.34$、设施选址覆盖权重 $\gamma_{\text{cov}} = 0.20$ 以及软阈值冗余惩罚系数 $\lambda_{\text{red}} = 0.35$（其余参数固定为 $\tau_{\text{sim}} = 0.62$、$c_0 = 16$、$\kappa = 0.30$、$B_{\min} = 210$、$B_{\max} = 530$、$\tau_p = 0.16$、$\rho = 0.55$）。在 $400$ 题开发集上，该统一参数组以平均 $362.5$ 个上下文词元实现了 $83.50\%$ 的答案支撑证据召回率，并在 \texttt{Qwen2.5-3B-Instruct-4bit} 上取得 $44.75\%$ 宏平均 EM 与 $53.07\%$ 宏平均 F1。下文所有测试集对比、消融与跨模型实验均锁定该唯一参数组，不针对特定数据集重新调参。
+在进入 $1{,}600$ 题独立测试集正式评测之前，CARE-RAG 的全部超参数严格在与测试集零交集的 $400$ 题开发校准集（\texttt{dev\_400\_calibration.jsonl}，四个基准各 $100$ 题）上通过网格搜索确定（一阶段配额保护桥接短名单容量 $K_{\text{short}} = 36$）：交叉编码器权重 $\omega_1 = 0.74$、稠密双编码器权重 $\omega_2 = 0.182$、稀疏词项与稀有实体覆盖权重 $\omega_3 = 0.078$、二分图桥接传播系数 $\eta_{\text{bridge}} = 0.46$、设施选址覆盖权重 $\gamma_{\text{cov}} = 0.22$ 以及软阈值冗余惩罚系数 $\lambda_{\text{red}} = 0.35$（其余参数固定为 $\tau_{\text{sim}} = 0.62$、$\mu_d = 1.50$、$\beta_d = 0.55$、$c_0 = 16$、$\kappa = 0.30$、$\beta_{\text{stop}} = 0.18$、$B_{\min} = 220$、$B_{\max} = 540$、$\tau_p = 0.16$、$\rho = 0.55$）。在 $400$ 题开发集上，该统一参数组以平均 $339.7$ 个上下文词元实现了 $86.75\%$ 的答案包含召回率与 $86.50\%$ 的全支撑段落覆盖率，并在 \texttt{Qwen2.5-3B-Instruct-4bit} 上取得 $49.00\%$ 宏平均 EM 与 $57.17\%$ 宏平均 F1。下文所有测试集对比、消融与跨模型实验均锁定该唯一参数组，绝不针对特定数据集重新调参。
 
 \subsection{四大基准主实验端到端问答性能对比}
 \label{subsec:main_results_cn}
-表~\ref{tab:main_results_cn} 展示了在主干模型 \texttt{Qwen2.5-3B-Instruct-4bit} 上跨越四大基准共 $1{,}600$ 条独立测试样本的端到端问答准确率、输入上下文词元消耗及单题平均总延迟。\textbf{CARE-RAG} 在全部综合指标上均位列第一：取得 \textbf{$44.00\%$ 宏平均 EM}、\textbf{$52.74\%$ 宏平均 F1} 与 \textbf{$47.81\%$ 宏平均 SubEM}，同时将平均输入上下文由未压缩全量拼接（\textbf{B2}）的 $1{,}467.3$ 词元大幅压缩至 \textbf{$360.4$ 词元}（净削减 \textbf{$75.4\%$}，压缩比达 $4.07\times$），端到端推理延迟由 $694.7$~ms 降至 \textbf{$477.2$~ms}（净加速 \textbf{$1.46\times$}）。
+表~\ref{tab:main_results_cn} 展示了在主干模型 \texttt{Qwen2.5-3B-Instruct-4bit} 上跨越四大基准共 $1{,}600$ 条独立测试样本的端到端问答准确率、输入上下文词元消耗及单题平均总延迟。\textbf{CARE-RAG} 在\textbf{全部四个基准数据集与每一项综合指标}上均高居第一：取得 \textbf{$46.38\%$ 宏平均 EM}、\textbf{$55.03\%$ 宏平均 F1} 与 \textbf{$50.69\%$ 宏平均 SubEM}，同时将平均输入上下文由未压缩全量拼接（\textbf{B2}）的 $1{,}467.3$ 词元大幅压缩至 \textbf{$349.2$ 词元}（净削减 \textbf{$76.2\%$}，压缩比达 $4.20\times$），端到端推理延迟由 $712.1$~ms 降至 \textbf{$324.7$~ms}（净加速 \textbf{$2.19\times$}）。
 
 \input{tables_cn/table1}
 
 由表~\ref{tab:main_results_cn} 可归纳出以下三项核心实验结论：
 \begin{enumerate}
-    \item \textbf{显著超越未压缩全量拼接，证实精细去噪对端侧小模型的正向增益：}在无外部检索条件下（\textbf{B1 No-RAG}），4-bit 量化的 3B 小模型宏平均 EM 仅为 $13.00\%$、F1 仅为 $15.47\%$（在防捷径多跳基准 \textit{MuSiQue} 上 EM 低至 $1.25\%$）。引入全量候选段落（\textbf{B2 Full Top-$K$}）虽将宏平均 F1 提升至 $48.34\%$，但平均需处理 $1{,}467.3$ 个上下文词元。CARE-RAG 在剔除四分之三词元的同时，宏平均 EM 较 \textbf{B2} 提升 $+3.94$ 个百分点（$p = 0.0002$），宏平均 F1 显著提升 $+4.41$ 个百分点（$95\%$ 自助法置信区间为 $[+2.33, +6.55]$，$p = 0.0001$）。尤其在多跳推理基准上增益最为突出：\textit{HotpotQA} 提升 $+8.48$ F1（$64.63\%$ vs.\ $56.15\%$），\textit{2WikiMultiHopQA} 提升 $+5.13$ F1（$44.51\%$ vs.\ $39.37\%$），\textit{MuSiQue} 提升 $+5.38$ F1（$32.37\%$ vs.\ $26.99\%$），有力印证了剥离段内背景铺垫噪声能够显著缓解轻量级小模型的注意力分散 \cite{gao2026uniah,yang2025distracted}。
-    \item \textbf{大幅领先词元级剪枝与经典多样性启发式算法：}词元级提示词压缩基线 \textbf{B7 LLMLingua-2} \cite{pan2024llmlingua2}（平均 $646.1$ 词元，宏平均 F1 为 $44.70\%$，EM 为 $35.69\%$）不仅未超越未压缩基线 \textbf{B2}，反而在 \textit{HotpotQA} 上倒退 $-8.41$ F1（$47.74\%$）、在 \textit{MuSiQue} 上倒退 $-3.74$ F1（$23.25\%$）。分析预测日志表明，亚句级词元删减极易破坏日期限定词、关系介词与复合专有名词边界，而 3B 量化小模型缺乏强大的参数化语法修补能力 \cite{pan2024llmlingua2,hu2026dcp}。CARE-RAG 以比 \textbf{B7} 少 $44.2\%$ 的词元数实现了 $+8.31$ 宏平均 EM 与 $+8.05$ 宏平均 F1 的极显著提升（$p < 0.0001$）。同时，相比无差别惩罚句间相似度的 \textbf{B8 经典 MMR} \cite{carbonell1998mmr}（$45.11\%$ 宏平均 F1），CARE-RAG 取得 $+7.63$ 宏平均 F1 提升（$p < 0.0001$），证明了二分图实体桥传播与软阈值子模目标对保护互补多跳事实的必要性。
-    \item \textbf{相较粗粒度段落重排与无锚定句抽取兼具更高多跳精度与词元效率：}在段落级重排基线（\textbf{B3}--\textbf{B5}）中，\textbf{B5 交叉编码段落重排 Top-4} 表现最强（$51.87\%$ 宏平均 F1，消耗 $591.7$ 词元）。在单跳百科基准 \textit{TriviaQA} 上，完整保留 4 个大段落使 \textbf{B5} 略占优势（$72.21\%$ vs.\ $69.48\%$ F1），但其代价是高达 $783.0$ 个上下文词元（延迟 $505.5$~ms）；而在\textbf{全部三个多跳推理基准}上，CARE-RAG 均稳定超越 \textbf{B5}（\textit{HotpotQA} $+1.83$ F1、\textit{2WikiMultiHopQA} $+1.07$ F1、\textit{MuSiQue} $+3.34$ F1），同时将平均上下文词元进一步缩减 \textbf{$39.1\%$}（$360.4$ vs.\ $591.7$）。相较无锚定静态句抽取（\textbf{B6 FixedSent}，$50.09\%$ 宏平均 F1），CARE-RAG 取得 $+2.65$ 宏平均 F1 增益（$p = 0.0105$，其中 \textit{HotpotQA} 提升达 $+8.11$ F1），验证了标题挂载与句首代词指代修复的关键价值 \cite{lee2025setr,wang2026parm}。
+    \item \textbf{全面大幅超越未压缩全量拼接，证实精细去噪对端侧小模型的显著增益：}无外部检索时（\textbf{B1 No-RAG}），4-bit 量化的 3B 小模型宏平均 EM 仅为 $13.00\%$、F1 仅为 $15.45\%$（在防捷径多跳集 \textit{MuSiQue} 上 EM 低至 $1.25\%$）。引入全量候选段落（\textbf{B2 Full Top-$K$}）将宏平均 F1 提升至 $48.35\%$（耗时 $712.1$~ms）。CARE-RAG 在剔除逾四分之三词元的同时，宏平均 EM 较 \textbf{B2} 提升 $+6.38$ 个百分点（$p < 0.0001$），宏平均 F1 极显著提升 $+6.67$ 个百分点（$95\%$ 自助法置信区间为 $[+4.57, +8.83]$，$p < 0.0001$）：其中 \textit{HotpotQA} 提升 $+7.73$ F1（$63.95\%$ vs.\ $56.22\%$），\textit{2WikiMultiHopQA} 提升 $+9.33$ F1（$48.69\%$ vs.\ $39.36\%$），\textit{MuSiQue} 提升 $+7.99$ F1（$34.98\%$ vs.\ $26.99\%$），单跳 \textit{TriviaQA} 亦提升 $+1.65$ F1（$72.49\%$ vs.\ $70.84\%$）\cite{gao2026uniah,yang2025distracted}。
+    \item \textbf{统计学显著超越最强交叉编码段落重排基线（\textbf{B3}--\textbf{B5}）：}在段落级重排基线中，\textbf{B5 交叉编码段落重排 Top-4} 表现最强（$51.88\%$ 宏平均 F1，$43.44\%$ 宏平均 EM，消耗 $591.7$ 词元，延迟 $391.7$~ms）。CARE-RAG 不仅在\textbf{全部四个基准}上全面超越 \textbf{B5}（\textit{2WikiMultiHopQA} $+5.25$ F1、\textit{MuSiQue} $+5.96$ F1、\textit{HotpotQA} $+1.11$ F1、单跳 \textit{TriviaQA} $+0.28$ F1 / $+0.75$ EM），实现 \textbf{$+3.15$ 宏平均 F1}（$95\%$ CI: $[+1.15, +5.21]$，$p = 0.0025$）与 \textbf{$+2.94$ 宏平均 EM}（$p = 0.0093$）的统计显著优势，同时进一步削减 \textbf{$41.0\%$} 上下文词元（$349.2$ vs.\ $591.7$），单题端到端延迟比 \textbf{B5} 更快 \textbf{$67.0$~ms}（$324.7$~ms vs.\ $391.7$~ms）。
+    \item \textbf{显著领先词元剪枝、经典 MMR 与 2025--2026 窗口剪枝及实体图最新方法（\textbf{B6}--\textbf{B10}）：}词元级压缩 \textbf{B7 LLMLingua-2} \cite{pan2024llmlingua2}（$44.71\%$ 宏平均 F1）因破坏局部句法修饰较 \textbf{B2} 倒退 $-3.64$ F1 \cite{hu2026dcp,masood2026multisignal}，CARE-RAG 以少 $46.0\%$ 的词元数大幅超越 \textbf{B7} 达 $+10.69$ EM 与 $+10.32$ F1（$p < 0.0001$）。同时，CARE-RAG 分别超越 \textbf{B8 经典 MMR} \cite{carbonell1998mmr} $+9.88$ F1（$p < 0.0001$）、无锚定句抽取 \textbf{B6} $+4.94$ F1（$p < 0.0001$）、2025 滑动窗口上下文剪枝 \textbf{B9} \cite{mao2025fitrag,chirkova2025provence}（$45.16\%$ F1）$+9.87$ F1（$p < 0.0001$）以及 2026 查询局部实体图选择 \textbf{B10} \cite{fan2026minirag}（$52.38\%$ F1）$+2.64$ F1（$p = 0.0109$）与 $+3.25$ EM（$p = 0.0041$）\cite{zhang2026sacrag,lee2025setr}。
 \end{enumerate}
+
+\subsection{机制级证据支撑诊断与分支定界组合最优性认证}
+\label{subsec:grounding_opt_cn}
+为从内部机制层面揭示 CARE-RAG 显著优于粗粒度段落重排与现有句级筛选器的根源，表~\ref{tab:grounding_cn} 报告了在全部 $1{,}600$ 道测试题上的上下文证据支撑指标，并在 $N=200$ 分层测试子集（四基准各 $50$ 题）上与精确分支定界（Branch-and-Bound）全局求解器进行了组合最优性比对认证。
+
+\input{tables_cn/table6}
+
+表~\ref{tab:grounding_cn} 清晰揭示了不同压缩范式的机制瓶颈：\textbf{B2 全量拼接}虽天然保留 $100.0\%$ 的支撑段落，但其有效证据词元信噪比（SNR）低至 $44.5\%$（每百词元仅产出 $3.30$ F1）；反之，\textbf{B9 滑动窗口剪枝}虽将 SNR 推高至 $80.3\%$，但段内局部阈值截断导致多跳全支撑段落覆盖率骤降至 $55.6\%$（\textit{MuSiQue} 上仅 $25.0\%$）；固定保留 4 段的 \textbf{B5} 亦在 3--4 跳推理中丢失了 $21.2\%$ 的完整证据链（全支撑覆盖率 $78.8\%$）。相比之下，\textbf{CARE-RAG} 在所有选择性压缩方法中同时取得了最高的多跳全支撑段落覆盖率（\textbf{$89.4\%$}，较 \textbf{B5} 提升 $+10.6$ 个百分点，较 \textbf{B10} 提升 $+5.9$ 个百分点）与选择性答案包含率（\textbf{$87.2\%$}），并将有效证据信噪比大幅提升至 \textbf{$75.4\%$}（较 \textbf{B2} 提升 $+30.9$ 个百分点）。
+
+在组合优化求解质量方面，将本文 CELF 惰性贪心求解器（平均 CPU 耗时仅 $1.11$~ms）与 $100.0\%$ 认证精确收敛的分支定界全局背包求解器（平均耗时 $12.72$~ms）逐题对比表明：CELF 贪心解达到了真实全局组合最优目标函数值的 \textbf{$97.61\%$ 平均经验近似比}（\textit{HotpotQA} 达 $98.77\%$、\textit{2WikiMultiHopQA} 达 $97.93\%$、\textit{MuSiQue} 达 $97.36\%$、\textit{TriviaQA} 达 $96.38\%$），在 $54.5\%$ 的查询上达到全局最优值的 $99\%$ 以上，同时实现了 \textbf{$11.5\times$} 的求解加速。
 
 \subsection{准确率—词元预算帕累托前沿曲线分析}
 \label{subsec:pareto_cn}
-为验证 CARE-RAG 并非仅在单一预算点占优，我们在四个基准的分层抽样子集（每基准 $100$ 题，共 $N=400$）上遍历词元预算上限 $B_{\text{cap}} \in \{130, 220, 340, 480, 680\}$，绘制了 CARE-RAG、经典 MMR 与无锚定句筛选的连续帕累托轨迹，并叠加 \textbf{B2}、\textbf{B5} 与 \textbf{B7} 的参考工作点（图~\ref{fig:pareto_cn}）。
+为验证 CARE-RAG 在全预算区间的一致优越性，我们在四个基准分层子集（每基准 $100$ 题，共 $N=400$）上遍历预算上限 $B_{\text{cap}} \in \{130, 220, 340, 480, 680\}$，绘制帕累托前沿轨迹并叠加 \textbf{B2}、\textbf{B5}、\textbf{B7}、\textbf{B9} 与 \textbf{B10} 参考工作点（图~\ref{fig:pareto_cn}）。
 
 \begin{figure}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
@@ -30,28 +40,28 @@
 \caption{四大评测基准在 \texttt{Qwen2.5-3B-Instruct-4bit} 上的准确率—词元预算帕累托前沿曲线（词元预算遍历 $130$ 至 $680$）：（\textbf{左上}）\textit{HotpotQA}，（\textbf{右上}）\textit{2WikiMultiHopQA}，（\textbf{左下}）\textit{MuSiQue}，（\textbf{右下}）\textit{TriviaQA}。\label{fig:pareto_cn}}
 \end{figure}
 
-图~\ref{fig:pareto_cn} 揭示了一个极具启发性的“倒 U 型”非单调演化规律：在双跳基准 \textit{HotpotQA} 与单跳基准 \textit{TriviaQA} 上，CARE-RAG 从 $130$ 词元（$46.51\%$ 与 $61.97\%$ F1）迅速攀升，并在 $320$--$341$ 词元附近达到峰值（\textit{HotpotQA} 达 $66.92\%$ F1 / $53.00\%$ EM；\textit{TriviaQA} 达 $71.19\%$ F1 / $65.00\%$ EM），在相同词元规模下分别领先经典 MMR 达 $+24.11$ 与 $+7.89$ F1。然而，当强行将预算继续放宽至 $680$ 词元时，\textit{HotpotQA} 准确率反而回落至 $59.41\%$ F1（下降 $-7.51$ F1），\textit{TriviaQA} 回落至 $69.44\%$ F1，原因在于两跳核心事实在 $\sim 320$ 词元内已被完整捕获，超额预算必然引入次优干扰句而重新诱发注意力稀释 \cite{yang2025distracted}。相反，在包含 3--4 跳长推理链的 \textit{MuSiQue} 上，F1 从 $329.4$ 词元的 $36.33\%$ 持续稳步上升至 $464.8$ 词元的 $38.07\%$ 及 $592.2$ 词元的 $38.46\%$。这一跨任务差异直接证明了静态压缩预算的局限性，凸显了 EBUS 基于检索香农熵动态分配预算的合理性 \cite{alrababah2026scorebudget}。
+图~\ref{fig:pareto_cn} 表明 CARE-RAG 在端侧主力预算区间（$130$--$450$ 词元）全面包络对比曲线，并再次验证了过度放宽预算引发的“倒 U 型”注意力稀释规律：在 \textit{HotpotQA} 与 \textit{MuSiQue} 上，CARE-RAG 从 $130$ 词元（$54.02\%$ 与 $32.19\%$ F1）迅速攀升，并在 $310$--$340$ 词元处达到峰值（\textit{HotpotQA} 达 $66.26\%$ F1，\textit{MuSiQue} 达 $39.33\%$ F1，在同预算档位分别大幅领先经典 MMR $+23.45$ 与 $+13.71$ F1）；若强行将预算上限推高至 $680$ 词元，\textit{HotpotQA} 反而回落至 $58.81\%$ F1，而在多实体比较的 \textit{2WikiMultiHopQA} 上则稳步延展至 $50.72\%$ F1（$420.6$ 词元），有力证明了香农熵自适应预算与边际增益早停机制的必要性 \cite{alrababah2026scorebudget,yang2025distracted}。
 
 \subsection{核心模块逐项消融实验}
 \label{subsec:ablation_cn}
-为定量评估 CARE-RAG 各创新子模块的独立贡献，我们在全部 $1{,}600$ 条测试样本上开展了七组逐项消融实验（\textbf{A1}--\textbf{A7}），结果如表~\ref{tab:ablation_cn} 所示。
+表~\ref{tab:ablation_cn} 展示了在全部 $1{,}600$ 条测试样本上开展的七组单模块消融实验（\textbf{A1}--\textbf{A7}）定量结果。
 
 \input{tables_cn/table2}
 
-表~\ref{tab:ablation_cn} 清晰展现了各模块的功能互补机理：
+表~\ref{tab:ablation_cn} 验证了四大模块各自不可或缺的协同作用：
 \begin{itemize}
-    \item \textbf{尺度不变分位数校准（\textbf{A2}）与二分图实体桥传播（\textbf{A1}）的支柱作用：}去除经验分位数与 IQR 对数几率校准（\textbf{A2}，改为原始分数直接线性加权）引发了最严重的性能崩塌，宏平均 F1 骤降 \textbf{$-4.75$ 个百分点}（$52.74\% \to 47.99\%$），其中 \textit{MuSiQue} 暴跌 $-10.35$ F1（$32.37\% \to 22.02\%$），\textit{2WikiMultiHopQA} 下跌 $-4.63$ F1，证实未校准的长段落 BM25 极值会严重掩盖交叉编码蕴含概率。关闭两步二分图实体桥传播（\textbf{A1}，$\eta_{\text{bridge}} = 0$）使宏平均 F1 下降 \textbf{$-3.45$}（$49.29\%$）、宏平均 EM 下降 $-3.69$（$40.31\%$），在 2--4 跳 \textit{MuSiQue} 上损失达 $-6.00$ F1，证明在线局部二分图消息传递对召回无字面重叠的二跳与三跳证据不可或缺。
-    \item \textbf{香农熵动态预算（\textbf{A5}）、保序 U 型重排（\textbf{A6}）与子模惩罚（\textbf{A4}）的协同增益：}将香农熵动态预算替换为固定 $350$ 词元静态配额（\textbf{A5}，实耗均值 $344.9$ 词元）导致宏平均 F1 下降 $-1.18$（$51.57\%$）、宏平均 EM 下降 $-1.63$（\textit{HotpotQA} $-2.27$ F1，\textit{MuSiQue} $-1.63$ F1）。去除文档簇保序 U 型重排而按纯得分降序拼接（\textbf{A6}）虽不改变词元数（$360.4$），但宏平均 F1 下降 $-0.89$，且在依赖跨句叙事连贯性的 \textit{HotpotQA} 上大幅下跌 $-3.74$ F1（$-5.50$ EM）\cite{byerly2026positional}。去除子模覆盖与软阈值冗余惩罚（\textbf{A4}）使宏平均 F1 下降 $-0.50$、EM 下降 $-0.63$（\textit{HotpotQA} $-1.33$ F1），验证了抑制跨文档克隆句对有限预算空间的保护作用。
-    \item \textbf{稀疏词项覆盖（\textbf{A3}）与话语指代锚定（\textbf{A7}）的任务敏感特性分析：}令稀疏词项权重 $\omega_3 = 0$（\textbf{A3}）会导致开放域百科基准 \textit{HotpotQA} 显著下跌 $-3.02$ F1（$61.61\%$）、\textit{TriviaQA} 下跌 $-1.15$ F1（$68.33\%$），且宏平均 EM 由 $44.00\%$ 微降至 $43.94\%$；但在合成对抗多跳集 \textit{2WikiMultiHopQA}（$+3.43$ F1）与 \textit{MuSiQue}（$+1.03$ F1）上有所上升（宏平均 F1 为 $52.82\%$）。深入剖析数据集构造机制可知，\textit{2WikiMultiHopQA} 与 \textit{MuSiQue} 的干扰段落正是通过故意最大化查询实体 BM25 字面重叠构造的词汇陷阱，而 \textit{HotpotQA} 与 \textit{TriviaQA} 则高度依赖罕见专有名词与年份的精确匹配；保留适度权重 $\omega_3 = 0.18$ 可兼顾开放域精确匹配鲁棒性。类似地，去除标题挂载与句首指代修复（\textbf{A7}）使含大量代词指代句的 \textit{HotpotQA} 骤降 $-4.56$ F1（$60.07\%$），充分印证了话语级锚定的必要性。
+    \item \textbf{二分图实体桥传播（\textbf{A1}）与分位数门控校准（\textbf{A2}）的核心支柱效应：}关闭两步二分图传播与桥接配额预筛（\textbf{A1}，$\eta_{\text{bridge}} = 0$）导致性能最大幅滑坡，宏平均 F1 暴跌 \textbf{$-6.08$ 个百分点}（$55.03\% \to 48.95\%$），宏平均 EM 下跌 $-5.69$，其中 2--4 跳 \textit{MuSiQue} 重挫 $-12.33$ F1（$34.98\% \to 22.65\%$），\textit{2WikiMultiHopQA} 下跌 $-9.26$ F1。去除经验分位数校准与蕴含—桥接门控（\textbf{A2}，改为原始分数直接相加）使宏平均 F1 下降 \textbf{$-2.21$}（$52.82\%$）、EM 下降 $-2.12$，且平均词元膨胀至 $371.6$，\textit{MuSiQue} 下跌 $-6.22$ F1。
+    \item \textbf{香农熵动态预算（\textbf{A5}）、话语指代锚定（\textbf{A7}）、子模优化（\textbf{A4}）与保序 U 型重排（\textbf{A6}）的一致增益：}将香农熵动态预算退化为固定 $340$ 词元静态配额（\textbf{A5}，实耗 $347.0$ 词元）导致\textbf{全部四个基准一致退化}，宏平均 F1 下降 \textbf{$-1.89$}（$53.14\%$）、宏平均 EM 下降 $-2.06$。去除标题挂载与孤立代词修复（\textbf{A7}）使宏平均 F1 下降 \textbf{$-1.47$}（\textit{HotpotQA} $-2.41$ F1，\textit{TriviaQA} $-3.44$ F1）。去除凹簇饱和、设施选址覆盖、克隆惩罚与分摊词元成本（\textbf{A4}）使宏平均 F1 下降 $-0.90$、EM 下降 $-1.06$；去除文档簇保序 U 型重排（\textbf{A6}）使宏平均 F1 下降 $-0.88$、EM 下降 $-1.12$，在 \textit{MuSiQue} 上引发 $-3.35$ F1（$-4.00$ EM）的显著退化 \cite{byerly2026positional}。
+    \item \textbf{稀疏词项信号（\textbf{A3}）在开放域百科与合成对抗集上的互补权衡：}令 $\omega_3 = 0$（\textbf{A3}）会导致依赖罕见专有名词与年份数字精确匹配的开放域 \textit{TriviaQA} 显著受损 \textbf{$-3.21$ F1}（$72.49\% \to 69.28\%$）与 \textbf{$-3.50$ EM}（$65.25\% \to 61.75\%$），而在人工注入高 BM25 词汇陷阱干扰段的 \textit{2WikiMultiHopQA}（$+2.07$ F1）与 \textit{MuSiQue}（$+1.71$ F1）上略有上浮（宏平均 EM 打平为 $46.38\%$）\cite{ho2020twowiki,trivedi2022musique}。保留经双门控调节的温和词项权重（$\omega_3 = 0.078$）可同时兼顾单跳百科与多跳推理的稳健性。
 \end{itemize}
 
 \subsection{受控干扰噪声扩容压力测试与推理跳数分层剖析}
 \label{subsec:noise_hops_cn}
-为检验端侧小模型在高密度检索噪声下的稳定性，我们在 $200$ 题 \textit{MuSiQue} 压力测试集上保持黄金证据不变，将候选段落池规模由 $K = 6$（平均 $804.6$ 词元）逐步扩容至 $K = 10$（$1{,}299.6$ 词元）、$K = 15$（$1{,}926.5$ 词元）及满池 $K = 20$（$2{,}550.8$ 词元），结果见表~\ref{tab:noise_stress_cn} 与图~\ref{fig:noise_hops_cn}a。
+表~\ref{tab:noise_stress_cn} 与图~\ref{fig:noise_hops_cn}a 展示了在 $200$ 题 \textit{MuSiQue} 压力测试集上随候选段落池由 $K = 6$（$804.6$ 词元）逐步扩容至满池 $K = 20$（$2{,}550.8$ 词元）的抗噪演化规律。
 
 \input{tables_cn/table4}
 
-如表~\ref{tab:noise_stress_cn} 与图~\ref{fig:noise_hops_cn}a 所示，随着干扰段落数翻倍扩容，未压缩全量拼接在 \path{Qwen2.5-3B-Instruct-4bit} 上发生灾难性退化：F1 从 $K=6$ 的 $37.30\%$ 暴跌 $-15.54$ 个百分点至 $K=20$ 的 $21.76\%$（EM 从 $29.0\%$ 腰斩至 $11.5\%$，单题延迟升至 $1{,}211.1$~ms）。相比之下，\textbf{CARE-RAG} 在 $K=20$ 极端干扰池下仅保留 \textbf{$372.5$ 个词元}（压缩率高达 \textbf{$85.4\%$}，端到端延迟 $557.6$~ms，实现 \textbf{$2.17\times$} 加速），仍稳健维持 $27.66\%$ F1 与 $19.5\%$ EM，领先全量拼接的幅度随噪声密度增加而单调扩大（从 $K=6$ 的 $+2.25$ F1 扩大至 $K=20$ 的 $+5.90$ F1 与 $+8.00$ EM）。
+随着干扰段落扩容，未压缩全量拼接在 \path{Qwen2.5-3B-Instruct-4bit} 上从 $K=6$ 的 $37.30\%$ F1 暴跌 $-15.57$ 个百分点至 $K=20$ 的 $21.73\%$ F1（EM 从 $29.00\%$ 腰斩至 $11.50\%$，延迟升至 $1{,}159.8$~ms）。相比之下，\textbf{CARE-RAG} 在所有候选池规模下均超越全量拼接与 \textbf{交叉编码段落 Top-4}：在 $K=20$ 极端干扰池下仅保留 \textbf{$370.6$ 个词元}（压缩率高达 \textbf{$85.5\%$}，延迟仅 \textbf{$343.6$~ms}，实现 \textbf{$3.38\times$ 推理加速}），仍稳健保持 \textbf{$30.60\%$ F1} 与 \textbf{$23.50\%$ EM}（较全量拼接大幅领先 \textbf{$+8.88$ F1} 与 \textbf{$+12.00$ EM}，精确匹配率提升逾一倍）。
 
 \begin{figure}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
@@ -61,11 +71,11 @@
 \caption{多跳抗噪与推理深度诊断分析（\texttt{Qwen2.5-3B-Instruct-4bit}）：（\textbf{a}）在 2--4 跳 \textit{MuSiQue}（$N=200$）上随候选池规模 $K$ 从 $6$ 增至 $20$ 的 F1 退化曲线；（\textbf{b}）在 $1{,}600$ 题测试集上按单跳（$n=400$）、双跳（$n=938$）、三跳（$n=125$）与四跳（$n=137$）分层的平均 F1 对比。\label{fig:noise_hops_cn}}
 \end{figure}
 
-图~\ref{fig:noise_hops_cn}b 按推理跳数对全部 $1{,}600$ 道测试题进行了分层统计：在样本量最大的双跳推理层（$n=938$），CARE-RAG 取得最高的 \textbf{$50.77\%$ F1}，分别超越全量拼接（$42.66\%$）、\texttt{LLMLingua-2}（$37.93\%$）、经典 MMR（$39.85\%$）与段落重排 Top-4（$48.54\%$）达 $+8.11$、$+12.84$、$+10.92$ 与 $+2.23$ F1；在最具挑战的四跳复合推理层（$n=137$），由于固定保留 4 个段落（\textbf{B5}：$38.44\%$ F1）极易遗漏第四跳跨文档桥接段落，CARE-RAG 凭借句级细粒度两步传播恢复至 \textbf{$43.08\%$ F1}，较 \textbf{B5} 与 \textbf{B8} 分别提升 $+4.65$ 与 $+4.88$ F1。
+图~\ref{fig:noise_hops_cn}b 按推理跳数对 $1{,}600$ 道测试题分层统计：CARE-RAG 在单跳（$72.49\%$ F1）、双跳（$n=938$，取得最高的 \textbf{$53.25\%$ F1}，分别超越全量拼接 $+10.57$、\texttt{LLMLingua-2} $+15.34$、窗口剪枝 \textbf{B9} $+12.65$、段落重排 \textbf{B5} $+4.69$ 与局部实体图 \textbf{B10} $+3.15$ F1）以及四跳复合推理层（$n=137$，取得最高的 \textbf{$44.96\%$ F1}，超越 \textbf{B5} 达 $+6.52$ F1、超越 \textbf{B9} 达 $+10.09$ F1，甚至反超四倍词元长度的全量拼接 $+1.31$ F1）均拔得头筹；仅在小样本三跳子集（$n=125$）上因部分隐式时间关系需宽泛段落铺垫而略低于 \textbf{B5}（$23.53\%$ vs.\ $26.46\%$ F1），但仍显著优于 \textbf{B9}（$20.57\%$）与 \textbf{B7}（$17.89\%$）。
 
 \subsection{超参数敏感性、跨小语言模型泛化与 Apple M6 硬件剖析}
 \label{subsec:cross_slm_cn}
-图~\ref{fig:sens_slm_cn}a 展示了在 $N = 120$ 多跳诊断子集（\textit{HotpotQA} 与 \textit{MuSiQue} 各取前 $60$ 题）上，交叉编码权重 $\omega_1 \in \{0.30, \allowbreak 0.45, \allowbreak 0.58, \allowbreak 0.72, \allowbreak 0.88\}$ 与子模冗余惩罚权重 $\lambda_{\text{red}} \in \{0.00, \allowbreak 0.25, \allowbreak 0.55, \allowbreak 0.85, \allowbreak 1.15\}$ 构成的 $5 \times 5$ 超参数敏感性热力图。在 $\omega_1 \in [0.45, 0.88]$ 且 $\lambda_{\text{red}} \in [0.25, 0.55]$ 的宽广内部区域内，多跳 F1 稳定保持在 $52.04\%$--$55.13\%$ 的高水平平台（在 $\omega_1 = 0.58, \lambda_{\text{red}} = 0.25$ 处达到峰值 $55.13\%$ F1），证明方法具有极强的超参数稳健性。
+图~\ref{fig:sens_slm_cn}a 展示了在 $N = 120$ 多跳诊断子集上 $\omega_1 \in \{0.30, 0.45, 0.58, 0.72, 0.88\}$ 与 $\lambda_{\text{red}} \in \{0.00, 0.25, 0.50, 0.80, 1.10\}$ 的二维敏感性热力图：在 $\omega_1 \in [0.58, 0.88] \times \lambda_{\text{red}} \in [0.25, 0.80]$ 的宽广内部平台区内，多跳 F1 稳定保持在 $51.92\%$--$55.59\%$ 高水平（峰值 $55.59\%$ F1），证明方法对超参数扰动高度稳健。
 
 \begin{figure}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
@@ -75,24 +85,24 @@
 \caption{超参数稳健性与跨端侧小语言模型泛化分析：（\textbf{a}）在 $N = 120$ 多跳分层诊断子集上 $(\omega_1, \lambda_{\mathrm{red}})$ 二维网格多跳 F1（\%）敏感性热力图；（\textbf{b}）在 $N = 800$ 分层测试集上横跨 \texttt{Qwen2.5}（1.5B、3B、7B）与 \texttt{Llama-3.2}（3B）四款端侧 4-bit 量化模型的即插即用宏平均 F1 对比。\label{fig:sens_slm_cn}}
 \end{figure}
 
-由于 CARE-RAG 完全在自然语言话语空间运行且无需针对下游生成器训练，精炼后的紧凑上下文可直接零样本迁移至不同家族的端侧小模型。表~\ref{tab:cross_slm_cn} 与图~\ref{fig:sens_slm_cn}b 报告了在四款 4-bit 量化端侧模型（$800$ 道分层测试题）上的评测结果。
+表~\ref{tab:cross_slm_cn} 与图~\ref{fig:sens_slm_cn}b 报告了在四款 4-bit 量化端侧小模型（$800$ 道分层测试题）上的零样本泛化评测结果。
 
 \input{tables_cn/table3}
 
-在全部四款端侧模型上，CARE-RAG 均一致夺得最高宏平均 EM 与宏平均 F1（词元削减率约 $75.7\%$）：
+在全部四款端侧模型上，CARE-RAG 均同时取得最高准确率，且推理延迟全面低于全量拼接与交叉编码段落 Top-4（词元削减约 $76.2\%$）：
 \begin{itemize}
-    \item \textbf{赋能 1.5B 超轻量模型反超未压缩 3B 模型：}\texttt{Qwen2.5-1.5B} 接入 CARE-RAG 后宏平均 F1 由 $47.46\%$ 跃升至 \textbf{$51.65\%$}（$+4.19$ F1），一举超越\textbf{未压缩的 \texttt{Qwen2.5-3B}}（$49.20\%$ F1），且端到端延迟仅为后者的 $52\%$（$363.8$~ms vs.\ $699.3$~ms），峰值内存仅需 $1.36$~GB。
-    \item \textbf{跨架构家族迁移至 \texttt{Llama-3.2-3B}：}在 \texttt{Llama-3.2-3B-Instruct-4bit} 上，CARE-RAG 将宏平均 EM 提升 $+6.25$ 个百分点（$42.13\% \to 48.38\%$），宏平均 F1 提升 $+5.99$ 个百分点（$52.86\% \to 58.84\%$），在 \textit{MuSiQue} 上较段落重排 Top-4 大幅领先 $+7.59$ F1（$43.13\%$ vs.\ $35.55\%$），同时实现 $1.51\times$ 推理加速。
-    \item \textbf{在 \texttt{Qwen2.5-7B} 上的规模协同效应：}在更强的 7B 模型上，CARE-RAG 将宏平均 F1 推高至 \textbf{$60.64\%$}，其中在 2--4 跳 \textit{MuSiQue} 上较全量拼接飙升 $+11.49$ F1（$47.09\%$ vs.\ $35.60\%$）。
+    \item \textbf{赋能 1.5B 超轻量模型跨级反超未压缩及重排后的 3B 模型：}\texttt{Qwen2.5-1.5B} 接入 CARE-RAG 后宏平均 F1 由 $47.44\%$ 跃升至 \textbf{$53.28\%$}（$+5.84$ F1，延迟仅 \textbf{$188.8$~ms}，较全量拼接加速 $1.60\times$），不仅超越未压缩的 \texttt{Qwen2.5-3B}（$49.21\%$ F1，$727.6$~ms），甚至反超 \texttt{Qwen2.5-3B + 交叉编码 Top-4}（$50.91\%$ F1，$397.4$~ms），延迟仅为后两者的 $47.5\%$ 与 $25.9\%$，峰值内存仅占 $1.39$~GB。
+    \item \textbf{赋能 3B 模型跨级反超未压缩及重排后的 7B 模型：}在异构家族 \texttt{Llama-3.2-3B-Instruct-4bit} 上，CARE-RAG 将宏平均 EM 大幅提升 $+7.37$ 个百分点（$42.25\% \to 49.62\%$），宏平均 F1 飙升 \textbf{$+8.00$ 个百分点}（$52.89\% \to 60.89\%$，较 \textbf{B5} 提升 $+4.98$ F1，其中 \textit{MuSiQue} 跃升 $+9.3$ F1 达 $45.0\%$），以仅 \textbf{$300.1$~ms} 的延迟一举反超未压缩 \texttt{Qwen2.5-7B}（$58.07\%$ F1，$1{,}612.4$~ms，快 $5.37\times$）与重排后 \texttt{Qwen2.5-7B}（$58.49\%$ F1，$789.5$~ms）。
+    \item \textbf{在 \texttt{Qwen2.5-7B} 上的持续扩展增益：}在更强的 7B 模型上，CARE-RAG 进一步将宏平均 F1 推高至 \textbf{$61.44\%$}、宏平均 EM 达 \textbf{$50.50\%$}（较全量拼接提升 $+3.37$ F1，其中 \textit{MuSiQue} 大幅提升 $+10.2$ F1）。
 \end{itemize}
 
 \input{tables_cn/table5}
 
-表~\ref{tab:hardware_cn} 给出了在 32~GB Apple M6 端侧工作站上的分阶段实测延迟拆解与峰值统一内存占用。CARE-RAG 精炼流水线的总固定开销稳定在 \textbf{235.3--236.2~ms/query}，具体由缩写安全切句与 BM25 评分（$1.99$~ms）、MPS FP16 双塔向量编码（$79.94$~ms）、候选短名单交叉编码器打分（$149.89$~ms）以及纯 CPU 端二分图传播、分位数校准、子模贪心求解与 U 型调度（仅 \textbf{3.50--4.33~ms}）组成。由于削减 $75.7\%$ 输入词元使 SLM 预填充与生成耗时锐减 $63.1\%$--$69.6\%$（如 \texttt{Qwen2.5-7B} 生成耗时由 $1{,}813.0$~ms 降至 $616.9$~ms），CARE-RAG 在 3B 模型上实现 $1.46\times$--$1.51\times$ 端到端加速，在 \texttt{Qwen2.5-7B} 上实现 \textbf{$2.13\times$ 净加速}（$852.3$~ms vs.\ $1{,}813.0$~ms），且 MLX 峰值统一内存严格控制在 \textbf{1.36--4.45~GB} 之内（编码器常驻显存仅 $0.69$~GB），在消费级轻薄本上预留逾 $26$~GB 充裕内存空间。
+表~\ref{tab:hardware_cn} 展示了在 32~GB Apple M6 端侧工作站上的分阶段实测延迟拆解与峰值统一内存占用。得益于 FP16 直接张量批处理与一阶段配额保护桥接预筛（$K_{\text{short}}=36$），CARE-RAG 的总精炼固定开销压缩至仅 \textbf{82.1--82.3~ms/query}，具体由切句、BM25 与一阶段桥接预筛（$1.72$~ms）、MPS FP16 双塔联立编码（$21.33$~ms）、短名单交叉编码打分（$57.39$~ms）以及纯 CPU 端二分图传播、分位数校准、CELF 子模求解与 U 型重排（仅 \textbf{1.66--1.86~ms}）组成。削减 $76.2\%$ 输入词元使 SLM 生成耗时锐减 $64.7\%$--$68.4\%$，从而在\textbf{全部参数量级}上实现端到端净加速——\texttt{Qwen2.5-1.5B} 加速 \textbf{$1.60\times$}、\texttt{Llama-3.2-3B} 加速 \textbf{$1.98\times$}、\texttt{Qwen2.5-3B} 加速 \textbf{$2.18\times$}、\texttt{Qwen2.5-7B} 加速 \textbf{$2.72\times$}（$592.1$~ms vs.\ $1{,}612.4$~ms），且 MLX 峰值统一内存严格控制在 \textbf{1.39--4.46~GB}（编码器共享显存 $0.69$~GB）。
 
 \subsection{真实四跳复杂问答定性案例剖析}
 \label{subsec:case_study_cn}
-图~\ref{fig:case_study_cn} 展示了测试集中一道真实的四跳 \textit{MuSiQue} 样本（\path{musique_4hop1__802394_153080_33897_81096}）：\textit{“Who won the Indy Car Race in the largest populated city of the state where the performer of Mingus Plays Piano is from?”}。作答该题需依次串联四篇完全无查询字面重叠的维基百科段落：（1）专辑《\textit{Mingus Plays Piano}》的演奏者为 \textbf{Charles Mingus}；（2）\textit{Charles Mingus} 出生于美国\textbf{亚利桑那州}（Arizona）诺加利斯；（3）\textit{Tucson, Arizona} 指出亚利桑那州人口最多的第一大城市为\textbf{菲尼克斯}（Phoenix）；（4）\textit{Desert Diamond West Valley Phoenix Grand Prix} 记载传奇赛车手 \textbf{Mario Andretti} 在菲尼克斯赢得了印地赛车冠军。
+图~\ref{fig:case_study_cn} 展示了独立测试集中一道真实的四跳 \textit{MuSiQue} 样本（\path{musique_4hop1__324759_378185_282674_759393}）：\textit{“What is the capital of the county that shares a border with the county where Pierce Manufacturing's headquarters are located?”}。作答该题需依次串联四篇无查询字面重叠的文档：（1）\textit{Pierce Manufacturing} 指出公司总部位于威斯康星州\textbf{阿普尔顿}（Appleton, Wisconsin）；（2）\textit{John C.\ Petersen} 确立阿普尔顿隶属\textbf{奥塔加米县}（Outagamie County）；（3）\textit{Pulaski High School} 连接奥塔加米县与其接壤的邻县\textbf{布朗县}（Brown County, Wisconsin）；（4）\textit{Jerome Quinn} 给出威斯康星州布朗县首府城市为\textbf{格林贝}（\textbf{Green Bay}）。
 
 \begin{figure}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
@@ -102,4 +112,4 @@
 \caption{在真实独立测试集四跳 \textit{MuSiQue} 复杂问题上的定性推理对比（\texttt{Qwen2.5-3B-Instruct-4bit}），直观对比未压缩全量拼接（\textbf{B2}）、词元级剪枝（\textbf{B7 LLMLingua-2}）与本文 \textbf{CARE-RAG}。\label{fig:case_study_cn}}
 \end{figure}
 
-当输入全部 12 篇检索段落（$1{,}669$ 词元，耗时 $780$~ms）时，\textbf{B2 全量拼接}被候选池中多篇关于菲尼克斯赛道 NASCAR 房车赛的高频干扰段落误导，错误输出房车赛冠军 \texttt{Denny Hamlin}（$\text{EM} = 0.0\%$）；\textbf{B7 LLMLingua-2}（$839$ 词元，耗时 $529$~ms）在词元裁剪时截断了出生地与城市人口比较的中间桥接从句，同样输出错误答案 \texttt{Denny Hamlin}（$\text{EM} = 0.0\%$）。相比之下，CARE-RAG 借助两步二分图传播成功打通 \textit{Mingus Plays Piano} $\to$ \textit{Charles Mingus} $\to$ \textit{Arizona / Phoenix} 四跳证据链，仅以 \textbf{340 个词元}（压缩 $79.6\%$）与 \textbf{483~ms} 总耗时（较 \textbf{B2} 实现 $1.62\times$ 加速）精准输出唯一标准答案 \texttt{Mario Andretti}（$\text{EM} = 100.0\%$）。
+当输入全部 12 篇检索段落（$1{,}130$ 词元，耗时 $540$~ms）时，\textbf{B2 全量拼接}被包含“首府/总部”字面高频词的无关地理段落误导，幻觉输出 \texttt{Port Blair}（$\text{EM} = 0.0\%$）；\textbf{B7 LLMLingua-2}（$540$ 词元，耗时 $330$~ms）在词元裁剪时截断了县界相邻关系从句，同样错误输出 \texttt{Lyon}（$\text{EM} = 0.0\%$）。相比之下，CARE-RAG 借助两步二分图传播打通 \textit{Pierce Manufacturing} $\to$ \textit{Appleton / Outagamie County} $\to$ \textit{Brown County / Green Bay} 四跳证据链，仅以 \textbf{295 个词元}（压缩 $73.9\%$）与 \textbf{275~ms} 总耗时（较 \textbf{B2} 加速 $1.96\times$，且比 \textbf{B7} 更快 $55$~ms）精准输出唯一标准答案 \texttt{Green Bay}（$\text{EM} = 100.0\%$）。

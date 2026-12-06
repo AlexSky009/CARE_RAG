@@ -1,7 +1,8 @@
 """
-Unit tests verifying mathematical properties, budget constraints, coreference
-anchoring, multi-hop entity-bridge propagation, intra-document chronological
-U-scheduling, and QA evaluation metrics of CARE-RAG.
+Unit tests verifying mathematical properties, exact set-function marginal identity,
+CELF lazy-greedy equivalence, Branch-and-Bound exact optimality upper bounds,
+cluster-header amortized token accounting, Stage-1 bridge-guided shortlisting,
+2025-2026 baselines (B9, B10), and mechanistic grounding metrics of CARE-RAG.
 """
 
 import sys
@@ -12,36 +13,48 @@ SRC_ROOT = Path(__file__).resolve().parents[1]
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from care_rag.discourse_graph import (
-    decompose_passages_to_units,
-    compute_bipartite_entity_bridge_scores,
+from care_rag.baselines import (
+    baseline_b9_window_contextual_pruner,
+    baseline_b10_entity_graph_topk,
 )
 from care_rag.calibrated_scorer import (
     CalibratedScorerConfig,
     calibrate_signal_distribution,
-    compute_lexical_bm25_scores,
     compute_calibrated_relevance,
+    compute_noisy_or_doc_priors,
 )
-from care_rag.submodular_selector import (
-    SubmodularSelectorConfig,
-    select_submodular_evidence_set,
+from care_rag.discourse_graph import (
+    compute_bipartite_entity_bridge_scores,
+    compute_stage1_bridge_shortlist,
+    decompose_passages_to_units,
 )
 from care_rag.entropy_scheduler import (
     EntropyBudgetConfig,
     compute_entropy_token_budget,
-    schedule_coherent_u_order,
+    render_scheduled_units,
     run_care_rag_refinement,
+    schedule_coherent_u_order,
 )
 from care_rag.evaluation import (
+    evaluate_context_grounding,
     evaluate_prediction,
     paired_bootstrap_significance,
 )
+from care_rag.submodular_selector import (
+    SubmodularSelectorConfig,
+    build_similarity_and_coverage_matrices,
+    compute_exact_marginal_gain,
+    evaluate_submodular_objective,
+    select_submodular_evidence_set,
+    solve_exact_submodular_knapsack,
+)
 
 
-def test_coreference_anchoring_and_bridge_propagation():
+def test_coreference_anchoring_bridge_propagation_and_shortlisting():
     passages = [
         {
             "title": "Inception",
+            "is_supporting": True,
             "sentences": [
                 "Inception is a 2010 science fiction action film written and directed by Christopher Nolan.",
                 "It grossed over 836 million dollars worldwide.",
@@ -49,6 +62,7 @@ def test_coreference_anchoring_and_bridge_propagation():
         },
         {
             "title": "Christopher Nolan",
+            "is_supporting": True,
             "sentences": [
                 "Christopher Edward Nolan is a British and American filmmaker.",
                 "His younger brother Jonathan Nolan frequently collaborates on screenplays.",
@@ -56,12 +70,14 @@ def test_coreference_anchoring_and_bridge_propagation():
         },
         {
             "title": "Jonathan Nolan",
+            "is_supporting": True,
             "sentences": [
                 "Jonathan Nolan was born on 6 June 1976 in London.",
             ],
         },
         {
             "title": "Random Distractor",
+            "is_supporting": False,
             "sentences": [
                 "Bananas are cultivated in tropical regions with high humidity.",
             ],
@@ -69,28 +85,36 @@ def test_coreference_anchoring_and_bridge_propagation():
     ]
     units = decompose_passages_to_units(passages, use_discourse_anchoring=True)
     assert len(units) == 6
-    # Sentence 1 of Inception starts with "It" -> must trigger coreference repair
     assert units[1].has_anaphora_repair is True
     assert "Inception" in units[1].scoring_text
-    # Sentence 1 of Christopher Nolan starts with "His" -> must trigger coreference repair
     assert units[3].has_anaphora_repair is True
 
-    # Simulate high Hop-1 anchor relevance on Inception sentence 0
     anchor = np.array([0.95, 0.20, 0.25, 0.30, 0.15, 0.05], dtype=np.float32)
     bridge = compute_bipartite_entity_bridge_scores(
         query="When was the younger brother of the director of Inception born?",
         units=units,
         anchor_scores=anchor,
     )
-    # Hop-2 (Christopher Nolan) and Hop-3 (Jonathan Nolan) must receive strictly positive bridge mass,
-    # whereas Random Distractor receives 0.0
     assert bridge[2] > 0.20
     assert bridge[3] > 0.20
-    assert bridge[4] > 0.05  # 2nd-step bridge to Jonathan Nolan!
+    assert bridge[4] > 0.05
     assert bridge[5] == 0.0
 
+    # Verify Stage-1 bridge-guided shortlisting rescues Hop-3 unit (idx 4) even if raw query lex=0
+    dense_sims = np.array([0.85, 0.35, 0.30, 0.32, 0.18, 0.28], dtype=np.float32)
+    lex_scores = np.array([5.2, 0.4, 0.2, 0.5, 0.0, 0.3], dtype=np.float32)
+    short_idx = compute_stage1_bridge_shortlist(
+        query="When was the younger brother of the director of Inception born?",
+        units=units,
+        dense_sims=dense_sims,
+        lex_scores=lex_scores,
+        shortlist_k=4,
+    )
+    assert 0 in short_idx and 3 in short_idx and 4 in short_idx
+    assert 5 not in short_idx
 
-def test_calibration_scale_invariance():
+
+def test_calibration_scale_invariance_and_noisy_or_prior():
     raw = np.array([0.1, 0.2, 0.5, 2.0, 10.0], dtype=np.float64)
     scaled = raw * 500.0 + 1234.0
     c1 = calibrate_signal_distribution(raw)
@@ -99,8 +123,122 @@ def test_calibration_scale_invariance():
     assert np.all((c1 > 0.0) & (c1 < 1.0))
     assert np.all(np.diff(c1) > 0.0)
 
+    passages = [
+        {"title": "D1", "sentences": ["S1.", "S2."]},
+        {"title": "D2", "sentences": ["S3."]},
+    ]
+    units = decompose_passages_to_units(passages)
+    priors = compute_noisy_or_doc_priors(units, np.array([0.80, 0.50, 0.10]))
+    assert priors[0] == priors[1]
+    assert priors[0] > 0.80
+    assert abs(priors[2] - 0.10) < 1e-6
 
-def test_submodular_duplicate_suppression_and_budget():
+
+def test_exact_marginal_identity_and_branch_and_bound_optimality():
+    rng = np.random.default_rng(42)
+    passages = [
+        {"title": f"Doc{d}", "sentences": [f"Unique sentence {d}_{s} content words." for s in range(3)]}
+        for d in range(4)
+    ]
+    units = decompose_passages_to_units(passages)
+    for u in units:
+        u.token_count = 20
+        u.body_token_count = 15
+        u.header_token_count = 5
+
+    m = len(units)
+    rel = rng.uniform(0.1, 0.95, size=m).astype(np.float64)
+    emb = rng.normal(size=(m, 16)).astype(np.float64)
+    cfg = SubmodularSelectorConfig(gamma_cov=0.25, lambda_red=0.50, tau_sim=0.55)
+
+    dense_sim, psi_ex_sq, cov_idx, cov_w = build_similarity_and_coverage_matrices(
+        units, rel, emb, cfg
+    )
+
+    # Verify exact mathematical identity: Delta F_q(u | S) == F_q(S U {u}) - F_q(S)
+    # including C^1-smooth concave document-cluster saturation!
+    cfg_sat = SubmodularSelectorConfig(
+        gamma_cov=0.25, lambda_red=0.50, tau_sim=0.55, doc_sat_threshold=0.50, doc_sat_exponent=0.55
+    )
+    subset = [0, 1, 3, 7]
+    f_base = evaluate_submodular_objective(
+        subset,
+        rel,
+        dense_sim,
+        psi_ex_sq,
+        cov_idx,
+        cov_w,
+        cfg_sat.gamma_cov,
+        cfg_sat.lambda_red,
+        units=units,
+        doc_sat_threshold=cfg_sat.doc_sat_threshold,
+        doc_sat_exponent=cfg_sat.doc_sat_exponent,
+        use_doc_saturation=True,
+    )
+    doc_masses = {}
+    for idx_s in subset:
+        doc_masses[units[idx_s].doc_idx] = doc_masses.get(units[idx_s].doc_idx, 0.0) + float(rel[idx_s])
+    cov_max = np.max(np.maximum(0.0, dense_sim[np.ix_(cov_idx, subset)]), axis=1)
+    for cand in range(m):
+        if cand in subset:
+            continue
+        mg = compute_exact_marginal_gain(
+            cand,
+            subset,
+            cov_max,
+            rel,
+            dense_sim,
+            psi_ex_sq,
+            cov_idx,
+            cov_w,
+            cfg_sat.gamma_cov,
+            cfg_sat.lambda_red,
+            current_doc_mass=doc_masses.get(units[cand].doc_idx, 0.0),
+            doc_sat_threshold=cfg_sat.doc_sat_threshold,
+            doc_sat_exponent=cfg_sat.doc_sat_exponent,
+            use_doc_saturation=True,
+        )
+        f_new = evaluate_submodular_objective(
+            subset + [cand],
+            rel,
+            dense_sim,
+            psi_ex_sq,
+            cov_idx,
+            cov_w,
+            cfg_sat.gamma_cov,
+            cfg_sat.lambda_red,
+            units=units,
+            doc_sat_threshold=cfg_sat.doc_sat_threshold,
+            doc_sat_exponent=cfg_sat.doc_sat_exponent,
+            use_doc_saturation=True,
+        )
+        assert abs(mg - (f_new - f_base)) < 1e-11
+
+    # Verify exact Branch-and-Bound global optimum >= CELF greedy value under concave saturation
+    greedy_sel = select_submodular_evidence_set(units, rel, emb, token_budget=75, cfg=cfg_sat, enforce_early_stop=False)
+    greedy_val = evaluate_submodular_objective(
+        greedy_sel,
+        rel,
+        dense_sim,
+        psi_ex_sq,
+        cov_idx,
+        cov_w,
+        cfg_sat.gamma_cov,
+        cfg_sat.lambda_red,
+        units=units,
+        doc_sat_threshold=cfg_sat.doc_sat_threshold,
+        doc_sat_exponent=cfg_sat.doc_sat_exponent,
+        use_doc_saturation=True,
+    )
+    opt_sel, opt_val, certified = solve_exact_submodular_knapsack(
+        units, rel, emb, token_budget=75, cfg=cfg_sat, max_candidates=m
+    )
+    assert certified is True
+    assert opt_val >= greedy_val - 1e-9
+    assert greedy_val / max(opt_val, 1e-8) >= 0.90
+
+
+def test_submodular_duplicate_suppression_and_cluster_header_deduplication():
     passages = [
         {"title": "DocA", "sentences": ["Marie Curie won the Nobel Prize in Physics in 1903."]},
         {"title": "DocB", "sentences": ["In 1903, Marie Curie was awarded the Nobel Prize in Physics."]},
@@ -111,7 +249,6 @@ def test_submodular_duplicate_suppression_and_budget():
         u.token_count = 15
 
     rel = np.array([0.92, 0.90, 0.78], dtype=np.float32)
-    # DocA and DocB are near-identical embeddings; DocC is orthogonal
     emb = np.array(
         [
             [1.0, 0.0, 0.0],
@@ -122,20 +259,31 @@ def test_submodular_duplicate_suppression_and_budget():
     )
     cfg = SubmodularSelectorConfig(lambda_red=0.80, tau_sim=0.65, early_stop_ratio=0.05)
     sel = select_submodular_evidence_set(units, rel, emb, token_budget=32, cfg=cfg)
-    # Budget allows 2 units (30 <= 32): must pick unit 0 and complementary unit 2, skipping clone unit 1
     assert sel == [0, 2]
 
+    # Verify deduplicated cluster header rendering
+    multi_p = [{"title": "Inception", "sentences": ["First fact.", "Second fact."]}]
+    u_m = decompose_passages_to_units(multi_p)
+    rendered = render_scheduled_units([0, 1], u_m, use_u_schedule=True, deduplicate_cluster_headers=True)
+    assert rendered == "[Inception] First fact. Second fact."
+    assert rendered.count("[Inception]") == 1
 
-def test_entropy_monotonicity_and_coherent_u_schedule():
+
+def test_entropy_monotonicity_u_schedule_baselines_and_grounding():
     passages = [
-        {"title": f"Doc{d}", "sentences": [f"Fact {d}.1 about entity.", f"Fact {d}.2 follow-up."]}
+        {
+            "title": f"Doc{d}",
+            "is_supporting": d in (0, 2),
+            "sentences": [f"Fact {d}.1 about entity Mario Andretti.", f"Fact {d}.2 follow-up race."],
+        }
         for d in range(4)
     ]
     units = decompose_passages_to_units(passages)
     for u in units:
         u.token_count = 20
+        u.body_token_count = 16
+        u.header_token_count = 4
 
-    # Concentrated single-peak relevance vs flat diffuse multi-hop relevance
     peaked = np.array([0.99, 0.05, 0.04, 0.03, 0.03, 0.02, 0.02, 0.01], dtype=np.float32)
     diffuse = np.array([0.82, 0.79, 0.78, 0.76, 0.75, 0.73, 0.70, 0.68], dtype=np.float32)
 
@@ -148,13 +296,24 @@ def test_entropy_monotonicity_and_coherent_u_schedule():
     assert h_high > h_low
     assert b_high > b_low
 
-    # Verify intra-document chronological sentence ordering in U-schedule
-    selected = [1, 0, 5, 4, 2]  # deliberately reversed sent_idx within Doc0 and Doc2
+    selected = [1, 0, 5, 4, 2]
     scores = np.array([0.95, 0.80, 0.70, 0.10, 0.88, 0.85, 0.10, 0.10], dtype=np.float32)
     ordered = schedule_coherent_u_order(selected, units, scores, use_u_schedule=True)
-    # Doc0 (peak 0.95) at head in chronological order [0, 1]; Doc2 (peak 0.88) at tail in order [4, 5]
     assert ordered[:2] == [0, 1]
     assert ordered[-2:] == [4, 5]
+
+    # Verify B9 & B10 baselines
+    b9_ctx = baseline_b9_window_contextual_pruner(units, scores, threshold_tau=0.25, max_budget=80)
+    b10_ctx = baseline_b10_entity_graph_topk("Who is Mario Andretti?", units, scores, fixed_budget=80)
+    assert len(b9_ctx) > 10
+    assert len(b10_ctx) > 10
+
+    # Verify grounding metrics
+    clean_ctx = "[Doc0] Fact 0.1 about entity Mario Andretti.\n[Doc2] Fact 2.1 about entity Mario Andretti."
+    g_metrics = evaluate_context_grounding(clean_ctx, passages, ["Mario Andretti"])
+    assert g_metrics["all_hop_recall"] == 100.0
+    assert g_metrics["answer_in_context"] == 100.0
+    assert g_metrics["support_word_snr"] >= 90.0
 
 
 def test_metrics_and_bootstrap():

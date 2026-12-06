@@ -56,11 +56,11 @@ if [ ! -f "04_Experimental_Outputs/feature_shards/test_hotpotqa_arrays.npz" ] ||
     .venv/bin/python 03_CARE_RAG_Source_Code/experiments/step2_extract_mps_features.py --splits dev test stress
 fi
 
-echo "[4/7] Running Dev-400 hyperparameter calibration & Test-1600 main/ablation/stress suite..."
+echo "[4/7] Running Dev-400 hyperparameter calibration & Test-1600 main/ablation/stress/optimality suite..."
 if [ ! -f "04_Experimental_Outputs/logs/dev_400_calibrated_config.json" ] || [ -n "${FORCE_SLM_FLAG}" ]; then
     .venv/bin/python 03_CARE_RAG_Source_Code/experiments/step3_calibrate_dev_params.py
 fi
-.venv/bin/python 03_CARE_RAG_Source_Code/experiments/step4_run_main_and_ablations.py --stages main ablation pareto sensitivity stress ${FORCE_SLM_FLAG}
+.venv/bin/python 03_CARE_RAG_Source_Code/experiments/step4_run_main_and_ablations.py --stages main ablation pareto sensitivity stress optimality ${FORCE_SLM_FLAG}
 
 echo "[5/7] Running Cross-SLM generalization across 4 quantized edge models & hardware profiling..."
 .venv/bin/python 03_CARE_RAG_Source_Code/experiments/step5_run_cross_slm_and_prof.py ${FORCE_SLM_FLAG}

@@ -1,16 +1,18 @@
 """
-Unified implementation of all 8 RAG compression and reranking baselines (B1-B8)
-evaluated under identical retrieval pools and token accounting.
+Unified implementation of all 10 RAG compression and reranking baselines (B1-B10)
+evaluated under identical retrieval pools and token accounting, including
+2025-2026 contextual window pruning (FIT-RAG/Provence style) and query-local
+entity-graph selection (MiniRAG-Light style).
 """
 
 from __future__ import annotations
 
 import re
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Sequence, Set, Tuple
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from .discourse_graph import DiscourseUnit
+from .discourse_graph import DiscourseUnit, compute_bipartite_entity_bridge_scores
 
 _TOK_RE = re.compile(r"[A-Za-z0-9]+")
 
@@ -155,3 +157,95 @@ def baseline_b8_classic_mmr_sentence(
         used_tokens += max(1, int(units[best_i].token_count))
 
     return "\n".join(units[i].prompt_text for i in selected)
+
+
+def baseline_b9_window_contextual_pruner(
+    units: Sequence[DiscourseUnit],
+    raw_cross_probs: np.ndarray,
+    threshold_tau: float = 0.25,
+    max_budget: int = 380,
+) -> str:
+    """
+    B9: Sliding-Window Contextual Extractive Pruner (representative of 2025
+    sentence/window pruners such as FIT-RAG / Provence):
+    Scores sliding 3-sentence intra-passage windows via local neural entailment
+    pooling (`0.60 * center + 0.20 * left + 0.20 * right`), prunes spans below
+    confidence threshold `threshold_tau` (retaining at least top-2 spans), and
+    preserves passage-independent ordering without cross-document clone
+    suppression, bipartite bridge propagation, or U-scheduling.
+    """
+    m = len(units)
+    if m == 0:
+        return ""
+
+    cp = np.clip(np.asarray(raw_cross_probs, dtype=np.float64), 0.0, 1.0)
+    win_scores = np.zeros(m, dtype=np.float64)
+    doc_map: Dict[Tuple[int, int], int] = {
+        (u.doc_idx, u.sent_idx): idx for idx, u in enumerate(units)
+    }
+
+    for i, u in enumerate(units):
+        left_i = doc_map.get((u.doc_idx, u.sent_idx - 1))
+        right_i = doc_map.get((u.doc_idx, u.sent_idx + 1))
+        p_c = cp[i]
+        p_l = cp[left_i] if left_i is not None else p_c
+        p_r = cp[right_i] if right_i is not None else p_c
+        win_scores[i] = 0.60 * p_c + 0.20 * p_l + 0.20 * p_r
+
+    ranked = list(np.argsort(-win_scores))
+    chosen_idx: List[int] = []
+    used = 0
+    for rank_pos, idx in enumerate(ranked):
+        i = int(idx)
+        if rank_pos >= 2 and win_scores[i] < threshold_tau:
+            break
+        c = max(1, int(units[i].token_count))
+        if chosen_idx and used + c > max_budget:
+            continue
+        chosen_idx.append(i)
+        used += c
+
+    # Passage-independent pruning retains original retrieval passage order
+    chosen_idx.sort()
+    return "\n".join(units[i].prompt_text for i in chosen_idx)
+
+
+def baseline_b10_entity_graph_topk(
+    query: str,
+    units: Sequence[DiscourseUnit],
+    dense_sims: np.ndarray,
+    fixed_budget: int = 360,
+) -> str:
+    """
+    B10: Query-Local Entity-Graph Topology Selection (representative of 2026
+    lightweight graph-based SLM retrieval such as MiniRAG-Light):
+    Ranks discourse units via bi-encoder similarity + entity-graph topology
+    activation under a fixed token cap, WITHOUT tri-signal rank-quantile
+    calibration, submodular clone penalization, or entropy-adaptive U-scheduling.
+    """
+    m = len(units)
+    if m == 0:
+        return ""
+
+    d = np.asarray(dense_sims, dtype=np.float64)
+    d_norm = (d - np.min(d)) / (np.ptp(d) + 1e-8)
+    topo = compute_bipartite_entity_bridge_scores(
+        query=query,
+        units=units,
+        anchor_scores=d_norm,
+        damping_step2=0.45,
+    )
+    graph_score = d_norm + 0.35 * np.asarray(topo, dtype=np.float64)
+    ranked = np.argsort(-graph_score)
+
+    chosen: List[int] = []
+    used = 0
+    for idx in ranked:
+        i = int(idx)
+        c = max(1, int(units[i].token_count))
+        if chosen and used + c > fixed_budget:
+            continue
+        chosen.append(i)
+        used += c
+
+    return "\n".join(units[i].prompt_text for i in chosen)

@@ -1,0 +1,21 @@
+\begin{table}[H]
+\caption{Mechanistic evidence-grounding diagnostics across $N=1{,}600$ test queries, reporting Multi-Hop All-Supporting-Passage Recall, Answer-in-Context Recall, Supporting-Token Signal-to-Noise Density (SNR), and Token Efficiency (F1 per $100$ context tokens).\label{tab:grounding}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\begin{tabularx}{\fulllength}{lCCCCC}
+\toprule
+\textbf{Method} & \textbf{Multi-Hop All-Support} & \textbf{Answer Recall} & \textbf{Evidence SNR} & \textbf{F1 / 100 Tok.} & \textbf{Avg.\ Tok.} \\
+\midrule
+B2: Full Top-$K$ Concatenation & 100.0\% & 97.4\% & 44.5\% & 3.30 & 1467 \\
+B5: Cross-Encoder Chunk Top-4 & 78.8\% & 84.2\% & 62.6\% & 8.77 & 592 \\
+B6: Unanchored Sent.\ Top-$k$ & 84.2\% & 82.0\% & 60.1\% & 14.75 & 340 \\
+B7: LLMLingua-2 Token Pruning & 95.5\% & 79.2\% & 42.6\% & 6.92 & 646 \\
+B8: Classic MMR Selection & 77.5\% & 67.4\% & 65.0\% & 13.47 & 335 \\
+B9: Window Contextual Pruner & 55.6\% & 62.4\% & 80.3\% & 26.50 & 170 \\
+B10: Entity-Graph Top-$k$ & 83.5\% & 81.6\% & 72.2\% & 14.74 & 356 \\
+\midrule
+\textbf{CARE-RAG (Ours)} & \textbf{89.4\%} & \textbf{87.2\%} & \textbf{75.4\%} & \textbf{15.76} & \textbf{349} \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}

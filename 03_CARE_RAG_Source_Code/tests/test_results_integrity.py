@@ -2,9 +2,11 @@
 End-to-End Scientific Integrity & Reproducibility Verification Suite:
   1. Verifies zero ID leakage between Dev-400, Test-1600, and Stress-200 splits,
      plus exact SHA-256 checksums against `dataset_split_manifest.json`.
-  2. Recomputes EM, F1, SubEM, Context Tokens, and Latency directly from raw per-query
-     JSONL prediction logs and asserts exact numerical agreement (<1e-4) with summary JSON tables.
-  3. Audits `references_2025_2026.bib` to verify 100% valid `10.xxxx/...` DOIs, >=80%
+  2. Recomputes EM, F1, SubEM, All-Hop Recall, SNR, Context Tokens, and Latency
+     directly from raw per-query JSONL prediction logs and asserts exact numerical
+     agreement (<1e-4) with summary JSON tables across all 11 methods (B1-B10 + CARE-RAG).
+  3. Verifies Branch-and-Bound combinatorial optimality certificate >= 95% on Table 6.
+  4. Audits `references_2025_2026.bib` to verify 100% valid `10.xxxx/...` DOIs, >=80%
      2025-2026 recency, and absence of duplicate `Proceedings of the` booktitle bugs.
 """
 
@@ -68,7 +70,7 @@ def test_bibliography_dois_recency_and_formatting():
     assert BIB_PATH.exists(), "references_2025_2026.bib missing"
     content = BIB_PATH.read_text(encoding="utf-8")
     raw_entries = [e.strip() for e in re.split(r"(?=@\w+\{)", content) if e.strip()]
-    assert len(raw_entries) >= 42, f"Expected >=42 references, found {len(raw_entries)}"
+    assert len(raw_entries) >= 50, f"Expected >=50 references, found {len(raw_entries)}"
 
     recent_count = 0
     for entry in raw_entries:
@@ -89,7 +91,6 @@ def test_bibliography_dois_recency_and_formatting():
         doi_m = re.search(r"doi\s*=\s*\{(10\.\d{4,9}/[^\}]+)\}", entry)
         assert doi_m, f"Missing or invalid DOI in {bkey}"
 
-        # Guard against mdpi.bst duplicate "In Proceedings of the Proceedings of the..."
         if etype == "inproceedings":
             bt_m = re.search(r"booktitle\s*=\s*\{([^\}]+)\}", entry)
             if bt_m:
@@ -107,6 +108,7 @@ def test_table1_matches_raw_jsonl_logs():
         pytest.skip("Table 1 not generated yet")
 
     t1 = json.loads(t1_path.read_text(encoding="utf-8"))
+    assert len(t1) == 11, f"Expected 11 methods (B1-B10 + CARE-RAG), got {len(t1)}"
     for method_name, m_obj in t1.items():
         for ds_name, ds_metrics in m_obj["datasets"].items():
             jsonl_file = PRED_DIR / f"main_{method_name}_{ds_name}.jsonl"
@@ -140,7 +142,7 @@ def test_table2_ablations_match_raw_jsonl_logs():
             assert abs(float(np.mean([r["f1"] for r in rows])) - ds_metrics["f1"]) < 1e-4
 
 
-def test_hardware_profiling_additive_conservation():
+def test_hardware_profiling_additive_conservation_and_table6_optimality():
     t5_path = TABLE_DIR / "table5_apple_m6_hardware_profiling.json"
     if not t5_path.exists():
         pytest.skip("Table 5 not generated yet")
@@ -151,3 +153,9 @@ def test_hardware_profiling_additive_conservation():
         assert abs(comp_sum - round(h["end_to_end_care_ms"], 2)) < 0.05, (
             f"Additive latency mismatch for {slm_name}: {comp_sum} vs {h['end_to_end_care_ms']}"
         )
+
+    t6_path = TABLE_DIR / "table6_mechanistic_grounding_and_optimality.json"
+    if t6_path.exists():
+        t6 = json.loads(t6_path.read_text(encoding="utf-8"))
+        opt = t6["combinatorial_optimality_certificate"]
+        assert opt["mean_approximation_ratio_pct"] >= 95.0
