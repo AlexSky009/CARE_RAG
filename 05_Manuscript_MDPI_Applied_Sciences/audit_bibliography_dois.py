@@ -82,6 +82,7 @@ def verify_doi_metadata_online(doi: str, bib_title: str, bib_author: str, bib_ye
             first_family = c0.get("familyName") or str(c0.get("name", "")).split(",")[0]
         pub_yr = int(attrs.get("publicationYear") or 0)
         candidate_years = {pub_yr} if pub_yr else set()
+        date_fields = {"datacite_publication_year": str(pub_yr)} if pub_yr else {}
         source = "DataCite"
     else:
         r = requests.get(f"https://api.crossref.org/works/{doi}", headers=HEADERS, timeout=20)
@@ -92,10 +93,12 @@ def verify_doi_metadata_online(doi: str, bib_title: str, bib_author: str, bib_ye
         authors = msg.get("author") or []
         first_family = authors[0].get("family", "") if authors else ""
         candidate_years = set()
+        date_fields = {}
         for yf in ("published-print", "published-online", "published", "issued"):
             dp = msg.get(yf, {}).get("date-parts")
             if dp and dp[0] and isinstance(dp[0][0], int):
                 candidate_years.add(int(dp[0][0]))
+                date_fields[yf] = "-".join(str(x) for x in dp[0])
         source = "CrossRef"
 
     nt_bib = norm_ascii(bib_title)
@@ -123,6 +126,7 @@ def verify_doi_metadata_online(doi: str, bib_title: str, bib_author: str, bib_ye
         "api_title": api_title,
         "title_similarity": round(sim, 4),
         "api_years": sorted(candidate_years),
+        "api_dates": date_fields,
         "first_author_family": first_family,
     }
 

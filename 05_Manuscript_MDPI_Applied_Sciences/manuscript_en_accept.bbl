@@ -405,6 +405,21 @@ Joshi, M.; Choi, E.; Weld, D.S.; Zettlemoyer, L.
   Computational Linguistics (Volume 1: Long Papers),  2017, pp. 1601--1611.
 \newblock {\url{https://doi.org/10.18653/v1/P17-1147}}.
 
+\bibitem[Dokic et~al.(2026)Dokic, Martinovic, Zupan, and
+  Radman-Funaric]{dokic2026ragscale}
+Dokic, K.; Martinovic, M.; Zupan, M.; Radman-Funaric, M.
+\newblock {RAG Effectiveness Across Model Size and Architecture: A Cross-Family
+  Evaluation on a Domain-Specific Croatian Accounting Benchmark}.
+\newblock {\em Appl. Sci.} {\bf 2026}, {\em 16},~10901.
+\newblock {\url{https://doi.org/10.3390/app162110901}}.
+
+\bibitem[Wang et~al.(2025)Wang, Zhang, Li, Feng, and Zhang]{wang2025entropyseg}
+Wang, H.; Zhang, D.; Li, J.; Feng, Z.; Zhang, F.
+\newblock {Entropy-Optimized Dynamic Text Segmentation and RAG-Enhanced LLMs
+  for Construction Engineering Knowledge Base}.
+\newblock {\em Appl. Sci.} {\bf 2025}, {\em 15},~3134.
+\newblock {\url{https://doi.org/10.3390/app15063134}}.
+
 \bibitem[Nemhauser et~al.(1978)Nemhauser, Wolsey, and
   Fisher]{nemhauser1978submodular}
 Nemhauser, G.L.; Wolsey, L.A.; Fisher, M.L.

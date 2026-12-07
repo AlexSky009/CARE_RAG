@@ -41,7 +41,7 @@ u_i^{\text{score}} =
 b(q, u_i) = \frac{b_i^{(1)} + \delta_{\text{step2}} \, b_i^{(2)}}{\max\!\big(1.05,\; \max_{1 \le m \le M}\!\big(b_m^{(1)} + \delta_{\text{step2}} \, b_m^{(2)}\big)\big)}, \qquad \delta_{\text{step2}} = 0.50.
 \label{eq:bridge_final_cn}
 \end{equation}
-为在不牺牲多跳召回的前提下严格控制交叉编码推理开销，CEBP 在分位数校准后的轻量双塔与词法先验上先行执行一次耗时仅 $0.53$~ms 的**一阶段配额保护桥接短名单预筛**（$K_{\text{short}} = 36$），专门预留 $\lfloor K_{\text{short}}/4 \rfloor = 9$ 个席位保护跨文档高桥接显著度候选句，确保非字面匹配的二至四跳证据顺利进入单批次交叉编码评估。
+为在不牺牲多跳召回的前提下严格控制交叉编码推理开销，CEBP 在分位数校准后的轻量双塔与词法先验 $\tilde{a}_{\text{prior}} = 0.74\tilde{\phi}_{\text{dense}} + 0.26\tilde{\phi}_{\text{lex}}$ 上以参数 $(\delta_{\text{step2}}, q_0) = (0.55, 0.65)$ 先行执行一次耗时仅 $0.53$~ms 的**一阶段配额保护桥接短名单预筛**（$K_{\text{short}} = 36$），专门预留 $\lfloor K_{\text{short}}/4 \rfloor = 9$ 个席位保护跨文档高桥接显著度候选句（$b_{\text{prior}} > 0.02$），并与联合先验 $\tilde{a}_{\text{prior}} + 0.48 b_{\text{prior}}$ 的前 $27$ 个单元合并，确保非字面匹配的二至四跳证据顺利进入单批次交叉编码评估。
 
 \subsection{模块二：经验分位数校准与自包含 Noisy-OR 先验三信号评分（QCTS）}
 QCTS 融合三种互补相关性信号：（1）在 $K_{\text{short}}=36$ 短名单上单批执行的 \texttt{BAAI/bge-reranker-base} 交叉编码蕴含概率 $s_{\text{cross}}(q, u_i^{\text{score}})$；（2）单次合并批编码的 \texttt{BAAI/bge-small-en-v1.5} 稠密余弦相似度 $s_{\text{dense}}(q, u_i^{\text{score}})$；（3）融合稀有查询实体精确覆盖率的归一化 BM25 稀疏得分 $s_{\text{lex}}(q, u_i)$。针对各信号分布形态失配问题 \cite{meng2025qpp,alrababah2026scorebudget}，定义尺度不变经验分位数与四分位距（IQR）对数几率混合校准算子 $\tilde{\phi}_m : \mathbb{R}^M \to (0, 1)^M$：
@@ -54,16 +54,16 @@ QCTS 融合三种互补相关性信号：（1）在 $K_{\text{short}}=36$ 短名
 \hat{s}_{\text{doc}}(q, d) = 1 - \big(1 - p_{d,(1)}\big)\big(1 - 0.35\, p_{d,(2)}\big),
 \label{eq:noisy_or_cn}
 \end{equation}
-进而融合得到层次语义概率 $\tilde{p}_{\text{hier}}(u_i) = (1 - \lambda_{\text{doc}})s_{\text{cross}}(q, u_i^{\text{score}}) + \lambda_{\text{doc}}\hat{s}_{\text{doc}}(q, \mathrm{doc}(i))$（$\lambda_{\text{doc}} = 0.22$）。同时，为防止既无篇章交叉蕴含又无实体桥接支撑的纯字面重叠干扰段落借分位数映射挤占预算，引入**蕴含—桥接双通道门控因子** $g_{\text{ground}}(u_i) = \mathrm{clip}\!\big(\max(\hat{s}_{\text{doc}}(q, \mathrm{doc}(i))/0.18,\; b(q, u_i)/0.14),\; 0.20,\; 1.0\big)$，并对高置信蕴含或桥接锚点的紧邻句及篇章首句赋予局部连贯性激励 $\Delta_{\text{adj}}(u_i)$：
+进而融合得到层次语义概率 $\tilde{p}_{\text{hier}}(u_i) = (1 - \lambda_{\text{doc}})s_{\text{cross}}(q, u_i^{\text{score}}) + \lambda_{\text{doc}}\hat{s}_{\text{doc}}(q, \mathrm{doc}(i))$（$\lambda_{\text{doc}} = 0.22$），并在三信号归一化锚点 $\omega_1\tilde{p}_{\text{hier}} + \omega_2\tilde{\phi}_{\text{dense}} + \omega_3\tilde{\phi}_{\text{lex}}$ 上由式~\eqref{eq:bridge_final_cn} 计算桥接增益 $b(q, u_i)$。同时，为防止既无篇章交叉蕴含又无实体桥接支撑的纯字面重叠干扰段落借分位数映射挤占预算，引入**蕴含—桥接双通道门控因子** $g_{\text{ground}}(u_i) = \mathrm{clip}\!\big(\max(\hat{s}_{\text{doc}}(q, \mathrm{doc}(i))/0.18,\; b(q, u_i)/0.14),\; 0.20,\; 1.0\big)$ 得到基础分 $r_{\text{base}}(u_i) = \omega_1\tilde{p}_{\text{hier}}(u_i) + g_{\text{ground}}(u_i)(\omega_2\tilde{\phi}_{\text{dense}}(u_i) + \omega_3\tilde{\phi}_{\text{lex}}(u_i))$，并对高置信锚点集 $\mathcal{A}_{\text{anc}} = \{u_a : s_{\text{cross}}(u_a) \ge 0.45 \lor b(q, u_a) \ge 0.35\}$ 的同文档紧邻句与首句赋予局部连贯性激励 $\Delta_{\text{adj}}(u_i) = \eta_{\text{adj}}\max_{u_a \in \mathcal{A}_{\text{anc}},\, \mathrm{doc}(a)=\mathrm{doc}(i)} \kappa_{\text{adj}}(\mathrm{sent}(i), \mathrm{sent}(a))\max(r_{\text{base}}(u_a), b(q, u_a))$（$\eta_{\text{adj}}=0.15$，后继句、前驱句及首句系数分别为 $1.0$、$0.75$ 与 $0.85$）：
 \begin{equation}
-r_0(q, u_i) = \omega_1 \tilde{p}_{\text{hier}}(u_i) + g_{\text{ground}}(u_i)\big(\omega_2 \tilde{\phi}_{\text{dense}}(u_i) + \omega_3 \tilde{\phi}_{\text{lex}}(u_i)\big) + \Delta_{\text{adj}}(u_i), \qquad \sum_{l=1}^3 \omega_l = 1,
+r_0(q, u_i) = r_{\text{base}}(u_i) + \Delta_{\text{adj}}(u_i), \qquad \sum_{l=1}^3 \omega_l = 1,
 \label{eq:base_rel_cn}
 \end{equation}
 \begin{equation}
 r(q, u_i) = r_0(q, u_i) + \big(\eta_{\text{bridge}} \, \tilde{\gamma}_{\text{gate}}(q)\big) \cdot b(q, u_i) \cdot g_{\text{plaus}}(u_i),
 \label{eq:final_rel_cn}
 \end{equation}
-其中门控因子 $\tilde{\gamma}_{\text{gate}}(q)$ 在高置信单跳尖峰查询下自动衰减跨文档桥接权重，防止单跳事实问答混入外部实体噪声。
+其中 $\tilde{\gamma}_{\text{gate}}(q) = \mathrm{clip}\!\big(0.45 + 0.325(H_{\text{norm}}(q) + \xi_{\text{init}}(q)),\, 0.35,\, 1.0\big)\cdot \mathrm{clip}\!\big(1 - 0.45\max(0,\, s_{\text{cross},(1)} - s_{\text{cross},(4)} - 0.50),\, 0.55,\, 1.0\big)$ 耦合检索香农熵并在单跳尖峰查询下自动衰减桥接噪声，语义合理性项定义为 $g_{\text{plaus}}(u_i) = 0.45 + 0.55\,\tilde{\phi}\!\big(0.60 s_{\text{cross}}(q, u_i^{\text{score}}) + 0.40 s_{\text{dense}}(q, u_i^{\text{score}})\big)$。
 
 \subsection{模块三：CELF 加速凹簇饱和与簇首分摊成本的子模设施选址选择（SFLS）}
 为避免同一文档内不同事实因共享标题前缀被误判为重复，SFLS 仅在无标题裸句向量 $\mathbf{e}_i$ 上计算余弦相似度，并在词集 Jaccard 重叠率 $J(s_i, s_j) > 0.45$ 时融合字面重叠度：
@@ -111,7 +111,7 @@ u_t^* = \arg\max_{\substack{u \in \mathcal{U} \setminus S_{t-1} \\ C_{\text{tok}
 H_{\text{norm}}(q) = -\frac{1}{\ln M'} \sum_{i=1}^{M'} p_i \ln p_i \in [0, 1].
 \label{eq:entropy_cn}
 \end{equation}
-联合结构化多跳需求指标 $\xi(q) \in [0, 1]$，动态词元预算定义为：
+联合结构化多跳需求指标 $\xi(q) = \mathrm{clip}\!\big(0.52\,\xi_{\text{syn}}(q) + 0.48\,\mathrm{clip}((|\mathcal{D}(\mathcal{U}_{\text{top6}})| - 1)/3.5,\, 0,\, 1),\, 0,\, 1\big)$（其中句法复合度 $\xi_{\text{syn}}(q) = \min\!\big(1,\, 0.28 n_{\text{cue}} + 0.22 n_{\text{poss}} + 0.35\,\mathrm{clip}((|q|_{\text{w}} - 7)/18,\, 0,\, 1)\big)$ 综合比较/关系提示词数 $n_{\text{cue}}$、属格链 $n_{\text{poss}}$、查询词长 $|q|_{\text{w}}$ 及前 $6$ 个高分单元所属独立文档分散度），动态词元预算定义为：
 \begin{equation}
 B(q) = \mathrm{clip}\!\Big(\mathrm{round}\big(B_{\min} + (B_{\max} - B_{\min})[\rho H_{\text{norm}}(q) + (1 - \rho)\xi(q)]\big),\; B_{\min},\; B_{\max}\Big),
 \label{eq:budget_cn}
@@ -144,7 +144,7 @@ TriviaQA-RC & 高噪声单跳百科事实问答 & 100 / 400 & 10 & 63.6 & 1,939.
 \end{adjustwidth}
 \end{table}
 
-对比方法涵盖**十种基线**（\textbf{B1}--\textbf{B10}）：\textbf{B1} 无检索闭卷直答；\textbf{B2} 未压缩全量 Top-$K$ 拼接；\textbf{B3} BM25 段落重排 Top-4；\textbf{B4} 稠密双编码器（\texttt{bge-small-en-v1.5}）段落 Top-4；\textbf{B5} 交叉编码器（\texttt{bge-reranker-base}）段落 Top-4；\textbf{B6} 无锚定静态比例句抽取；\textbf{B7} 词元级提示压缩 \texttt{LLMLingua-2} \cite{pan2024llmlingua2}（保留率 $0.33$）；\textbf{B8} 经典 MMR \cite{carbonell1998mmr}（固定 $340$ 词元）；以及新增的两种 2025--2026 代表性方法：\textbf{B9} 滑动三句窗口上下文剪枝（代表 FIT-RAG / Provence 窗口抽取路线 \cite{mao2025fitrag,chirkova2025provence}，置信度阈值 $\tau = 0.25$，上限 $380$ 词元）与 \textbf{B10} 查询局部实体图拓扑选择（代表 MiniRAG 轻量二分图路线 \cite{fan2026minirag}，固定 $360$ 词元，不含分位数校准与子模去重）。实验在配备 Apple M6 芯片与 $32$~GB 统一内存的 MacBook Pro 上本地执行（确定性贪心解码 $\text{temperature}=0.0$），除精确匹配 EM、词元 F1 与 SubEM（$10{,}000$ 次配对自助法检验）外，同步评测**多跳全支撑段落覆盖率**、**有效证据词元信噪比（SNR）**与**精确分支定界组合最优性间隙** \cite{gudeta2026faithfulness}。
+对比方法涵盖统一系统提示词与候选池下的**十种基线**（\textbf{B1}--\textbf{B10}）：\textbf{B1} 无检索闭卷直答；\textbf{B2} 未压缩全量 Top-$K$ 拼接；\textbf{B3} BM25 段落重排 Top-4；\textbf{B4} 稠密双编码器（\texttt{bge-small-en-v1.5}）段落 Top-4；\textbf{B5} 交叉编码器（\texttt{bge-reranker-base}）段落 Top-4；\textbf{B6} 无锚定静态比例句抽取；\textbf{B7} 词元级提示压缩 \texttt{LLMLingua-2} \cite{pan2024llmlingua2}（保留率 $0.33$）；\textbf{B8} 经典 MMR \cite{carbonell1998mmr}（固定 $340$ 词元）；以及基于相同编码器底座受控复现的两种 2025--2026 范式代表基线：\textbf{B9} 滑动三句窗口上下文剪枝（结合 FIT-RAG 三句窗口池化 \cite{mao2025fitrag} 与 Provence 置信度阈值截断 \cite{chirkova2025provence}，$\tau = 0.25$，上限 $380$ 词元）与 \textbf{B10} 查询局部实体图拓扑选择（遵循 MiniRAG 轻量实体图检索范式 \cite{fan2026minirag}，固定 $360$ 词元，不含分位数校准与子模去重）。实验在配备 Apple M6 芯片与 $32$~GB 统一内存的 MacBook Pro 上本地执行（确定性贪心解码 $\text{temperature}=0.0$），除精确匹配 EM、词元 F1 与 SubEM（$10{,}000$ 次配对自助法检验）外，同步评测**多跳全支撑段落覆盖率**、**有效证据词元信噪比（SNR）**与**精确分支定界组合最优性间隙** \cite{gudeta2026faithfulness}。
 
 \subsection{生成式人工智能辅助工具使用声明}
 遵循期刊学术透明与科研诚信规范，在本论文撰写与准备过程中，作者仅使用大语言模型写作辅助工具（Google Gemini 与 OpenAI ChatGPT）进行了语言润色、语法校对与行文表达优化。本论文中未采用任何生成式人工智能工具生成实验数据、科学配图、系统架构框图或评测指标结果；文中全部图表均基于真实实验日志通过原生 LaTeX TikZ 与 Python \texttt{matplotlib} 脚本确定性绘制。

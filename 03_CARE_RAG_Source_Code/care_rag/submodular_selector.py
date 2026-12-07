@@ -20,7 +20,7 @@ _WORD_RE = re.compile(r"[a-z0-9]+")
 @dataclass
 class SubmodularSelectorConfig:
     gamma_cov: float = 0.22
-    lambda_red: float = 0.38
+    lambda_red: float = 0.35
     tau_sim: float = 0.62
     doc_sat_threshold: float = 1.50
     doc_sat_exponent: float = 0.55

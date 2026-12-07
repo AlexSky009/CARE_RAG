@@ -26,9 +26,9 @@ _LEX_STOP = {
 
 @dataclass
 class CalibratedScorerConfig:
-    w_cross: float = 0.70
-    w_dense: float = 0.20
-    w_lex: float = 0.10
+    w_cross: float = 0.74
+    w_dense: float = 0.182
+    w_lex: float = 0.078
     w_doc_prior: float = 0.22
     eta_bridge: float = 0.46
     neighbor_bonus: float = 0.15

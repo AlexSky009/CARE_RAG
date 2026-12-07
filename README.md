@@ -21,7 +21,7 @@ Deploying quantized Small Language Models (SLMs, 1.5B–7B parameters) locally o
 
 ### Key Empirical Highlights (`N = 1,600` Held-Out Test Queries on 32 GB Apple M6)
 - **State-of-the-Art Accuracy & Compression Across All 10 Baselines (`Qwen2.5-3B-Instruct-4bit`)**: Achieves **46.38% Macro EM**, **55.03% Macro F1**, and **50.69% Macro SubEM** at **349.2 average context tokens** (**76.2% token reduction** vs. Full Top-$K$ RAG's `1,467.3` tokens), ranking **#1 on all four benchmarks** and statistically significantly outperforming all 10 baselines—including Full Top-$K$ (`+6.67 F1`, $p < 0.0001$), Cross-Encoder Chunk Top-4 (`+3.15 F1`, $p = 0.0025$; `+2.94 EM`, $p = 0.0093$), `LLMLingua-2` (`+10.32 F1`, $p < 0.0001$), 2025 Contextual Window Pruning (`+9.87 F1`, $p < 0.0001$), and 2026 Entity-Graph Top-$k$ (`+2.64 F1`, $p = 0.0109$)—at a **2.19× end-to-end speedup** (`712.1 ms -> 324.7 ms`, `67.0 ms` faster than Cross-Chunk Top-4).
-- **Mechanistic Grounding & Exact Combinatorial Optimality**: Achieves **89.4% multi-hop all-supporting-passage recall** (`+10.6%` over Cross-Chunk Top-4) at **75.4% evidence SNR**, while CELF lazy-greedy selection (`1.49 ms`) reaches **97.61%** of the certified Exact Branch-and-Bound global combinatorial optimum (`11.4×` faster than exact search).
+- **Mechanistic Grounding & Exact Combinatorial Optimality**: Achieves **89.4% multi-hop all-supporting-passage recall** (`+10.6%` over Cross-Chunk Top-4) at **75.4% evidence SNR**, while CELF lazy-greedy selection (`1.11 ms`) reaches **97.61%** of the certified Exact Branch-and-Bound global combinatorial optimum (`11.5×` faster than exact search).
 - **Zero-Shot Cross-SLM Generalization & Full-Scale Acceleration**: Consistent accuracy and wall-clock speedups across `Qwen2.5-1.5B` (**53.28% F1**, **188.8 ms**, `1.60×` speedup—surpassing both uncompressed and reranked `Qwen2.5-3B`), `Llama-3.2-3B` (**60.89% F1**, `+8.00 F1`, `1.98×` speedup—surpassing uncompressed and reranked `Qwen2.5-7B` at `5.37×` lower latency), and `Qwen2.5-7B` (**61.44% Macro F1**, **2.72× speedup**, `1.39–4.46 GB` peak unified memory).
 - **High-Noise Multi-Hop Resilience**: Under 20-passage `MuSiQue` distractor scaling (`2,550.8` tokens), CARE-RAG retains **30.60% F1 / 23.50% EM** vs. `21.73% F1 / 11.50% EM` for Full Pool (`+8.88 F1`, `+12.00 EM`) with **85.5% token compression** (`370.6` tokens) and **3.38× inference speedup** (`1,159.8 ms -> 343.6 ms`).
 
@@ -59,7 +59,7 @@ Second_RAG_Project/
 └── 05_Manuscript_MDPI_Applied_Sciences/      # Bilingual MDPI Applied Sciences LaTeX sources & vector figures
     ├── Definitions/                          # Official MDPI LaTeX class (v6.5e) & ACS BibTeX style
     ├── figures/                              # Pure TikZ diagrams & Python matplotlib vector PDF plots
-    ├── references_2025_2026.bib              # 54 live-verified references (83.3% in 2025-2026 + 9 foundational citations, 100% metadata-verified DOIs)
+    ├── references_2025_2026.bib              # 56 live-verified references (83.9% in 2025-2026 + 9 foundational citations, 100% metadata-verified DOIs)
     ├── audit_bibliography_dois.py            # Live CrossRef/OpenAlex/DataCite DOI, title, author & year verifier
     ├── manuscript_en_submit.tex              # English submission manuscript (line-numbered `submit` mode)
     ├── manuscript_en_accept.tex              # English clean reading layout (`accept` mode)
@@ -94,7 +94,7 @@ export PYTHONPATH="$(pwd)/03_CARE_RAG_Source_Code"
 # 1. Verify zero Dev/Test leakage, core mathematical identities, BnB optimality, and exact JSONL-to-Table agreement:
 .venv/bin/pytest -v 03_CARE_RAG_Source_Code/tests/
 
-# 2. Live-audit all 54 BibTeX references against CrossRef/DataCite APIs (DOI, title, author & year):
+# 2. Live-audit all 56 BibTeX references against CrossRef/DataCite APIs (DOI, title, author & year):
 .venv/bin/python 05_Manuscript_MDPI_Applied_Sciences/audit_bibliography_dois.py --online
 ```
 

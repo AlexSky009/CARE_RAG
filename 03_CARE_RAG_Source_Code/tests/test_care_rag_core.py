@@ -327,3 +327,31 @@ def test_metrics_and_bootstrap():
     stats = paired_bootstrap_significance(ours, base, n_resamples=2000)
     assert stats["mean_diff"] > 30.0
     assert stats["p_two_sided"] < 0.001
+
+
+def test_default_configs_match_calibrated_dev400_manifest():
+    import json
+
+    manifest_path = (
+        SRC_ROOT.parent / "04_Experimental_Outputs" / "logs" / "dev_400_calibrated_config.json"
+    )
+    if not manifest_path.exists():
+        return
+    locked = json.loads(manifest_path.read_text(encoding="utf-8"))["selected_hyperparameters"]
+    sc = CalibratedScorerConfig()
+    sel = SubmodularSelectorConfig()
+    bud = EntropyBudgetConfig()
+
+    assert abs(sc.w_cross - locked["w_cross"]) < 1e-6
+    assert abs(sc.w_dense - locked["w_dense"]) < 1e-6
+    assert abs(sc.w_lex - locked["w_lex"]) < 1e-6
+    assert abs(sc.eta_bridge - locked["eta_bridge"]) < 1e-6
+    assert abs(sel.gamma_cov - locked["gamma_cov"]) < 1e-6
+    assert abs(sel.lambda_red - locked["lambda_red"]) < 1e-6
+    assert abs(sel.tau_sim - locked["tau_sim"]) < 1e-6
+    assert abs(sel.cost_smoothing - locked["cost_smoothing"]) < 1e-6
+    assert abs(sel.cost_exponent - locked["cost_exponent"]) < 1e-6
+    assert bud.b_min == locked["b_min"]
+    assert bud.b_max == locked["b_max"]
+    assert abs(bud.softmax_temp - locked["softmax_temp"]) < 1e-6
+    assert abs(bud.rho_entropy - locked["rho_entropy"]) < 1e-6
